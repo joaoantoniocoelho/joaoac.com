@@ -1,4 +1,5 @@
-export type SocialIconName = 'x' | 'instagram' | 'linkedin' | 'github' | 'email' | 'rss';
+export type SocialIconName =
+  'x' | 'instagram' | 'linkedin' | 'github' | 'youtube' | 'tiktok' | 'email' | 'rss';
 
 export type Social = { icon: SocialIconName; label: string; href: string };
 
@@ -10,4 +11,6 @@ export const SOCIALS: readonly Social[] = [
   { icon: 'instagram', label: 'instagram', href: INSTAGRAM_URL },
   { icon: 'linkedin', label: 'linkedin', href: 'https://linkedin.com/in/joaoac' },
   { icon: 'github', label: 'github', href: 'https://github.com/joaoantoniocoelho' },
+  { icon: 'youtube', label: 'youtube', href: 'https://www.youtube.com/@joaoac_dev' },
+  { icon: 'tiktok', label: 'tiktok', href: 'https://www.tiktok.com/@joaoac_dev' },
 ];

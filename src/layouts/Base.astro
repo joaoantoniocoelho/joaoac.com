@@ -6,9 +6,9 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import IchiroChat from '../components/IchiroChat.astro';
 import { localizedPath, pathForLocale, type Locale } from '../lib/locale.ts';
+import { PERSON_ID, personJsonLd } from '../lib/person.ts';
 import { absoluteUrl, languageAlternates, ogLocale, pageTitle } from '../lib/seo.ts';
-import { CONTACT_EMAIL, SITE_AUTHOR, SITE_NAME, SITE_URL } from '../lib/site.ts';
-import { SOCIALS } from '../lib/socials.ts';
+import { SITE_AUTHOR, SITE_NAME, SITE_URL } from '../lib/site.ts';
 
 type Props = {
   locale: Locale;
@@ -44,31 +44,14 @@ const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 const siteJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Person',
-      '@id': `${SITE_URL}/#person`,
-      name: SITE_AUTHOR,
-      alternateName: SITE_NAME,
-      jobTitle: 'Senior Software Engineer',
-      worksFor: { '@type': 'Organization', name: 'ADP' },
-      url: SITE_URL,
-      image: `${SITE_URL}/avatar.png`,
-      email: CONTACT_EMAIL,
-      sameAs: SOCIALS.map((social) => social.href),
-      alumniOf: { '@type': 'CollegeOrUniversity', name: 'PUCRS' },
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'porto alegre',
-        addressRegion: 'RS',
-        addressCountry: 'BR',
-      },
-    },
+    personJsonLd(),
     {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
       url: SITE_URL,
-      name: SITE_NAME,
-      author: { '@id': `${SITE_URL}/#person` },
+      name: SITE_AUTHOR,
+      alternateName: SITE_NAME,
+      author: { '@id': PERSON_ID },
       inLanguage: ['en-US', 'pt-BR'],
     },
   ],
@@ -101,7 +84,7 @@ const siteJsonLd = {
     {noindex && <meta name="robots" content="noindex" />}
 
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:site_name" content={SITE_AUTHOR} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

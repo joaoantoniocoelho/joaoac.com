@@ -146,6 +146,16 @@ const [answerFirst, answerSecond] = t.answerTitle.split(/(?<=\.)\s/);
     </ol>
   </section>
 
+  <section class="hero curator" aria-labelledby="curator">
+    <h2 class="section-title" id="curator">
+      {t.curatorTitle}.
+    </h2>
+    <p>{t.curatorText}</p>
+    <a class="chevron-link" href={t.curatorHref} rel="author">
+      {t.curatorLink}
+    </a>
+  </section>
+
   <section class="hero final" aria-labelledby="final">
     <p class="kicker">{t.finalLabel}</p>
     <h2 id="final">{t.finalTitle}</h2>
@@ -390,6 +400,22 @@ const [answerFirst, answerSecond] = t.answerTitle.split(/(?<=\.)\s/);
     font-size: 21px;
     line-height: 1.4;
     color: var(--fg-secondary);
+  }
+
+  .curator {
+    padding-top: 120px;
+  }
+
+  .curator p {
+    margin-top: 20px;
+    max-width: 560px;
+    font-size: 21px;
+    line-height: 1.4;
+    color: var(--fg-secondary);
+  }
+
+  .curator .chevron-link {
+    margin-top: 12px;
   }
 
   .final {

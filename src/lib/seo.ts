@@ -1,17 +1,17 @@
 import { localizedPath, type Locale } from './locale.ts';
 import { SITE_URL } from './site.ts';
 
-export const TITLE_SUFFIX = ' | joão coelho';
+export const TITLE_SUFFIX = ' | João Coelho';
 
 export const HOME_TITLE = {
-  en: 'joão coelho | software, systems & products',
-  'pt-BR': 'joão coelho | software, sistemas e produtos',
+  en: 'João Coelho — Software Engineer & AI',
+  'pt-BR': 'João Coelho — Engenheiro de Software e IA',
 } as const;
 
 export const HOME_DESCRIPTION = {
-  en: 'software engineer at ADP. i build software and write about what i learn along the way, from engineering to ai and security.',
+  en: 'João Coelho is a senior software engineer based in Porto Alegre, Brazil, writing about software engineering, AI agents and building digital products.',
   'pt-BR':
-    'engenheiro de software na ADP. construo software e escrevo sobre o que aprendo pelo caminho, de engenharia a ia e segurança.',
+    'João Coelho é engenheiro de software em Porto Alegre. Escreve sobre engenharia de software, inteligência artificial e desenvolvimento de produtos digitais.',
 } as const;
 
 export function absoluteUrl(path: string): string {
@@ -30,7 +30,7 @@ export function languageAlternates(path: string): Alternate[] {
 }
 
 export function pageTitle(title: string): string {
-  return title.includes('joão coelho') ? title : `${title}${TITLE_SUFFIX}`;
+  return title.toLowerCase().includes('joão coelho') ? title : `${title}${TITLE_SUFFIX}`;
 }
 
 export function ogLocale(locale: Locale): { locale: string; alternate: string } {

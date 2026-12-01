@@ -17,12 +17,13 @@ astro · mdx · typescript · plain css · cloudflare workers · node test runne
 npm ci && npm run dev
 cd porque && npm ci && npm run dev
 cd digest && npm ci && npm run dev   # needs .dev.vars, see .dev.vars.example
-scripts/check                        # format, lint, types, tests and build
+scripts/check                        # format, lint, types, tests, build and the audit of the built pages
 ```
 
 ## write
 
 - posts: `src/content/posts/<slug>.mdx` and `<slug>.pt-BR.mdx`
+- case studies: `src/content/case-studies/<project-slug>.mdx` and `<project-slug>.pt-BR.mdx`
 - projects, experience, ichiro: `src/data/`
 - interface copy: `src/lib/ui.ts`, `digest/src/lib/copy.ts`
 

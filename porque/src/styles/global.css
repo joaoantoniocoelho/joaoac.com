@@ -589,6 +589,11 @@ svg {
   font-weight: 700;
   text-wrap: balance;
 }
+.maker a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .sec-h p {
   margin-top: 14px;
   font-size: 19px;

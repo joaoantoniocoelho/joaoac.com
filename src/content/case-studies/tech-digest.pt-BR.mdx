@@ -1,0 +1,55 @@
+---
+title: 'tech digest: cinco links por dia, sem deixar o modelo decidir'
+description: 'como o tech digest coleta, classifica e ordena artigos toda manhã, e por que a ordem final é decidida em código.'
+updated: '2026-12-01'
+---
+
+## o problema
+
+todo dia sai mais coisa sobre software e ia do que alguém consegue abrir. a maioria das newsletters responde a isso com resumos. eu queria o contrário: uma lista curta que só responde quais links valem abrir e manda você para o artigo original.
+
+o tech digest envia até cinco links toda manhã, às 7h de brasília. o primeiro é o destaque do dia. é gratuito, não pede conta, e todo mundo recebe a mesma edição.
+
+## como funciona
+
+o backend é um serviço em python com um banco sqlite. um agendador dentro do mesmo processo roda o fluxo inteiro:
+
+1. coleta feeds rss e atom a cada quatro horas, com uma rodada extra antes de fechar a edição.
+2. guarda os metadados de cada artigo.
+3. busca cada artigo e extrai o texto. se falhar, usa o trecho do feed; se isso também falhar, trabalha só com o título e a url.
+4. um modelo de linguagem classifica cada artigo: sobre o que é, o quanto parece importante e se conta a mesma história que outro.
+5. uma pontuação escrita em python transforma essas classificações em um número.
+6. a lista é ordenada, distribuída entre assuntos e deduplicada.
+7. cada assinante recebe um e-mail html separado, e a edição entra no arquivo do site.
+
+o site é um app astro separado, em cloudflare workers. ele não tem dados próprios: lê as edições da api, valida cada resposta antes de renderizar e guarda as páginas em cache na borda por uma hora. depois de cada envio, a api avisa o site para limpar o cache do arquivo e da edição nova.
+
+## decisões
+
+**o modelo diz sobre o que é o artigo; o código decide o quanto me importa.** a primeira versão pedia ao modelo uma nota de 0 a 100, e as notas mudavam de uma execução para outra. agora o modelo só classifica, e pesos explícitos em python produzem a ordem. quando discordo de uma posição, consigo ler por que ela aconteceu e mudar um número.
+
+**o texto do artigo nunca é guardado.** ele é usado durante a análise e descartado. no banco ficam os metadados e o que foi derivado deles. o digest aponta para os artigos, não os republica.
+
+**a linha de "por quê" é montada a partir das classificações.** cada link vem com um motivo curto. ele é montado com os rótulos, não escrito livremente por um modelo, então não diz nada que a classificação não sustente.
+
+**a deduplicação acontece duas vezes.** primeiro por url, depois por significado, comparando cada candidato com as histórias enviadas nos últimos três dias.
+
+**um único escritor, um arquivo sqlite.** a carga é pequena, e um banco em um arquivo só deixa a operação simples.
+
+**cancelar a assinatura passa por uma página de confirmação.** sem isso, clientes de e-mail que abrem links por conta própria removeriam gente que nunca clicou em nada.
+
+## concessões
+
+as notas medem principalmente o assunto, então ficam concentradas em uma faixa estreita. existe uma ferramenta para recalcular edições passadas com outra fórmula antes de mexer na fórmula real.
+
+a diversidade é uma preferência, não uma cota: cada artigo a mais do mesmo grupo perde pontos, mas um dia forte em um assunto ainda pode dominar. e uma edição pode sair com menos de cinco links. em dia fraco, prefiro mandar três bons.
+
+## design
+
+o e-mail e o site usam as mesmas cores e estilos: texto em minúsculas, tema claro, lista numerada e a etiqueta de destaque do dia. o assunto do e-mail é o título do destaque seguido da quantidade de links.
+
+algumas edições levam uma nota minha. essas são escritas à mão, aprovadas à mão, no máximo uma por edição e congeladas depois do envio. nada nas notas é gerado.
+
+## o que ficou
+
+um modelo de linguagem é bom para ler e ruim para ser consistente com números. dividir o trabalho, com o modelo descrevendo e o código decidindo, deixou o digest mais confiável e mais fácil de mudar.

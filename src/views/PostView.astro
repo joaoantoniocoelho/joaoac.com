@@ -6,9 +6,10 @@ import PostCover from '../components/PostCover.astro';
 import PostTile from '../components/PostTile.astro';
 import { postsFor, type SitePost } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
+import { PERSON_ID, PROFILE_PATH, authorJsonLd } from '../lib/person.ts';
 import { formatPostDate } from '../lib/posts.ts';
 import { absoluteUrl } from '../lib/seo.ts';
-import { SITE_AUTHOR, SITE_URL, digestUrl } from '../lib/site.ts';
+import { SITE_URL, digestUrl } from '../lib/site.ts';
 import { topicLabel, ui } from '../lib/ui.ts';
 
 type Props = { post: SitePost; locale: Locale };
@@ -36,8 +37,8 @@ const jsonLd = {
   description: post.description,
   datePublished: post.date,
   dateModified: post.updated ?? post.date,
-  author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: SITE_AUTHOR, url: SITE_URL },
-  publisher: { '@id': `${SITE_URL}/#person` },
+  author: authorJsonLd(locale),
+  publisher: { '@id': PERSON_ID },
   isPartOf: { '@id': `${SITE_URL}/#website` },
   image: `${SITE_URL}/avatar.png`,
   mainEntityOfPage: url,
@@ -67,6 +68,12 @@ const jsonLd = {
       </p>
       <h1>{post.title}</h1>
       <p class="description">{post.description}</p>
+      <p class="byline">
+        {t.by}{' '}
+        <a class="underline-hover" href={localizedPath(PROFILE_PATH, locale)} rel="author">
+          joão coelho
+        </a>
+      </p>
       <div class="share">
         <button
           type="button"
@@ -182,6 +189,15 @@ const jsonLd = {
     font-size: 19px;
     line-height: 1.4;
     color: var(--fg-secondary);
+  }
+
+  .byline {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .byline a {
+    color: var(--fg);
   }
 
   .share {

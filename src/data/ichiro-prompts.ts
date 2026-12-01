@@ -104,7 +104,7 @@ export const prompts: Record<PromptId, Prompt> = {
   'learning-now': {
     question: "what's he learning right now?",
     answer:
-      'cybersecurity and how to tell whether an ai agent is actually doing a good job. both give him plenty to study.',
+      'data science, in an mba at USP/Esalq, and how to tell whether an ai agent is actually doing a good job. both give him plenty to study.',
     next: ['now', 'blog', 'tech-opinion', 'experience'],
   },
   'away-from-keyboard': {
@@ -213,7 +213,7 @@ export const promptsPtBr: Record<PromptId, Prompt> = {
   'learning-now': {
     question: 'o que ele está aprendendo agora?',
     answer:
-      'cibersegurança e como saber se um agente de ia está mesmo fazendo um bom trabalho. os dois assuntos ainda rendem bastante estudo.',
+      'data science, num mba da USP/Esalq, e como saber se um agente de ia está mesmo fazendo um bom trabalho. os dois assuntos ainda rendem bastante estudo.',
     next: ['now', 'blog', 'tech-opinion', 'experience'],
   },
   'away-from-keyboard': {

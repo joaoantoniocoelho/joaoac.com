@@ -37,6 +37,8 @@ export const ui = {
     home: {
       lead: 'i build software',
       leadMuted: 'and write about what i learn along the way.',
+      about:
+        'senior software engineer at ADP, in porto alegre. i work on software systems and ai agents, and build my own products.',
       readWriting: 'read my posts',
       viewProjects: 'view projects',
       writingTitle: 'writing.',
@@ -102,6 +104,7 @@ export const ui = {
     },
     post: {
       back: 'writing',
+      by: 'by',
       copyLink: 'copy link',
       linkCopied: 'link copied',
       more: 'more writing.',
@@ -129,18 +132,32 @@ export const ui = {
       visit: 'visit the site',
       whatItDoes: 'what it does',
       decisions: 'decisions',
-      metaDescription: 'a few products joão coelho is building outside work.',
+      creditBefore: 'products created and built by',
+      creditAfter: ', outside work.',
+      caseStudy: 'how it was built',
+      back: 'projects',
+      stack: 'stack',
+      metaDescription:
+        'Tech Digest, por quê? and Alturo: products created by João Coelho, with the decisions behind each one.',
     },
     about: {
       title: 'about.',
       intro:
         'the more i learn about the world, the more i realize how much there is left to question.',
+      bio: 'i am joão coelho, a senior software engineer at ADP, based in porto alegre, brazil. i work on software systems and ai agents, write about software engineering and ai, and build my own products: tech digest, por quê? and alturo.',
       journey: 'journey.',
+      education: 'education.',
+      schools: [
+        { name: 'USP/Esalq', detail: 'mba in data science, in progress' },
+        { name: 'PUCRS', detail: 'undergraduate degree' },
+      ],
       contact: 'contact.',
       contactText: 'good conversations often start with a simple hello.',
       copyEmail: 'copy email',
       emailCopied: 'email copied',
-      metaDescription: 'where joão coelho has worked and the problems he has helped solve.',
+      metaTitle: 'about João Coelho',
+      metaDescription:
+        'João Coelho is a senior software engineer at ADP in Porto Alegre, Brazil. Where he has worked, what he studied and what he builds.',
     },
     links: {
       areas: 'ai, backend, software architecture',
@@ -203,6 +220,8 @@ export const ui = {
     home: {
       lead: 'construo software',
       leadMuted: 'e escrevo sobre o que aprendo pelo caminho.',
+      about:
+        'engenheiro de software sênior na ADP, em porto alegre. trabalho com sistemas e agentes de ia e construo meus próprios produtos.',
       readWriting: 'ler meus textos',
       viewProjects: 'ver projetos',
       writingTitle: 'textos.',
@@ -268,6 +287,7 @@ export const ui = {
     },
     post: {
       back: 'textos',
+      by: 'por',
       copyLink: 'copiar link',
       linkCopied: 'link copiado',
       more: 'outros textos.',
@@ -294,18 +314,32 @@ export const ui = {
       visit: 'visitar o site',
       whatItDoes: 'como funciona',
       decisions: 'escolhas técnicas',
-      metaDescription: 'projetos que joão coelho desenvolve fora do trabalho.',
+      creditBefore: 'produtos criados e desenvolvidos por',
+      creditAfter: ', fora do trabalho.',
+      caseStudy: 'como foi feito',
+      back: 'projetos',
+      stack: 'stack',
+      metaDescription:
+        'Tech Digest, por quê? e Alturo: produtos criados por João Coelho, com as decisões por trás de cada um.',
     },
     about: {
       title: 'sobre mim.',
       intro:
         'quanto mais eu aprendo sobre o mundo, mais percebo o quanto ainda há para questionar.',
+      bio: 'sou joão coelho, engenheiro de software sênior na ADP, em porto alegre. trabalho com sistemas e agentes de ia, escrevo sobre engenharia de software e ia e construo meus próprios produtos: tech digest, por quê? e alturo.',
       journey: 'por onde passei.',
+      education: 'formação.',
+      schools: [
+        { name: 'USP/Esalq', detail: 'mba em data science, em andamento' },
+        { name: 'PUCRS', detail: 'graduação' },
+      ],
       contact: 'contato.',
       contactText: 'boas conversas costumam começar com um simples olá.',
       copyEmail: 'copiar e-mail',
       emailCopied: 'e-mail copiado',
-      metaDescription: 'onde joão coelho trabalhou e os problemas que ajudou a resolver.',
+      metaTitle: 'sobre João Coelho',
+      metaDescription:
+        'João Coelho é engenheiro de software sênior na ADP, em Porto Alegre. Onde trabalhou, o que estudou e o que constrói.',
     },
     links: {
       areas: 'ia, backend, arquitetura',

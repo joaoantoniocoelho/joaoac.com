@@ -1,0 +1,49 @@
+---
+title: 'alturo: um companheiro de leitura que guarda tudo no seu aparelho'
+description: 'como o alturo, um app para iphone de sessões de leitura com foco, calcula o progresso a partir das sessões e funciona sem conta nem backend.'
+updated: '2026-12-01'
+---
+
+## o problema
+
+ler um livro disputa espaço com todo o resto que está no celular. o alturo ajuda a abrir esse espaço: você começa uma sessão de leitura com tempo marcado, os apps que mais distraem ficam de lado, e uma girafa cresce conforme as horas se acumulam.
+
+é um app para iphone, em português, para leitores no brasil, e serve tanto para livro impresso quanto para ebook. além das sessões, ele guarda a sua biblioteca e as suas memórias: os trechos e as reflexões que você salva do que lê. ainda não foi lançado.
+
+## como funciona
+
+o app é escrito em swift 6, com swiftui e swiftdata. a biblioteca, as sessões e as memórias ficam no aparelho. não há conta, backend nem analytics.
+
+a sessão é medida pelos horários do sistema, não por um cronômetro rodando na tela, então fechar o app ou bloquear o telefone não muda o tempo lido. o bloqueio dos apps que distraem passa por uma única interface dentro do app, o que deixa o resto do código independente de como o tempo de uso funciona.
+
+os livros entram na biblioteca por busca de isbn ou à mão, e as capas são desenhadas pelo app, não baixadas. um widget e uma live activity mostram a sessão em andamento.
+
+a landing page é um site astro em cloudflare workers: páginas estáticas e um endpoint para a lista de espera.
+
+## decisões
+
+**o progresso é calculado, não guardado.** o estágio da girafa vem do total de minutos em sessões de leitura, e a sequência de dias vem dos dias do calendário com pelo menos um minuto contado. a única coisa salva é o estágio mais alto já comemorado, para a mesma comemoração não tocar duas vezes. sem contadores para manter em sincronia, não há o que ficar desatualizado.
+
+**os estágios nunca voltam.** a girafa começa curiosa, vira leitora com dez horas e guardiã das histórias com quarenta. um mês devagar não desfaz isso.
+
+**os dados ficam no aparelho.** não há sincronização na primeira versão, e o app exporta o que você salvou. os modelos de dados foram escritos já compatíveis com sincronização em nuvem, então incluí-la depois não significa reescrevê-los.
+
+**pixel art no lugar do 3d.** o mascote começou como uma girafa em 3d. trocar por sprites cortou escopo o bastante para o ciclo principal funcionar bem: começar a sessão, ler, voltar, ver a girafa.
+
+**o app fala em "tempo em sessões de leitura", nunca que você leu.** ele consegue medir a sessão, não o que aconteceu nela, e o texto é honesto sobre isso.
+
+## concessões
+
+o sistema só agenda atividade do aparelho em blocos de pelo menos quinze minutos. por isso, quando uma sessão pausada é retomada com menos do que isso, ela continua sem bloqueio, em vez de esticar a sessão ou impedir a retomada.
+
+a busca por isbn depende de uma api pública brasileira, e a cobertura dela tem falhas. o cadastro manual está sempre disponível.
+
+## design
+
+o estilo é um cantinho pixel aconchegante: fundo de papel creme, sombras duras e nenhum gradiente. a girafa usa sempre um cachecol vermelho, e os sprites só são ampliados por números inteiros, para nenhum pixel ser partido.
+
+o app fica sempre em tema claro, menos durante a sessão, que tem um tema noturno. o tom é acolhedor e nunca de culpa, e o mascote não fala nada enquanto você lê.
+
+## o que ficou
+
+cortar escopo foi a decisão que tornou o resto possível. um app menor, com um ciclo principal que funciona bem, me ensinou mais do que um plano maior com um mascote em 3d teria ensinado.

@@ -3,7 +3,9 @@ import Base from '../layouts/Base.astro';
 import experiencesEn from '../data/experiences.en.json';
 import experiencesPt from '../data/experiences.pt-BR.json';
 import type { Locale } from '../lib/locale.ts';
+import { PROFILE_PATH, profilePageJsonLd } from '../lib/person.ts';
 import { CONTACT_EMAIL } from '../lib/site.ts';
+import { SOCIALS } from '../lib/socials.ts';
 import { ui } from '../lib/ui.ts';
 
 type Props = { locale: Locale };
@@ -15,13 +17,16 @@ const { experiences } = locale === 'pt-BR' ? experiencesPt : experiencesEn;
 
 <Base
   locale={locale}
-  path="/experiences"
-  title={ui[locale].nav.about}
+  path={PROFILE_PATH}
+  title={t.metaTitle}
   description={t.metaDescription}
+  ogType="profile"
+  jsonLd={profilePageJsonLd(locale)}
 >
   <section class="hero">
     <h1 class="display">{t.title}</h1>
     <p class="intro">{t.intro}</p>
+    <p class="bio">{t.bio}</p>
   </section>
 
   <section class="page journey" aria-labelledby="journey">
@@ -55,22 +60,27 @@ const { experiences } = locale === 'pt-BR' ? experiencesPt : experiencesEn;
     </ol>
   </section>
 
+  <section class="page education" aria-labelledby="education">
+    <h2 id="education">{t.education}</h2>
+    <ul class="schools">
+      {t.schools.map((school) => (
+        <li>
+          <span class="company">{school.name}</span>
+          <span class="title">{school.detail}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <section class="page contact" aria-labelledby="contact">
     <h2 id="contact">{t.contact}</h2>
     <p class="contact-text">{t.contactText}</p>
     <div class="links">
-      <a class="pill-soft" href="https://linkedin.com/in/joaoac" rel="me">
-        linkedin
-      </a>
-      <a class="pill-soft" href="https://github.com/joaoantoniocoelho" rel="me">
-        github
-      </a>
-      <a class="pill-soft" href="https://x.com/joaoac_dev" rel="me">
-        x
-      </a>
-      <a class="pill-soft" href="https://instagram.com/joaoac_dev" rel="me">
-        instagram
-      </a>
+      {SOCIALS.map((social) => (
+        <a class="pill-soft" href={social.href} rel="me">
+          {social.label}
+        </a>
+      ))}
       <button
         type="button"
         class="pill-soft"
@@ -97,8 +107,34 @@ const { experiences } = locale === 'pt-BR' ? experiencesPt : experiencesEn;
     line-height: 1.5;
   }
 
+  .bio {
+    max-width: 640px;
+    margin-top: 20px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
   .journey {
     padding-top: 104px;
+  }
+
+  .education {
+    padding-top: 96px;
+  }
+
+  .schools {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .schools li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
   }
 
   h2 {

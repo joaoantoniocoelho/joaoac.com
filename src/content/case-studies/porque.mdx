@@ -1,0 +1,45 @@
+---
+title: 'por quê?: one question a day, and nothing asking for more of your time'
+description: 'the product choices behind por quê?, an iphone app with one interesting question a day, and how its waitlist works.'
+updated: '2026-12-01'
+---
+
+## the problem
+
+most apps that teach you something are built to keep you inside them. i wanted an app that is done in a minute: one interesting question a day, a one-line answer, a short illustrated read, and then you close it and think about it for the rest of the day.
+
+por quê? is for people who never stop asking why. the questions come from six themes: science, nature, mind, technology, history and everyday life. the app is in portuguese and is not released yet: there is a waitlist at porque.app.
+
+## how it works
+
+a new question is published every day at midnight, brasília time. the app downloads it when it has a connection and keeps showing the last one when it does not.
+
+everything about your use of the app stays on the phone and goes away when you delete it. the daily notification is scheduled on the device, at the time you pick, so there is no remote push and no account. widgets on the home screen and the lock screen show the question, and the short answer once you have read it.
+
+the only backend runs on cloudflare and does one job: it checks the subscription receipt signed by apple, without storing it.
+
+the landing page is a static astro site served by a cloudflare worker. the worker code only runs for the waitlist endpoint, so every page is served straight from the edge.
+
+## decisions
+
+**no ads, no sign-up, no tracking.** a subscription pays for the research and the writing of each question. that is the whole business model, and it means the app has no reason to collect anything.
+
+**a gentle count instead of a streak that punishes.** the app counts your days of curiosity, but one missed day a week is forgiven. the count is there to notice a habit, not to make you anxious about losing it.
+
+**local notifications.** scheduling on the device keeps the reminder working without a server knowing who you are or when you read.
+
+**the waitlist never loses an email.** each sign-up becomes a contact in the email provider, with the campaign it came from attached. if the provider rejects those extra fields, the request is retried without them: the origin can be lost, the email cannot.
+
+**bots get a fake success.** the form has a hidden field that people never fill in. when it comes back filled, the endpoint answers as if everything worked, so a bot learns nothing from the response.
+
+## design
+
+the visual language is dots. the illustrations are drawn with them, and each theme has its own small glyph on a three-by-three grid. the palette is black and white with one yellow, and the logo is a question mark whose dot is that yellow.
+
+type is fraunces for the questions and ibm plex sans for the reading. the copy is lowercase and talks to you directly.
+
+on the landing page, the phone flips from the question to its answer. the hidden face is kept out of keyboard focus and away from screen readers, so nobody lands on text they cannot see.
+
+## what i took from it
+
+deciding what the app will not do came before any screen. with no ads, no account and no pressure to come back, most of the remaining decisions were already made.

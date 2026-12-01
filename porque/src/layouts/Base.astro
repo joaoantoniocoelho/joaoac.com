@@ -1,11 +1,22 @@
 ---
 import '../styles/global.css';
-import { SITE_NAME, SITE_URL } from '../lib/site.ts';
+import { AUTHOR_NAME, AUTHOR_URL, SITE_NAME, SITE_URL } from '../lib/site.ts';
 
 type Props = { title: string; description: string; path?: string };
 const { title, description, path = '/' } = Astro.props;
 const url = new URL(path, SITE_URL).href;
 const ogImage = new URL('/og.png', SITE_URL).href;
+
+// The same identifier the author's site uses, so the app is credited to the same person.
+const siteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  url: SITE_URL,
+  name: SITE_NAME,
+  inLanguage: 'pt-BR',
+  author: { '@type': 'Person', '@id': `${AUTHOR_URL}/#person`, name: AUTHOR_NAME, url: AUTHOR_URL },
+};
 ---
 
 <!doctype html>
@@ -16,6 +27,7 @@ const ogImage = new URL('/og.png', SITE_URL).href;
     <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={AUTHOR_NAME} />
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/icon.png" type="image/png" sizes="64x64" />
@@ -30,6 +42,7 @@ const ogImage = new URL('/og.png', SITE_URL).href;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(siteJsonLd)} />
     <script is:inline>
       document.documentElement.classList.add('js');
       // Runs before first paint so a saved or system dark preference never flashes light.

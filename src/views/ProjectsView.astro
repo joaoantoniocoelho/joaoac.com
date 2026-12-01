@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import { projects } from '../data/projects.ts';
-import type { Locale } from '../lib/locale.ts';
+import { localizedPath, type Locale } from '../lib/locale.ts';
+import { PROFILE_PATH } from '../lib/person.ts';
+import { caseStudyPath, projectsJsonLd } from '../lib/project-schema.ts';
 import { ui } from '../lib/ui.ts';
 
 type Props = { locale: Locale };
@@ -18,9 +20,17 @@ const ANSWER_LINES = [100, 88, 94, 56];
   path="/projects"
   title={ui[locale].nav.projects}
   description={t.metaDescription}
+  jsonLd={projectsJsonLd(projects, locale)}
 >
   <section class="hero">
     <h1 class="display">{t.title}</h1>
+    <p class="credit">
+      {t.creditBefore}{' '}
+      <a class="underline-hover" href={localizedPath(PROFILE_PATH, locale)} rel="author">
+        joão coelho
+      </a>
+      {t.creditAfter}
+    </p>
   </section>
 
   <div class="page-wide list">
@@ -40,6 +50,9 @@ const ANSWER_LINES = [100, 88, 94, 56];
             <div class="actions">
               <a class="pill" href={project.url}>
                 {t.visit}
+              </a>
+              <a class="chevron-link" href={localizedPath(caseStudyPath(project.slug), locale)}>
+                {t.caseStudy}
               </a>
             </div>
             {project.slug === 'tech-digest' && (
@@ -90,6 +103,18 @@ const ANSWER_LINES = [100, 88, 94, 56];
 </Base>
 
 <style>
+  .credit {
+    max-width: 560px;
+    margin-top: 24px;
+    font-size: 19px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .credit a {
+    color: var(--fg);
+  }
+
   .list {
     padding-top: 56px;
     display: flex;

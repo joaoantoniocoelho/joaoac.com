@@ -70,17 +70,26 @@ type SitemapInput = {
   pages: readonly string[];
   pagesUpdated: string;
   posts: readonly FeedPost[];
+  // Pages with a date of their own, such as the case studies.
+  dated?: readonly { path: string; lastModified: string }[];
 };
 
 const LOCALES: Locale[] = ['en', 'pt-BR'];
 
-export function sitemapXml({ siteUrl, pages, pagesUpdated, posts }: SitemapInput): string {
+export function sitemapXml({
+  siteUrl,
+  pages,
+  pagesUpdated,
+  posts,
+  dated = [],
+}: SitemapInput): string {
   const entries = [
     ...pages.map((path) => ({ path, lastModified: pagesUpdated })),
     ...posts.map((post) => ({
       path: `/blog/${post.slug}`,
       lastModified: post.updated ?? post.date,
     })),
+    ...dated,
   ].flatMap(({ path, lastModified }) =>
     LOCALES.map((locale) => {
       const localized = localizedPath(path, locale);

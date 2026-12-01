@@ -20,4 +20,18 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+const caseStudies = defineCollection({
+  // One file per project and language, named after the project slug in src/data/projects.ts.
+  loader: glob({
+    pattern: '*.mdx',
+    base: './src/content/case-studies',
+    generateId: ({ entry }) => entry.replace(/\.mdx$/, ''),
+  }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  }),
+});
+
+export const collections = { posts, caseStudies };

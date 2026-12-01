@@ -16,6 +16,8 @@ export type Project = {
   whatItDoes: Localized<string[]>;
   decisions: Localized<string[]>;
   stack: string;
+  // What the product is to a search engine: a site used in the browser or an app installed on a phone.
+  kind: 'web' | 'ios';
   // Background for the project's tile on the home page; tiles without one keep the default.
   tint?: string;
 };
@@ -55,7 +57,8 @@ export const projects: Project[] = [
         'o texto dos artigos só é usado durante a análise. no sqlite ficam os metadados e as classificações.',
       ],
     },
-    stack: 'python · jev / typesafe · railway · resend',
+    stack: 'python · jev / typesafe · sqlite · astro · cloudflare workers · resend',
+    kind: 'web',
   },
   {
     slug: 'porque',
@@ -93,6 +96,7 @@ export const projects: Project[] = [
       ],
     },
     stack: 'swift · swiftui · astro · cloudflare workers',
+    kind: 'ios',
   },
   {
     slug: 'alturo',
@@ -129,6 +133,7 @@ export const projects: Project[] = [
         'não precisa criar conta. os dados ficam no aparelho; a sincronização pelo icloud está planejada para depois.',
       ],
     },
-    stack: 'swift · swiftui · swiftdata · next.js · cloudflare workers · resend',
+    stack: 'swift · swiftui · swiftdata · astro · cloudflare workers · resend',
+    kind: 'ios',
   },
 ];

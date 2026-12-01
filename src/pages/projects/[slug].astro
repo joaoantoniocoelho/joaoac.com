@@ -1,0 +1,19 @@
+---
+import CaseStudyView from '../../views/CaseStudyView.astro';
+import { projects, type Project } from '../../data/projects.ts';
+import { caseStudiesFor, type SiteCaseStudy } from '../../lib/content.ts';
+
+export async function getStaticPaths() {
+  const studies = await caseStudiesFor('pt-BR');
+  return studies.flatMap((study) => {
+    const project = projects.find((candidate) => candidate.slug === study.slug);
+    return project ? [{ params: { slug: study.slug }, props: { study, project } }] : [];
+  });
+}
+
+type Props = { study: SiteCaseStudy; project: Project };
+
+const { study, project } = Astro.props;
+---
+
+<CaseStudyView study={study} project={project} locale="pt-BR" />

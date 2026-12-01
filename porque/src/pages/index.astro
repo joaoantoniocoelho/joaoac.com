@@ -8,7 +8,13 @@ import Dots from '../components/Dots.astro';
 import Waitlist from '../components/Waitlist.astro';
 import { splitHighlight } from '../lib/highlight.ts';
 import { PLANS, formatBRL, perMonthCents, yearlyDiscountPercent } from '../lib/pricing.ts';
-import { APP_STORE_URL, AUTHOR_URL, META_DESCRIPTION, PAGE_TITLE } from '../lib/site.ts';
+import {
+  APP_STORE_URL,
+  AUTHOR_URL,
+  CASE_STUDY_URL,
+  META_DESCRIPTION,
+  PAGE_TITLE,
+} from '../lib/site.ts';
 
 const steps = [
   [
@@ -501,6 +507,27 @@ const faq = [
               <p>{a}</p>
             </details>
           ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="quem">
+      <div class="wrap">
+        <div class="sec-h maker">
+          <h2 class="display-font">
+            quem faz<span class="pt">.</span>
+          </h2>
+          <p>
+            O por quê? é um produto independente, criado por{' '}
+            <a href={AUTHOR_URL} rel="author">
+              João Coelho
+            </a>
+            , engenheiro de software em Porto Alegre. Foi feito para quem nunca para de perguntar:
+            uma pergunta por dia, sem anúncios, sem cadastro e sem pressa.
+          </p>
+          <p>
+            <a href={CASE_STUDY_URL}>Como o app foi pensado e construído</a>
+          </p>
         </div>
       </div>
     </section>

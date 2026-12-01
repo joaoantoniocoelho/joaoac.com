@@ -30,7 +30,12 @@ export const copy = {
     rateLimited: 'too many attempts. please try again later.',
     unavailable: 'the service is unavailable right now. please try again later.',
     privacy: 'free, no account needed. unsubscribe anytime.',
-    from: 'a project by joão coelho',
+    from: 'curated by',
+    curatorTitle: 'who picks the links',
+    curatorText:
+      'i am joão coelho, a senior software engineer at ADP. i read about software and ai every day, and i built tech digest to separate what is worth opening. now and then, an edition carries a note from me.',
+    curatorLink: 'more about me',
+    curatorHref: 'https://www.joaoac.com/en/experiences',
     unsubscribeTitle: 'stop receiving tech digest?',
     unsubscribeDetail: 'you can leave the list at any time.',
     confirm: 'confirm unsubscribe',
@@ -156,7 +161,12 @@ export const copy = {
     unavailable: 'o serviço está indisponível agora. tente novamente mais tarde.',
     privacy:
       'grátis e sem criar conta. o e-mail e os artigos são em inglês. cancele quando quiser.',
-    from: 'um projeto de joão coelho',
+    from: 'curadoria de',
+    curatorTitle: 'quem escolhe os links',
+    curatorText:
+      'sou joão coelho, engenheiro de software sênior na ADP. leio sobre software e ia todos os dias e criei o tech digest para separar o que vale abrir. de vez em quando, a edição leva uma nota minha.',
+    curatorLink: 'mais sobre mim',
+    curatorHref: 'https://www.joaoac.com/experiences',
     unsubscribeTitle: 'parar de receber o tech digest?',
     unsubscribeDetail: 'você pode sair da lista a qualquer momento.',
     confirm: 'confirmar cancelamento',

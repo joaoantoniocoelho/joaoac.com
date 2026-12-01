@@ -7,9 +7,10 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && npm run audit",
+    "audit": "node --test \"audit/**/*.test.ts\"",
     "preview": "wrangler dev",
-    "deploy": "astro build && wrangler deploy",
+    "deploy": "npm run build && wrangler deploy",
     "typecheck": "astro check",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",

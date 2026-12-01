@@ -1,7 +1,10 @@
 export const SITE_URL = 'https://www.joaoac.com';
-export const SITE_LAST_UPDATED = '2026-10-23';
+export const SITE_LAST_UPDATED = '2026-12-01';
 export const SITE_NAME = 'joão coelho';
-export const SITE_AUTHOR = 'João Antonio Stoll Coelho';
+// The public name, the one search results and bylines should show; the full name is only an alias.
+export const SITE_AUTHOR = 'João Coelho';
+export const SITE_AUTHOR_FULL_NAME = 'João Antonio Stoll Coelho';
+export const SITE_HANDLE = 'joaoac';
 export const CONTACT_EMAIL = 'joao@joaoac.com';
 
 // The digest has its own site; `ref` tells its analytics which part of this site sent the reader.

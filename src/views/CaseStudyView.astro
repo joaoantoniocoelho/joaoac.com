@@ -1,0 +1,162 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import type { SiteCaseStudy } from '../lib/content.ts';
+import type { Project } from '../data/projects.ts';
+import { localizedPath, type Locale } from '../lib/locale.ts';
+import { PERSON_ID, PROFILE_PATH, authorJsonLd } from '../lib/person.ts';
+import { caseStudyPath, projectId } from '../lib/project-schema.ts';
+import { absoluteUrl } from '../lib/seo.ts';
+import { SITE_URL } from '../lib/site.ts';
+import { ui } from '../lib/ui.ts';
+
+type Props = { study: SiteCaseStudy; project: Project; locale: Locale };
+
+const { study, project, locale } = Astro.props;
+const t = ui[locale].projects;
+const { Content } = await render(study.entry);
+const path = caseStudyPath(project.slug);
+const url = absoluteUrl(localizedPath(path, locale));
+const live = project.status === 'live';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: study.title,
+  description: study.description,
+  dateModified: study.updated,
+  author: authorJsonLd(locale),
+  publisher: { '@id': PERSON_ID },
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  about: { '@id': projectId(project.slug) },
+  mainEntityOfPage: url,
+  url,
+  inLanguage: locale === 'pt-BR' ? 'pt-BR' : 'en-US',
+};
+---
+
+<Base
+  locale={locale}
+  path={path}
+  title={study.title}
+  description={study.description}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <article>
+    <header class="page-narrow head">
+      <a class="back underline-hover" href={localizedPath('/projects', locale)}>
+        ‹ {t.back}
+      </a>
+      <p class="eyebrow meta">
+        {project.name} · {live ? t.live : t.comingSoon}
+      </p>
+      <h1>{study.title}</h1>
+      <p class="description">{study.description}</p>
+      <p class="byline">
+        {ui[locale].post.by}{' '}
+        <a class="underline-hover" href={localizedPath(PROFILE_PATH, locale)} rel="author">
+          joão coelho
+        </a>
+      </p>
+      <div class="visit">
+        <a class="pill" href={project.url}>
+          {t.visit}
+        </a>
+      </div>
+    </header>
+
+    <div class="page-narrow prose">
+      <Content />
+    </div>
+
+    <footer class="page-narrow stack">
+      <span class="eyebrow">{t.stack}</span>
+      <p>{project.stack}</p>
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .head {
+    padding-top: 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .back {
+    font-size: 14px;
+    color: var(--fg-secondary);
+  }
+
+  .meta {
+    margin-top: 24px;
+  }
+
+  h1 {
+    font-size: clamp(36px, 4.6vw, 48px);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .description {
+    font-size: 19px;
+    line-height: 1.4;
+    color: var(--fg-secondary);
+  }
+
+  .byline {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .byline a {
+    color: var(--fg);
+  }
+
+  .visit {
+    margin-top: 8px;
+  }
+
+  .prose {
+    padding-top: 28px;
+    font-size: 18px;
+    line-height: 1.6;
+    letter-spacing: -0.005em;
+  }
+
+  .prose :global(h2) {
+    margin-top: 48px;
+    font-size: 32px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin-top: 22px;
+  }
+
+  .prose :global(li + li) {
+    margin-top: 10px;
+  }
+
+  .prose :global(strong) {
+    font-weight: 600;
+  }
+
+  .stack {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .stack p {
+    margin-top: 8px;
+    color: var(--fg-secondary);
+  }
+</style>

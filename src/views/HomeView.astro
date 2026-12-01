@@ -37,6 +37,7 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
       <br />
       <span>{t.home.leadMuted}</span>
     </p>
+    <p class="about">{t.home.about}</p>
     <div class="actions cta">
       <a class="pill" href={localizedPath('/blog', locale)}>
         {t.home.readWriting}
@@ -177,6 +178,13 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
   }
 
   .lead span {
+    color: var(--muted);
+  }
+
+  .about {
+    margin-top: 16px;
+    max-width: 520px;
+    line-height: 1.55;
     color: var(--muted);
   }
 

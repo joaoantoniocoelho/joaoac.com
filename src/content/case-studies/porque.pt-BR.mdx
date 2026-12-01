@@ -1,0 +1,45 @@
+---
+title: 'por quê?: uma pergunta por dia, e nada pedindo mais do seu tempo'
+description: 'as escolhas de produto por trás do por quê?, um app para iphone com uma pergunta interessante por dia, e como funciona a lista de espera.'
+updated: '2026-12-01'
+---
+
+## o problema
+
+a maioria dos apps que ensinam alguma coisa é feita para manter você lá dentro. eu queria um app que termina em um minuto: uma pergunta interessante por dia, uma frase de resposta, uma leitura curta e ilustrada, e depois você fecha e fica pensando nela pelo resto do dia.
+
+o por quê? é para quem nunca para de perguntar. as perguntas vêm de seis temas: ciência, natureza, mente, tecnologia, história e cotidiano. o app é em português e ainda não foi lançado: há uma lista de espera em porque.app.
+
+## como funciona
+
+uma pergunta nova é publicada todo dia à meia-noite, no horário de brasília. o app baixa quando tem conexão e continua mostrando a última quando não tem.
+
+tudo sobre o seu uso fica no aparelho e some quando você apaga o app. o aviso diário é agendado no próprio aparelho, no horário que você escolher, então não há push remoto nem conta. os widgets da tela de início e da tela bloqueada mostram a pergunta, e a resposta curta depois que você leu.
+
+o único backend roda na cloudflare e faz uma coisa só: confere o recibo da assinatura assinado pela apple, sem guardá-lo.
+
+a landing page é um site astro estático servido por um cloudflare worker. o código do worker só roda no endpoint da lista de espera, então todas as páginas saem direto da borda.
+
+## decisões
+
+**sem anúncios, sem cadastro, sem rastreamento.** uma assinatura paga a pesquisa e a escrita de cada pergunta. esse é o modelo de negócio inteiro, e por isso o app não tem motivo para coletar nada.
+
+**uma contagem gentil no lugar de uma sequência que pune.** o app conta seus dias de curiosidade, mas uma falta por semana é perdoada. a contagem existe para perceber um hábito, não para deixar você ansioso com a perda dele.
+
+**avisos locais.** agendar no aparelho mantém o lembrete funcionando sem que um servidor saiba quem você é ou quando lê.
+
+**a lista de espera nunca perde um e-mail.** cada inscrição vira um contato no provedor de e-mail, com a campanha de origem anexada. se o provedor rejeitar esses campos extras, o pedido é refeito sem eles: a origem pode se perder, o e-mail não.
+
+**bots recebem um sucesso falso.** o formulário tem um campo escondido que pessoas nunca preenchem. quando ele volta preenchido, o endpoint responde como se tudo tivesse dado certo, e o bot não aprende nada com a resposta.
+
+## design
+
+a linguagem visual é de pontos. as ilustrações são desenhadas com eles, e cada tema tem um pequeno símbolo em uma grade de três por três. a paleta é preto e branco com um amarelo, e o logo é uma interrogação cujo ponto é esse amarelo.
+
+a tipografia é fraunces nas perguntas e ibm plex sans na leitura. o texto é em minúsculas e fala direto com você.
+
+na landing page, o telefone vira da pergunta para a resposta. a face escondida fica fora do foco do teclado e dos leitores de tela, para ninguém cair em um texto que não está vendo.
+
+## o que ficou
+
+decidir o que o app não vai fazer veio antes de qualquer tela. sem anúncios, sem conta e sem pressão para voltar, a maior parte das outras decisões já estava tomada.

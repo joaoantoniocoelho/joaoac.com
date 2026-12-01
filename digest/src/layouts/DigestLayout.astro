@@ -34,6 +34,21 @@ const other = otherLocale(locale);
 const fullTitle = title ? `${title} | tech digest` : t.homeTitle;
 const canonical = paths ? `${siteOrigin}${paths[locale]}` : undefined;
 const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+
+// The same identifier the personal site uses, so the digest is credited to the same person.
+const siteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${siteOrigin}/#website`,
+  url: siteOrigin,
+  name: 'tech digest',
+  author: {
+    '@type': 'Person',
+    '@id': 'https://www.joaoac.com/#person',
+    name: 'João Coelho',
+    url: 'https://www.joaoac.com',
+  },
+};
 ---
 
 <!doctype html>
@@ -44,6 +59,7 @@ const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
     <meta name="referrer" content="no-referrer" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="João Coelho" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     {canonical && <link rel="canonical" href={canonical} />}
     {paths && (
@@ -66,6 +82,7 @@ const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={`${siteOrigin}/og.png`} />
+    <script type="application/ld+json" set:html={JSON.stringify(siteJsonLd)} />
     {analyticsToken && (
       <script
         defer
@@ -112,7 +129,10 @@ const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
     <footer class="footer">
       <div class="bar-inner footer-inner">
         <span>
-          © {new Date().getFullYear()} tech digest · {t.from}
+          © {new Date().getFullYear()} tech digest · {t.from}{' '}
+          <a class="credit" href={t.curatorHref} rel="author">
+            joão coelho
+          </a>
         </span>
         <span class="footer-links">
           <a href="https://www.joaoac.com">joaoac.com</a>
@@ -218,7 +238,8 @@ const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
     gap: 20px;
   }
 
-  .footer-links a {
+  .footer-links a,
+  .credit {
     color: var(--fg-secondary);
   }
 </style>

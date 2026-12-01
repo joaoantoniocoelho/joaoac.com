@@ -11,6 +11,14 @@ describe('landing copy', () => {
     }
   });
 
+  it('credits the curator and links his profile in the page language', () => {
+    assert.equal(copy.en.curatorHref, 'https://www.joaoac.com/en/experiences');
+    assert.equal(copy['pt-BR'].curatorHref, 'https://www.joaoac.com/experiences');
+    for (const locale of ['en', 'pt-BR'] as const) {
+      assert.match(copy[locale].curatorText, /joão coelho/);
+    }
+  });
+
   it('keeps the home title and description within what search results show', () => {
     for (const locale of ['en', 'pt-BR'] as const) {
       assert.ok(copy[locale].homeTitle.length <= 60, `${locale} homeTitle is too long`);

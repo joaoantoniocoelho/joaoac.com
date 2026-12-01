@@ -36,6 +36,7 @@ describe('sitemapXml', () => {
     pages: ['/', '/blog'],
     pagesUpdated: '2026-10-01',
     posts: posts.map((post) => ({ ...post, updated: '2025-10-01' })),
+    dated: [{ path: '/projects/app', lastModified: '2026-11-30' }],
   });
 
   it('lists every page in both languages', () => {
@@ -49,6 +50,11 @@ describe('sitemapXml', () => {
     ]) {
       assert.ok(xml.includes(`<loc>${url}`), url);
     }
+  });
+
+  it('lists dated pages in both languages with their own date', () => {
+    assert.match(xml, /example\.com\/projects\/app<\/loc>\n {4}<lastmod>2026-11-30/);
+    assert.match(xml, /example\.com\/en\/projects\/app<\/loc>\n {4}<lastmod>2026-11-30/);
   });
 
   it('uses the post update date when there is one', () => {
