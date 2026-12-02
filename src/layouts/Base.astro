@@ -145,7 +145,12 @@ const siteJsonLd = {
         const detected = languages.find((lang) => /^(pt|en)\b/i.test(lang)) ?? 'en';
         const wantsEnglish = saved ? saved === 'en' : /^en/i.test(detected);
         if (!wantsEnglish) return;
-        if (/bot|crawl|spider|slurp|preview|lighthouse|inspectiontool|googleother|validator|headless/i.test(navigator.userAgent)) return;
+        if (
+          /bot|crawl|spider|slurp|preview|lighthouse|inspectiontool|googleother|validator|headless/i.test(
+            navigator.userAgent,
+          )
+        )
+          return;
         location.replace(`/en${path === '/' ? '' : path}${location.search}${location.hash}`);
       })();
     </script>
