@@ -42,6 +42,12 @@ export function linksAlternates(): Alternate[] {
   ];
 }
 
+// Posts are dated by day. Search engines want a full timestamp with an offset, so the day is
+// pinned to its start in Brasília, where the posts are written.
+export function publishedAt(date: string): string {
+  return `${date}T00:00:00-03:00`;
+}
+
 export function pageTitle(title: string): string {
   return title.toLowerCase().includes('joão coelho') ? title : `${title}${TITLE_SUFFIX}`;
 }

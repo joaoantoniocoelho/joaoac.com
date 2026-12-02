@@ -6,7 +6,7 @@ import type { Project } from '../data/projects.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { PERSON_ID, PROFILE_PATH, authorJsonLd } from '../lib/person.ts';
 import { caseStudyPath, projectId } from '../lib/project-schema.ts';
-import { absoluteUrl } from '../lib/seo.ts';
+import { absoluteUrl, publishedAt } from '../lib/seo.ts';
 import { SITE_URL } from '../lib/site.ts';
 import { ui } from '../lib/ui.ts';
 
@@ -24,7 +24,7 @@ const jsonLd = {
   '@type': 'Article',
   headline: study.title,
   description: study.description,
-  dateModified: study.updated,
+  dateModified: publishedAt(study.updated),
   author: authorJsonLd(locale),
   publisher: { '@id': PERSON_ID },
   isPartOf: { '@id': `${SITE_URL}/#website` },

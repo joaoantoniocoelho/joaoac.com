@@ -8,6 +8,7 @@ import {
   linksAlternates,
   linksUrl,
   pageTitle,
+  publishedAt,
 } from './seo.ts';
 
 describe('home metadata', () => {
@@ -58,5 +59,12 @@ describe('links page address', () => {
       linksAlternates().map((alternate) => alternate.href),
       ['https://me.joaoac.com', 'https://me.joaoac.com/en', 'https://me.joaoac.com'],
     );
+  });
+});
+
+describe('publication dates', () => {
+  it('turns a day into a timestamp with the Brasília offset', () => {
+    assert.equal(publishedAt('2026-11-07'), '2026-11-07T00:00:00-03:00');
+    assert.equal(new Date(publishedAt('2026-11-07')).toISOString(), '2026-11-07T03:00:00.000Z');
   });
 });

@@ -8,7 +8,7 @@ import { postsFor, type SitePost } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { PERSON_ID, PROFILE_PATH, authorJsonLd } from '../lib/person.ts';
 import { formatPostDate } from '../lib/posts.ts';
-import { absoluteUrl } from '../lib/seo.ts';
+import { absoluteUrl, publishedAt } from '../lib/seo.ts';
 import { SITE_URL, digestUrl } from '../lib/site.ts';
 import { topicLabel, ui } from '../lib/ui.ts';
 
@@ -35,8 +35,8 @@ const jsonLd = {
   '@type': 'BlogPosting',
   headline: post.title,
   description: post.description,
-  datePublished: post.date,
-  dateModified: post.updated ?? post.date,
+  datePublished: publishedAt(post.date),
+  dateModified: publishedAt(post.updated ?? post.date),
   author: authorJsonLd(locale),
   publisher: { '@id': PERSON_ID },
   isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -54,7 +54,11 @@ const jsonLd = {
   title={post.title}
   description={post.description}
   ogType="article"
-  article={{ publishedTime: post.date, modifiedTime: post.updated ?? post.date, tags: post.tags }}
+  article={{
+    publishedTime: publishedAt(post.date),
+    modifiedTime: publishedAt(post.updated ?? post.date),
+    tags: post.tags,
+  }}
   jsonLd={jsonLd}
 >
   <article>
