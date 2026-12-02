@@ -34,6 +34,12 @@ const pages: Page[] = htmlFiles(DIST).map((file) => {
   };
 });
 const indexable = pages.filter((page) => page.indexable);
+// The links page is also served at me.joaoac.com, which is its address for search engines.
+const LINKS_ADDRESS: Record<string, string> = {
+  '/links': 'https://me.joaoac.com',
+  '/en/links': 'https://me.joaoac.com/en',
+};
+const onThisHost = indexable.filter((page) => !(page.path in LINKS_ADDRESS));
 
 function first(html: string, pattern: RegExp): string | undefined {
   return pattern.exec(html)?.[1];
@@ -104,7 +110,7 @@ describe('built pages', () => {
   });
 
   it('every page is canonical at its own URL on the canonical host', () => {
-    for (const page of indexable) {
+    for (const page of onThisHost) {
       assert.equal(
         first(page.html, /<link rel="canonical" href="([^"]+)"/),
         canonicalOf(page.path),
@@ -113,8 +119,20 @@ describe('built pages', () => {
     }
   });
 
+  it('the links page is canonical at its short address in both languages', () => {
+    for (const [path, address] of Object.entries(LINKS_ADDRESS)) {
+      const page = pages.find((candidate) => candidate.path === path);
+      assert.ok(page, path);
+      assert.equal(first(page.html, /<link rel="canonical" href="([^"]+)"/), address, path);
+      assert.match(
+        page.html,
+        /<link rel="alternate" hreflang="en-US" href="https:\/\/me\.joaoac\.com\/en"/,
+      );
+    }
+  });
+
   it('every page names both languages and a default', () => {
-    for (const page of indexable) {
+    for (const page of onThisHost) {
       const unprefixed = page.path.replace(/^\/en(?=\/|$)/, '') || '/';
       const alternates = Object.fromEntries(
         Array.from(
@@ -173,8 +191,8 @@ describe('sitemap', () => {
   const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
   const listed = all(sitemap, /<loc>([^<]+)<\/loc>/g);
 
-  it('lists every indexable page, and nothing else', () => {
-    const expected = indexable.map((page) => canonicalOf(page.path));
+  it('lists every indexable page of this host, and nothing else', () => {
+    const expected = onThisHost.map((page) => canonicalOf(page.path));
     assert.deepEqual([...listed].sort(), expected.sort());
   });
 });

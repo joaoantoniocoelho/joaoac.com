@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /unsubscribe
+
+Sitemap: https://digest.joaoac.com/sitemap.xml

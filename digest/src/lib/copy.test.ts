@@ -14,6 +14,8 @@ describe('landing copy', () => {
   it('credits the curator and links his profile in the page language', () => {
     assert.equal(copy.en.curatorHref, 'https://www.joaoac.com/en/experiences');
     assert.equal(copy['pt-BR'].curatorHref, 'https://www.joaoac.com/experiences');
+    assert.equal(copy.en.caseStudyHref, 'https://www.joaoac.com/en/projects/tech-digest');
+    assert.equal(copy['pt-BR'].caseStudyHref, 'https://www.joaoac.com/projects/tech-digest');
     for (const locale of ['en', 'pt-BR'] as const) {
       assert.match(copy[locale].curatorText, /joão coelho/);
     }

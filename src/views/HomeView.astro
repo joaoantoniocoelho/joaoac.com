@@ -410,7 +410,8 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
   .project-status {
     min-height: 1.5em;
     margin-top: auto;
-    color: var(--muted);
+    /* --muted falls under 4.5:1 on the tinted project tiles. */
+    color: var(--fg-secondary);
     font-size: 14px;
     font-weight: 600;
   }

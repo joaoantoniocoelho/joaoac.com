@@ -10,7 +10,7 @@ import peeking from '../assets/ichiro/ichiro-peeking.png';
 import { projects } from '../data/projects.ts';
 import { postsFor } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
-import { absoluteUrl } from '../lib/seo.ts';
+import { absoluteUrl, linksAlternates, linksUrl } from '../lib/seo.ts';
 import { CONTACT_EMAIL, digestUrl } from '../lib/site.ts';
 import { INSTAGRAM_URL, SOCIALS, type SocialIconName } from '../lib/socials.ts';
 import { ui } from '../lib/ui.ts';
@@ -44,7 +44,14 @@ const brandStyle = (icon: SocialIconName) => {
 };
 ---
 
-<Base locale={locale} path="/links" title="links" description={t.metaDescription} minimal>
+<Base
+  locale={locale}
+  path="/links"
+  title="links"
+  description={t.metaDescription}
+  minimal
+  address={{ canonical: linksUrl(locale), alternates: linksAlternates() }}
+>
   <section class="links-page">
     <LinkAvatar />
     <h1>joão coelho.</h1>
@@ -149,12 +156,7 @@ const brandStyle = (icon: SocialIconName) => {
       <span class="visually-hidden" role="status" data-email-feedback></span>
     </div>
 
-    <a
-      class="language"
-      href={localizedPath('/links', otherLocale)}
-      hreflang={otherLocale}
-      lang={otherLocale}
-    >
+    <a class="language" href={linksUrl(otherLocale)} hreflang={otherLocale} lang={otherLocale}>
       {ui[locale].switchLanguage}
     </a>
   </section>

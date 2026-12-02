@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { HOME_DESCRIPTION, HOME_TITLE, absoluteUrl, languageAlternates, pageTitle } from './seo.ts';
+import {
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  absoluteUrl,
+  languageAlternates,
+  linksAlternates,
+  linksUrl,
+  pageTitle,
+} from './seo.ts';
 
 describe('home metadata', () => {
   it('opens the title with the name and says the profession', () => {
@@ -39,5 +47,16 @@ describe('languageAlternates', () => {
   it('writes the home page without a trailing slash', () => {
     assert.equal(absoluteUrl('/'), 'https://www.joaoac.com');
     assert.equal(languageAlternates('/')[1]?.href, 'https://www.joaoac.com/en');
+  });
+});
+
+describe('links page address', () => {
+  it('points both languages at the short host', () => {
+    assert.equal(linksUrl('pt-BR'), 'https://me.joaoac.com');
+    assert.equal(linksUrl('en'), 'https://me.joaoac.com/en');
+    assert.deepEqual(
+      linksAlternates().map((alternate) => alternate.href),
+      ['https://me.joaoac.com', 'https://me.joaoac.com/en', 'https://me.joaoac.com'],
+    );
   });
 });

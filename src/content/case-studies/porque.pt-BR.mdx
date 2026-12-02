@@ -14,9 +14,9 @@ o por quê? é para quem nunca para de perguntar. as perguntas vêm de seis tema
 
 uma pergunta nova é publicada todo dia à meia-noite, no horário de brasília. o app baixa quando tem conexão e continua mostrando a última quando não tem.
 
-tudo sobre o seu uso fica no aparelho e some quando você apaga o app. o aviso diário é agendado no próprio aparelho, no horário que você escolher, então não há push remoto nem conta. os widgets da tela de início e da tela bloqueada mostram a pergunta, e a resposta curta depois que você leu.
+o que você salvou, o que já leu, seus temas e o horário do aviso ficam no aparelho e somem quando você apaga o app. o aviso diário é agendado no próprio aparelho, no horário que você escolher, então não há push remoto nem conta. os widgets da tela de início e da tela bloqueada mostram a pergunta, e a resposta curta depois que você leu.
 
-o único backend roda na cloudflare e faz uma coisa só: confere o recibo da assinatura assinado pela apple, sem guardá-lo.
+o backend do app roda na cloudflare e confere o recibo da assinatura assinado pela apple, sem guardá-lo.
 
 a landing page é um site astro estático servido por um cloudflare worker. o código do worker só roda no endpoint da lista de espera, então todas as páginas saem direto da borda.
 
@@ -26,17 +26,17 @@ a landing page é um site astro estático servido por um cloudflare worker. o c�
 
 **uma contagem gentil no lugar de uma sequência que pune.** o app conta seus dias de curiosidade, mas uma falta por semana é perdoada. a contagem existe para perceber um hábito, não para deixar você ansioso com a perda dele.
 
-**avisos locais.** agendar no aparelho mantém o lembrete funcionando sem que um servidor saiba quem você é ou quando lê.
+**avisos locais.** agendar no aparelho mantém o lembrete funcionando sem que um servidor precise saber quem você é.
 
-**a lista de espera nunca perde um e-mail.** cada inscrição vira um contato no provedor de e-mail, com a campanha de origem anexada. se o provedor rejeitar esses campos extras, o pedido é refeito sem eles: a origem pode se perder, o e-mail não.
+**a lista de espera não perde um e-mail por causa da campanha.** cada inscrição vira um contato no provedor de e-mail, com a campanha de origem anexada. se o provedor rejeitar esses campos extras, o pedido é refeito sem eles: a origem pode se perder, o e-mail não.
 
 **bots recebem um sucesso falso.** o formulário tem um campo escondido que pessoas nunca preenchem. quando ele volta preenchido, o endpoint responde como se tudo tivesse dado certo, e o bot não aprende nada com a resposta.
 
 ## design
 
-a linguagem visual é de pontos. as ilustrações são desenhadas com eles, e cada tema tem um pequeno símbolo em uma grade de três por três. a paleta é preto e branco com um amarelo, e o logo é uma interrogação cujo ponto é esse amarelo.
+a linguagem visual é de pontos. as ilustrações são desenhadas com eles, e cada tema tem um pequeno símbolo em uma grade de três por três. a paleta é preto e branco com amarelo, e o logo é uma interrogação com o ponto amarelo.
 
-a tipografia é fraunces nas perguntas e ibm plex sans na leitura. o texto é em minúsculas e fala direto com você.
+a tipografia é fraunces nas perguntas e ibm plex sans na leitura. os títulos são em minúsculas, e o texto fala direto com você.
 
 na landing page, o telefone vira da pergunta para a resposta. a face escondida fica fora do foco do teclado e dos leitores de tela, para ninguém cair em um texto que não está vendo.
 

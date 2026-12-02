@@ -147,10 +147,7 @@ export const ui = {
       bio: 'i am joão coelho, a senior software engineer at ADP, based in porto alegre, brazil. i work on software systems and ai agents, write about software engineering and ai, and build my own products: tech digest, por quê? and alturo.',
       journey: 'journey.',
       education: 'education.',
-      schools: [
-        { name: 'USP/Esalq', detail: 'mba in data science, in progress' },
-        { name: 'PUCRS', detail: 'undergraduate degree' },
-      ],
+      schools: [{ name: 'PUCRS', detail: "bachelor's degree in software engineering" }],
       contact: 'contact.',
       contactText: 'good conversations often start with a simple hello.',
       copyEmail: 'copy email',
@@ -329,10 +326,7 @@ export const ui = {
       bio: 'sou joão coelho, engenheiro de software sênior na ADP, em porto alegre. trabalho com sistemas e agentes de ia, escrevo sobre engenharia de software e ia e construo meus próprios produtos: tech digest, por quê? e alturo.',
       journey: 'por onde passei.',
       education: 'formação.',
-      schools: [
-        { name: 'USP/Esalq', detail: 'mba em data science, em andamento' },
-        { name: 'PUCRS', detail: 'graduação' },
-      ],
+      schools: [{ name: 'PUCRS', detail: 'graduação em engenharia de software' }],
       contact: 'contato.',
       contactText: 'boas conversas costumam começar com um simples olá.',
       copyEmail: 'copiar e-mail',

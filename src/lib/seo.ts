@@ -1,5 +1,5 @@
 import { localizedPath, type Locale } from './locale.ts';
-import { SITE_URL } from './site.ts';
+import { LINKS_URL, SITE_URL } from './site.ts';
 
 export const TITLE_SUFFIX = ' | João Coelho';
 
@@ -26,6 +26,19 @@ export function languageAlternates(path: string): Alternate[] {
     { hreflang: 'pt-BR', href: absoluteUrl(localizedPath(path, 'pt-BR')) },
     { hreflang: 'en-US', href: absoluteUrl(localizedPath(path, 'en')) },
     { hreflang: 'x-default', href: absoluteUrl(localizedPath(path, 'pt-BR')) },
+  ];
+}
+
+export function linksUrl(locale: Locale): string {
+  return locale === 'en' ? `${LINKS_URL}/en` : LINKS_URL;
+}
+
+// The links page answers on two hosts; search engines are pointed at the short one.
+export function linksAlternates(): Alternate[] {
+  return [
+    { hreflang: 'pt-BR', href: linksUrl('pt-BR') },
+    { hreflang: 'en-US', href: linksUrl('en') },
+    { hreflang: 'x-default', href: linksUrl('pt-BR') },
   ];
 }
 

@@ -31,7 +31,6 @@ export function personJsonLd() {
     image: `${SITE_URL}/avatar.png`,
     email: CONTACT_EMAIL,
     sameAs: SOCIALS.map((social) => social.href),
-    // Only the finished degree: the MBA is still in progress, and alumniOf would overstate it.
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'PUCRS' },
     knowsAbout: [
       'Software Engineering',

@@ -14,9 +14,9 @@ por quê? is for people who never stop asking why. the questions come from six t
 
 a new question is published every day at midnight, brasília time. the app downloads it when it has a connection and keeps showing the last one when it does not.
 
-everything about your use of the app stays on the phone and goes away when you delete it. the daily notification is scheduled on the device, at the time you pick, so there is no remote push and no account. widgets on the home screen and the lock screen show the question, and the short answer once you have read it.
+what you saved, what you have read, your themes and the notification time stay on the phone and go away when you delete the app. the daily notification is scheduled on the device, at the time you pick, so there is no remote push and no account. widgets on the home screen and the lock screen show the question, and the short answer once you have read it.
 
-the only backend runs on cloudflare and does one job: it checks the subscription receipt signed by apple, without storing it.
+the app's backend runs on cloudflare and checks the subscription receipt signed by apple, without storing it.
 
 the landing page is a static astro site served by a cloudflare worker. the worker code only runs for the waitlist endpoint, so every page is served straight from the edge.
 
@@ -26,17 +26,17 @@ the landing page is a static astro site served by a cloudflare worker. the worke
 
 **a gentle count instead of a streak that punishes.** the app counts your days of curiosity, but one missed day a week is forgiven. the count is there to notice a habit, not to make you anxious about losing it.
 
-**local notifications.** scheduling on the device keeps the reminder working without a server knowing who you are or when you read.
+**local notifications.** scheduling on the device keeps the reminder working without a server needing to know who you are.
 
-**the waitlist never loses an email.** each sign-up becomes a contact in the email provider, with the campaign it came from attached. if the provider rejects those extra fields, the request is retried without them: the origin can be lost, the email cannot.
+**the waitlist does not lose an email over campaign data.** each sign-up becomes a contact in the email provider, with the campaign it came from attached. if the provider rejects those extra fields, the request is retried without them: the origin can be lost, the email cannot.
 
 **bots get a fake success.** the form has a hidden field that people never fill in. when it comes back filled, the endpoint answers as if everything worked, so a bot learns nothing from the response.
 
 ## design
 
-the visual language is dots. the illustrations are drawn with them, and each theme has its own small glyph on a three-by-three grid. the palette is black and white with one yellow, and the logo is a question mark whose dot is that yellow.
+the visual language is dots. the illustrations are drawn with them, and each theme has its own small glyph on a three-by-three grid. the palette is black and white with yellow, and the logo is a question mark with a yellow dot.
 
-type is fraunces for the questions and ibm plex sans for the reading. the copy is lowercase and talks to you directly.
+type is fraunces for the questions and ibm plex sans for the reading. headings are lowercase, and the copy talks to you directly.
 
 on the landing page, the phone flips from the question to its answer. the hidden face is kept out of keyboard focus and away from screen readers, so nobody lands on text they cannot see.
 

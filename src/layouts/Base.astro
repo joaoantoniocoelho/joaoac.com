@@ -7,7 +7,13 @@ import Footer from '../components/Footer.astro';
 import IchiroChat from '../components/IchiroChat.astro';
 import { localizedPath, pathForLocale, type Locale } from '../lib/locale.ts';
 import { PERSON_ID, personJsonLd } from '../lib/person.ts';
-import { absoluteUrl, languageAlternates, ogLocale, pageTitle } from '../lib/seo.ts';
+import {
+  absoluteUrl,
+  languageAlternates,
+  ogLocale,
+  pageTitle,
+  type Alternate,
+} from '../lib/seo.ts';
 import { SITE_AUTHOR, SITE_NAME, SITE_URL } from '../lib/site.ts';
 
 type Props = {
@@ -22,6 +28,8 @@ type Props = {
   // Standalone pages (like /links) drop the site chrome: nav, footer and the Ichiro chat.
   minimal?: boolean;
   jsonLd?: Record<string, unknown>;
+  // For a page whose address for search engines is not its URL on this host.
+  address?: { canonical: string; alternates: Alternate[] };
 };
 
 const {
@@ -34,8 +42,10 @@ const {
   noindex,
   minimal = false,
   jsonLd,
+  address,
 } = Astro.props;
-const canonical = absoluteUrl(pathForLocale(path, locale));
+const canonical = address?.canonical ?? absoluteUrl(pathForLocale(path, locale));
+const alternates = address?.alternates ?? languageAlternates(path);
 const og = ogLocale(locale);
 const fullTitle = pageTitle(title);
 const ogImage = absoluteUrl('/og.png');
@@ -69,7 +79,7 @@ const siteJsonLd = {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {languageAlternates(path).map((alternate) => (
+    {alternates.map((alternate) => (
       <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
     ))}
     <link

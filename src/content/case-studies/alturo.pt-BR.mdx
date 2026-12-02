@@ -6,41 +6,41 @@ updated: '2026-12-01'
 
 ## o problema
 
-ler um livro disputa espaço com todo o resto que está no celular. o alturo ajuda a abrir esse espaço: você começa uma sessão de leitura com tempo marcado, os apps que mais distraem ficam de lado, e uma girafa cresce conforme as horas se acumulam.
+ler um livro disputa espaço com todo o resto que está no celular. o alturo foi pensado para abrir esse espaço: você começa uma sessão de leitura com tempo marcado, os apps que mais distraem ficam de lado, e uma girafa muda de estágio conforme as horas se acumulam.
 
-é um app para iphone, em português, para leitores no brasil, e serve tanto para livro impresso quanto para ebook. além das sessões, ele guarda a sua biblioteca e as suas memórias: os trechos e as reflexões que você salva do que lê. ainda não foi lançado.
+é um app para iphone, em português, para leitores no brasil, e serve tanto para livro impresso quanto para ebook. além das sessões, ele guarda a sua biblioteca e as suas memórias: os trechos e as reflexões que você salva do que lê. ainda não foi lançado: o bloqueio de apps ainda é simulado, e só o primeiro estágio da girafa está desenhado.
 
 ## como funciona
 
-o app é escrito em swift 6, com swiftui e swiftdata. a biblioteca, as sessões e as memórias ficam no aparelho. não há conta, backend nem analytics.
+o app é escrito em swift 6, com swiftui e swiftdata. a biblioteca, as sessões e as memórias ficam no aparelho. o app não tem conta, backend nem analytics.
 
-a sessão é medida pelos horários do sistema, não por um cronômetro rodando na tela, então fechar o app ou bloquear o telefone não muda o tempo lido. o bloqueio dos apps que distraem passa por uma única interface dentro do app, o que deixa o resto do código independente de como o tempo de uso funciona.
+a sessão é medida pelos horários do sistema, não por um cronômetro rodando na tela, então fechar o app ou bloquear o telefone não muda o tempo da sessão. o bloqueio dos apps que distraem passa por uma única interface dentro do app. hoje há só uma implementação simulada atrás dela, e o resto do código não depende de como o tempo de uso funciona.
 
-os livros entram na biblioteca por busca de isbn ou à mão, e as capas são desenhadas pelo app, não baixadas. um widget e uma live activity mostram a sessão em andamento.
+os livros entram na biblioteca por busca de isbn ou à mão, e as capas são desenhadas pelo app, não baixadas. os widgets mostram o dia, o livro em andamento e uma memória, e uma live activity mostra a sessão em andamento.
 
 a landing page é um site astro em cloudflare workers: páginas estáticas e um endpoint para a lista de espera.
 
 ## decisões
 
-**o progresso é calculado, não guardado.** o estágio da girafa vem do total de minutos em sessões de leitura, e a sequência de dias vem dos dias do calendário com pelo menos um minuto contado. a única coisa salva é o estágio mais alto já comemorado, para a mesma comemoração não tocar duas vezes. sem contadores para manter em sincronia, não há o que ficar desatualizado.
+**o progresso é calculado, não guardado.** o estágio da girafa vem do total de minutos em sessões de leitura, e a sequência de dias vem dos dias do calendário com pelo menos um minuto contado. além das sessões, o app só salva o estágio mais alto já comemorado, para a mesma comemoração não tocar duas vezes. os widgets recebem uma cópia calculada. sem contadores no banco para manter em sincronia, há menos o que ficar desatualizado.
 
-**os estágios nunca voltam.** a girafa começa curiosa, vira leitora com dez horas e guardiã das histórias com quarenta. um mês devagar não desfaz isso.
+**os estágios não voltam.** a girafa começa curiosa, vira leitora com dez horas e guardiã das histórias com quarenta. um mês devagar não desfaz isso; só apagar todos os dados recomeça.
 
-**os dados ficam no aparelho.** não há sincronização na primeira versão, e o app exporta o que você salvou. os modelos de dados foram escritos já compatíveis com sincronização em nuvem, então incluí-la depois não significa reescrevê-los.
+**os dados ficam no aparelho.** não há sincronização na primeira versão, e o app exporta o que você salvou. os modelos de dados foram escritos já compatíveis com sincronização em nuvem, para que incluí-la depois não exija reescrevê-los.
 
 **pixel art no lugar do 3d.** o mascote começou como uma girafa em 3d. trocar por sprites cortou escopo o bastante para o ciclo principal funcionar bem: começar a sessão, ler, voltar, ver a girafa.
 
-**o app fala em "tempo em sessões de leitura", nunca que você leu.** ele consegue medir a sessão, não o que aconteceu nela, e o texto é honesto sobre isso.
+**o app prefere falar em "tempo em sessões de leitura".** ele consegue medir a sessão, não o que aconteceu nela, e as estatísticas são escritas assim.
 
 ## concessões
 
-o sistema só agenda atividade do aparelho em blocos de pelo menos quinze minutos. por isso, quando uma sessão pausada é retomada com menos do que isso, ela continua sem bloqueio, em vez de esticar a sessão ou impedir a retomada.
+o plano é usar o agendamento de atividade do sistema, que só trabalha em blocos de pelo menos quinze minutos. por isso a regra atual é: quando uma sessão pausada é retomada com menos do que isso, ela continua sem bloqueio, em vez de esticar a sessão ou impedir a retomada. essa regra ainda pode mudar quando o bloqueio real entrar.
 
-a busca por isbn depende de uma api pública brasileira, e a cobertura dela tem falhas. o cadastro manual está sempre disponível.
+a busca por isbn depende de uma api pública brasileira, e ela pode não ter o livro. o cadastro manual está sempre disponível.
 
 ## design
 
-o estilo é um cantinho pixel aconchegante: fundo de papel creme, sombras duras e nenhum gradiente. a girafa usa sempre um cachecol vermelho, e os sprites só são ampliados por números inteiros, para nenhum pixel ser partido.
+o estilo é um cantinho pixel aconchegante: fundo de papel creme, sombras duras e sem gradientes decorativos. a girafa usa sempre um cachecol vermelho, e cada pixel do desenho ocupa um número inteiro de pixels da tela, sem suavização.
 
 o app fica sempre em tema claro, menos durante a sessão, que tem um tema noturno. o tom é acolhedor e nunca de culpa, e o mascote não fala nada enquanto você lê.
 
