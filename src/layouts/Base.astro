@@ -82,11 +82,13 @@ const siteJsonLd = {
     {alternates.map((alternate) => (
       <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
     ))}
+    {/* Absolute: the links page is also served at me.joaoac.com, where a relative path would
+        point search engines at a second copy of the feed. */}
     <link
       rel="alternate"
       type="application/rss+xml"
       title={SITE_NAME}
-      href={localizedPath('/feed.xml', locale)}
+      href={absoluteUrl(localizedPath('/feed.xml', locale))}
     />
     <link rel="icon" href="/icon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

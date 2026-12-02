@@ -152,6 +152,19 @@ describe('built pages', () => {
     }
   });
 
+  it('every page links the feed on the canonical host', () => {
+    for (const page of pages) {
+      assert.match(
+        first(
+          page.html,
+          /<link rel="alternate" type="application\/rss\+xml"[^>]* href="([^"]+)"/,
+        ) ?? '',
+        /^https:\/\/www\.joaoac\.com\/(en\/)?feed\.xml$/,
+        page.path,
+      );
+    }
+  });
+
   it('the html language matches the URL', () => {
     for (const page of pages) {
       assert.equal(first(page.html, /<html lang="([^"]+)"/), page.english ? 'en' : 'pt-BR');
