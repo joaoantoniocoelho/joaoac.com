@@ -18,8 +18,6 @@ export type Project = {
   stack: string;
   // What the product is to a search engine: a site used in the browser or an app installed on a phone.
   kind: 'web' | 'ios';
-  // Background for the project's tile on the home page; tiles without one keep the default.
-  tint?: string;
 };
 
 export const projects: Project[] = [
@@ -65,7 +63,6 @@ export const projects: Project[] = [
     status: 'coming-soon',
     name: 'por quê?',
     url: 'https://porque.app',
-    tint: '#fdf3cf',
     tagline: {
       en: 'one interesting question a day.',
       'pt-BR': 'uma pergunta interessante por dia.',
@@ -103,7 +100,6 @@ export const projects: Project[] = [
     status: 'coming-soon',
     name: 'alturo',
     url: 'https://usealturo.app',
-    tint: '#ffe9d6',
     tagline: {
       en: 'a little more focus for your reading time.',
       'pt-BR': 'um pouco mais de foco na hora de ler.',

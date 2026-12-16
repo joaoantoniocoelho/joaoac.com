@@ -1,0 +1,149 @@
+---
+title: "terceirizei o código, não a responsabilidade"
+description: "o que significa entender um código que não escrevi, e o que continua sendo meu quando a implementação fica com agentes."
+date: "2026-12-16"
+tags:
+  - ai
+  - engineering
+---
+
+em março de 2025, escrevi um texto sobre como a ia estava mudando meu jeito de programar. naquela época, eu já usava bastante essas ferramentas e começava a me questionar sobre o que significava ser um engenheiro de software quando boa parte do código podia ser escrita por um modelo.
+
+ao longo de 2026, essa mudança foi bem mais longe do que eu imaginava.
+
+comecei usando copilot e, depois, claude code dentro da IDE. aos poucos, fui passando mais tempo no terminal. quando percebi, praticamente não usava mais a IDE para escrever código. hoje costumo deixar o Zed aberto para acompanhar o projeto, mas boa parte do meu trabalho acontece em sessões com agentes.
+
+ainda leio código. só que a distância entre decidir o que precisa ser feito e escrever a implementação ficou muito maior.
+
+e isso me trouxe um problema que não tinha com a mesma intensidade antes: como confiar no software que estou entregando se não fui eu que escrevi e não acompanhei todas as decisões de implementação?
+
+## o que significa entender código?
+
+acho que, antes de discutir o quanto precisamos entender de código gerado por ia, vale discutir o que exatamente estamos chamando de entendimento.
+
+imagina uma aplicação React que tem uma página com um formulário, algum estado compartilhado e uma requisição para uma API.
+
+posso entender como cada componente foi implementado, o que acontece dentro de cada hook e como o estado é atualizado. também posso entender o comportamento da página, por que o estado foi organizado daquela forma, quais dados precisam ser persistidos e o que deve acontecer quando a requisição falha.
+
+essas coisas estão relacionadas, mas não são a mesma coisa.
+
+quando avalio uma solução hoje, tenho me preocupado principalmente em entender:
+
+- qual problema estamos tentando resolver;
+- quais alternativas foram consideradas e por que não foram escolhidas;
+- como a solução escolhida funciona e quais são seus trade-offs;
+- quais consequências essa decisão pode ter para o sistema.
+
+dependendo da mudança, entender essas coisas exige que eu vá até o código e examine uma implementação em detalhes. em outras, consigo ter uma compreensão suficiente do que está sendo feito sem conhecer cada função individualmente.
+
+![diagrama: quatro níveis de compreensão empilhados (consequências, decisões, comportamento e implementação) atravessados por duas sondas. a de uma mudança de layout passa por consequências e decisões e para no comportamento; a de uma reserva de estoque desce até a implementação.](../../assets/posts/understanding-levels.pt-BR.png)
+
+uma distinção que acho importante aqui é entre não conhecer antecipadamente cada linha e não ser capaz de investigar o que o código faz.
+
+se alguma coisa der errado, quero conseguir recorrer à implementação, entender o mecanismo e descobrir onde está o problema. se eu não consigo fazer isso sem depender de uma explicação do próprio agente, acho que existe um problema de compreensão que merece atenção.
+
+## imagina que precisamos melhorar a performance de um e-commerce
+
+digamos que temos uma página de produto consultando o banco de dados para exibir a disponibilidade de estoque. a ideia é reduzir o número de consultas feitas por essa página.
+
+uma solução plausível seria adicionar um cache com Redis.
+
+um agente poderia implementar isso, configurar a expiração das chaves, escrever os testes e entregar um código perfeitamente legível. até aí, tudo certo.
+
+mas existe uma diferença importante entre usar esse cache para mostrar ao usuário que um produto está disponível e usá-lo para decidir se uma compra pode ser concluída.
+
+se a página mostra um estoque desatualizado por alguns segundos, talvez seja uma experiência aceitável, desde que a disponibilidade seja confirmada no checkout.
+
+se duas pessoas tentam comprar a última unidade de um produto, o sistema precisa garantir que aquela unidade seja reservada apenas uma vez. consultar um valor de estoque em cache antes de finalizar a compra não garante isso.
+
+uma possibilidade seria manter a disponibilidade exibida na página em cache e controlar a reserva no banco de dados, com uma atualização atômica condicionada à existência de estoque suficiente. outra seria não adicionar cache nenhum, dependendo do volume de consultas e de onde está o gargalo.
+
+em qualquer uma dessas opções, ainda precisamos pensar em cancelamentos, expiração de reservas e no que acontece quando uma operação falha.
+
+![diagrama do exemplo hipotético em duas partes. na página de produto, a página consulta um cache que lê do banco de dados e pode ficar alguns segundos desatualizado. no checkout, as compras A e B disputam a última unidade direto no banco de dados, a fonte de verdade, com uma atualização atômica: o estoque vai de 1 para 0, uma compra é reservada e a outra é recusada por falta de estoque.](../../assets/posts/stock-reservation.pt-BR.png)
+
+percebe que nenhuma dessas discussões depende de saber como o agente escreveu o código para conectar ao Redis?
+
+o problema mais interessante está na decisão de adicionar cache, no lugar em que ele será usado e nas garantias que o sistema precisa oferecer.
+
+claro que os detalhes da implementação da reserva também importam. uma transação escrita de forma incorreta pode invalidar todo o raciocínio anterior. é justamente uma das partes em que faria sentido olhar o código com mais atenção.
+
+o que não quero é descobrir somente na revisão final que o plano inteiro partiu de uma premissa errada.
+
+## como tenho trabalhado com agentes
+
+hoje, quando recebo uma feature, começo lendo o que precisa ser feito. depois, passo esse contexto para um agente elaborar um plano de implementação.
+
+uma coisa que passei a fazer questão de ter nesse documento é o registro das soluções que foram consideradas e descartadas, junto com o motivo de terem sido descartadas.
+
+não quero apenas ler que vamos utilizar uma fila para processar determinado evento. quero entender por que faz sentido utilizar uma fila em vez de resolver o problema de forma síncrona, por exemplo. o que acontece se um evento for entregue mais de uma vez? como vamos lidar com falhas? o que o usuário precisa saber enquanto o processamento não terminou?
+
+isso depende bastante do problema que estamos resolvendo, obviamente. não é necessário produzir um documento de arquitetura enorme para cada pequena mudança.
+
+depois de ler o plano, peço a outro agente que faça uma revisão adversarial. a ideia é que ele questione a proposta, procure problemas e sugira correções, que voltam para o agente responsável pelo planejamento. eles iteram até o fim do ciclo de revisão que defini.
+
+leio o plano novamente e decido se ele está pronto para implementação.
+
+quando aprovo, a implementação fica com o agente. no final, há outra etapa de revisão adversarial, desta vez sobre o código. ainda faço minha leitura antes de abrir o PR.
+
+![diagrama do fluxo, alternando entre mim e os agentes: leio o problema, um agente escreve o plano com as alternativas descartadas, leio o plano, outro agente faz a revisão adversarial e devolve correções ao plano, leio de novo e aprovo, o agente implementa, outro agente faz a revisão adversarial do código e eu faço a leitura final antes de abrir o PR.](../../assets/posts/planning-flow.pt-BR.png)
+
+a diferença é que chego a essa última etapa com uma ideia muito mais clara do que estou procurando. tenho o plano, conheço as alternativas discutidas e sei quais decisões deveriam aparecer na implementação.
+
+a documentação também tem utilidade depois da entrega. se, daqui a alguns meses, surgir a dúvida de por que determinada solução foi escolhida, prefiro conseguir recuperar o contexto da decisão a ter que inferir tudo a partir do código atual.
+
+já escrevi sobre a parte de validação do meu workflow em [o agente não deveria ser o juiz do próprio código](https://www.joaoac.com/blog/the-agent-shouldnt-judge-its-own-code). continuo querendo verificações objetivas e uma revisão que não dependa exclusivamente do agente que implementou a mudança.
+
+mas nem uma revisão independente nem um conjunto de testes resolve, por si só, o problema de entender se estamos construindo a coisa certa.
+
+## será que estou deixando de aprender alguma coisa?
+
+acho que sim.
+
+já não tenho a mesma prática de escrever código à mão que tinha quando passava boa parte do dia fazendo isso. seria estranho se tivesse, considerando o quanto mudou a minha rotina.
+
+por outro lado, passei a dedicar muito mais atenção a decisões de arquitetura, à definição do problema e à avaliação das soluções propostas. coisas que sempre fizeram parte da engenharia de software, mas que agora ocupam uma parcela maior do meu trabalho.
+
+também percebo a importância de saber comunicar o que quero construir. a qualidade da especificação de uma tarefa faz diferença, especialmente quando o agente tem autonomia para tomar várias decisões ao longo da implementação.
+
+o que me deixa um pouco em dúvida é como essa troca de habilidades vai se comportar ao longo do tempo.
+
+boa parte da experiência que tenho para avaliar soluções, discutir trade-offs e identificar certos problemas veio justamente dos anos em que implementei coisas manualmente.
+
+se eu estivesse começando na profissão hoje, provavelmente não copiaria meu workflow atual. usaria a ia para estudar, explicar conceitos e me orientar, mas ainda tentaria implementar e depurar coisas por conta própria.
+
+não sei o quanto teria desenvolvido minha capacidade de avaliar uma solução se nunca tivesse passado pelo processo de construí-la e entender por que não estava funcionando.
+
+## quanto do código eu ainda deveria ler?
+
+há uma discussão interessante acontecendo sobre isso. no dia 14 de dezembro, a equipe do Go publicou [Go Contributions in the LLM Era](https://go.dev/blog/llm-era), explicando suas expectativas para contribuições ao projeto.
+
+entre elas está a capacidade de explicar cada linha alterada. a justificativa envolve não apenas a correção do software, mas também a manutenção de longo prazo, a responsabilidade com quem depende dele e o conhecimento que se desenvolve durante a implementação e a revisão.
+
+acho que o contexto importa bastante aqui. uma linguagem de programação e suas bibliotecas são peças das quais outros sistemas dependem. uma decisão problemática nesse nível pode ter consequências muito maiores do que uma mudança visual em uma aplicação.
+
+o documento da Oxide sobre [revisão técnica](https://rfd.shared.oxide.computer/rfd/0801) traz uma distinção que acho útil: a revisão precisa considerar o tipo de artefato e os riscos envolvidos, sem abandonar a leitura humana do código que será encaminhado para revisão.
+
+faz sentido pensar na profundidade da revisão considerando o impacto de uma mudança, a dificuldade de revertê-la e a capacidade de investigar problemas caso alguma coisa dê errado.
+
+uma alteração que muda quem pode acessar informações de outro usuário merece um nível de atenção diferente de uma alteração de layout. o mesmo vale, por exemplo, para migrations que modificam dados existentes ou para operações que movimentam dinheiro.
+
+são situações nas quais eu me sinto muito mais responsável por olhar os detalhes. e isso não tem necessariamente a ver com achar que um modelo é incapaz de implementar corretamente essas coisas.
+
+o problema é o que acontece se ele não implementar.
+
+acho que ainda precisamos manter o código compreensível, mesmo quando não somos nós que o escrevemos. o fato de um agente conseguir navegar em uma estrutura complexa não é motivo suficiente para aceitar uma complexidade que não deveria existir.
+
+## o que estamos delegando, afinal?
+
+não acho que toda pessoa que trabalha com software precise conhecer, no mesmo nível de detalhe, todas as linhas de tudo que ajuda a entregar.
+
+mas, no meu caso, continua sendo minha responsabilidade entender o problema, avaliar a solução, identificar onde preciso investigar mais e decidir se existem razões suficientes para confiar na mudança.
+
+se alguém me perguntar por que utilizei determinada abordagem, quero conseguir explicar a decisão. se a mudança não se comportar como esperado, quero ter condições de entender o problema.
+
+não considero meu processo atual uma resposta definitiva. provavelmente vou mudar bastante a forma como trabalho conforme as ferramentas evoluírem e conforme entender melhor quais riscos estou assumindo.
+
+o que mudou para mim em 2026 foi que escrever uma implementação deixou de ser o centro do meu trabalho. entender como um sistema funciona, e principalmente por que ele funciona daquela forma, ficou ainda mais relevante.
+
+**eu terceirizei boa parte da escrita de código. a responsabilidade pelo que estou entregando continua sendo minha.**

@@ -1,0 +1,114 @@
+---
+// Text-free illustration for each project, in the same vocabulary as the post covers instead of an app icon.
+type Props = { slug: string; dark?: boolean };
+
+const { slug, dark = false } = Astro.props;
+// tech digest: the day's links, ranked, with the pick in the accent color.
+const digestLinks = [
+  { width: 150, tone: 'ink' },
+  { width: 112, tone: 'ink' },
+  { width: 132, tone: 'accent' },
+  { width: 88, tone: 'soft' },
+  { width: 120, tone: 'soft' },
+];
+// por quê?: one question a day; the past ones are answered, today's is the accent, the rest are still to come.
+const DAYS = 7;
+const TODAY = 3;
+const days = Array.from({ length: DAYS }, (_, day) => ({ x: 62 + day * 46, day }));
+// alturo: reading stages, each taller than the one before, with the next still an outline.
+const STAGE_WIDTH = 38;
+const STAGE_BASE = 172;
+const stages = [
+  { height: 44, tone: 'soft' },
+  { height: 76, tone: 'ink' },
+  { height: 108, tone: 'accent' },
+  { height: 140, tone: 'next' },
+].map((stage, index) => ({ ...stage, x: 97 + index * (STAGE_WIDTH + 18) }));
+---
+
+<div class:list={['cover', { 'cover-dark': dark }]} aria-hidden="true">
+  <svg viewBox="0 0 400 200" fill="none">
+    {slug === 'tech-digest' &&
+      digestLinks.map((link, row) => (
+        <g class={`tone-${link.tone}`}>
+          <circle cx="116" cy={48 + row * 26} r="4" />
+          <rect x="134" y={44 + row * 26} width={link.width} height="8" rx="4" />
+        </g>
+      ))}
+    {slug === 'porque' &&
+      days.map(({ x, day }) =>
+        day === TODAY ? (
+          <circle class="tone-accent" cx={x} cy="100" r="18" />
+        ) : (
+          <circle class={day < TODAY ? 'tone-ink' : 'outline'} cx={x} cy="100" r="13" />
+        ),
+      )}
+    {slug === 'alturo' &&
+      stages.map((stage) => (
+        <rect
+          class={stage.tone === 'next' ? 'outline' : `tone-${stage.tone}`}
+          x={stage.x}
+          y={STAGE_BASE - stage.height}
+          width={STAGE_WIDTH}
+          height={stage.height}
+          rx="8"
+        />
+      ))}
+  </svg>
+</div>
+
+<style>
+  .cover {
+    --ink: var(--fg);
+    --soft: #b4b4ba;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: #ebebef;
+    transition: transform 0.7s var(--ease-out);
+  }
+
+  .cover-dark {
+    --ink: var(--on-dark);
+    --soft: var(--faint);
+    background: #000000;
+  }
+
+  svg {
+    width: auto;
+    height: 66%;
+    max-width: 80%;
+  }
+
+  .tone-ink {
+    fill: var(--ink);
+  }
+
+  .tone-soft {
+    fill: var(--soft);
+  }
+
+  .tone-accent {
+    fill: var(--accent);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  .outline {
+    stroke: var(--faint);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+  }
+
+  /* Same hover as the post covers: the cover zooms a little and the accent shape grows. */
+  :global([data-tilt-card]:hover) .cover {
+    transform: scale(1.05);
+  }
+
+  :global([data-tilt-card]:hover) .tone-accent {
+    transform: scale(1.22);
+  }
+</style>

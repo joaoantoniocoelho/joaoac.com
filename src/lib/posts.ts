@@ -7,7 +7,7 @@ export type PostData = {
   updated?: string | undefined;
   tags: string[];
   draft: boolean;
-  cover?: 'self-review' | 'overflowing-hours' | undefined;
+  cover?: 'self-review' | 'overflowing-hours' | 'weighed-paths' | undefined;
 };
 
 export type PostEntry = { id: string; data: PostData };
