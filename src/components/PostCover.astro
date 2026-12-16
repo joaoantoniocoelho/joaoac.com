@@ -30,6 +30,10 @@ const overflowHours = [
   [8, 3],
   [9, 2],
 ].map(([column = 0, row = 0]) => hourPosition(column, row));
+// Lines of code recede on the left; on the right, one decision is weighed against the alternatives left behind.
+const codeLines = [54, 84, 66, 96, 42, 72];
+const DECISION = { x: 206, y: 100 };
+const discardedPaths = [40, 160];
 const columns = size === 'large' ? 14 : 10;
 const cells = Array.from({ length: columns * 4 }, (_, index) => index);
 const owned = columns + Math.floor(columns / 2) - 1;
@@ -82,6 +86,23 @@ const owned = columns + Math.floor(columns / 2) - 1;
       {overflowHours.map(({ x, y }) => (
         <rect class="hour-overflow" x={x} y={y} width={HOUR_SIZE} height={HOUR_SIZE} rx="5" />
       ))}
+    </svg>
+  )}
+  {kind === 'weighed-paths' && (
+    <svg class="paths" viewBox="0 0 400 200" fill="none">
+      {codeLines.map((width, row) => (
+        <rect class="tone-soft" x="30" y={34 + row * 25} width={width} height="8" rx="4" />
+      ))}
+      <line class="path-lead" x1="146" y1={DECISION.y} x2={DECISION.x} y2={DECISION.y} />
+      {discardedPaths.map((y) => (
+        <g class="path-discarded">
+          <path d={`M${DECISION.x} ${DECISION.y} C 262 ${DECISION.y}, 262 ${y}, 318 ${y}`} />
+          <circle cx="330" cy={y} r="11" />
+        </g>
+      ))}
+      <line class="path-chosen" x1={DECISION.x} y1={DECISION.y} x2="318" y2={DECISION.y} />
+      <circle class="tone-ink" cx={DECISION.x} cy={DECISION.y} r="9" />
+      <circle class="tone-accent" cx="332" cy={DECISION.y} r="14" />
     </svg>
   )}
   {kind === 'lines' && (
@@ -157,8 +178,28 @@ const owned = columns + Math.floor(columns / 2) - 1;
     stroke-dasharray: 4 4;
   }
 
+  .path-lead {
+    stroke: var(--faint);
+    stroke-width: 2;
+    stroke-dasharray: 2 8;
+    stroke-linecap: round;
+  }
+
+  .path-discarded {
+    stroke: var(--faint);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+  }
+
+  .path-chosen {
+    stroke: var(--on-dark);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+
   .mirror,
-  .hours {
+  .hours,
+  .paths {
     width: auto;
     height: 66%;
     max-width: 80%;

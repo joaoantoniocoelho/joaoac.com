@@ -1,0 +1,150 @@
+---
+title: "i delegated the code, not the responsibility"
+description: "what it means to understand code i didn't write, and what stays mine when agents handle the implementation."
+date: "2026-12-16"
+cover: "weighed-paths"
+tags:
+  - ai
+  - engineering
+---
+
+in march 2025, i wrote about how ai was changing the way i write software. at the time, i was already using these tools quite a bit and beginning to question what it meant to be a software engineer when a model could write much of the code.
+
+throughout 2026, that change went much further than i expected.
+
+i started with copilot and later claude code inside the IDE. gradually, i spent more time in the terminal. before i knew it, i was barely using the IDE to write code anymore. today i usually keep Zed open to follow what's happening in the project, but much of my work takes place in sessions with agents.
+
+i still read code. it's just that the distance between deciding what needs to be done and writing the implementation has grown considerably.
+
+and that brought up a problem i hadn't faced to the same extent before: how can i trust the software i'm delivering if i didn't write it and didn't follow every implementation decision?
+
+## what does it mean to understand code?
+
+i think that before discussing how much ai-generated code we need to understand, it's worth discussing what we mean by understanding in the first place.
+
+imagine a React application with a page containing a form, some shared state, and an API request.
+
+i can understand how each component was implemented, what happens inside each hook, and how the state is updated. i can also understand how the page behaves, why the state is structured that way, what data needs to be persisted, and what should happen when the request fails.
+
+these things are related, but they aren't quite the same.
+
+when i evaluate a solution today, i'm mostly concerned with understanding:
+
+- which problem we're trying to solve;
+- which alternatives were considered and why they were rejected;
+- how the chosen solution works and what its trade-offs are;
+- what consequences that decision might have for the system.
+
+depending on the change, understanding these things requires going into the code and examining an implementation in detail. in others, i can develop a sufficient understanding of what's being done without knowing each individual function.
+
+![diagram: four stacked levels of understanding (consequences, decisions, behavior and implementation) crossed by two probes. the one for a layout change goes through consequences and decisions and stops at behavior; the one for a stock reservation goes all the way down to implementation.](../../assets/posts/understanding-levels.en.png)
+
+an important distinction here is between not knowing every line in advance and not being able to investigate what the code actually does.
+
+if something goes wrong, i want to be able to go back to the implementation, understand the mechanism, and find the problem. if i can't do that without relying on the agent itself to explain it to me, i think there's a gap in my understanding worth addressing.
+
+## imagine we need to improve the performance of an e-commerce application
+
+say we have a product page querying the database to display stock availability. the idea is to reduce the number of queries made by that page.
+
+one plausible solution would be to introduce a Redis cache.
+
+an agent could implement it, configure key expiration, write tests, and deliver perfectly readable code. so far, so good.
+
+but there's an important difference between using that cache to show users that a product is available and using it to decide whether a purchase can be completed.
+
+if the product page displays stale inventory for a few seconds, that might be an acceptable experience, as long as availability is confirmed at checkout.
+
+if two people try to buy the last unit of a product, the system needs to ensure that the unit is reserved only once. checking a cached inventory value before finalizing the purchase doesn't guarantee that.
+
+one option would be to cache availability for the product page and control reservations in the database through an atomic update conditional on sufficient stock. another would be not to introduce a cache at all, depending on the volume of queries and where the bottleneck actually is.
+
+with either approach, we still need to think about cancellations, reservation expiration, and what happens when an operation fails.
+
+![diagram of the hypothetical example in two parts. on the product page, the page reads from a cache that reads from the database and may be a few seconds stale. at checkout, purchases A and B compete for the last unit directly in the database, the source of truth, through an atomic update: stock goes from 1 to 0, one purchase is reserved and the other is rejected for being out of stock.](../../assets/posts/stock-reservation.en.png)
+
+notice that none of these discussions depends on knowing how the agent wrote the code to connect to Redis.
+
+the more interesting problem is deciding whether to introduce a cache, where to use it, and what guarantees the system needs to provide.
+
+of course, the implementation details of the reservation also matter. an incorrectly written transaction could invalidate all the reasoning that came before it. that's precisely the kind of part where it would make sense to look at the code more closely.
+
+what i don't want is to discover only during the final review that the entire plan was based on a bad assumption.
+
+## how i'm working with agents
+
+today, when i receive a feature, i start by reading what needs to be done. then i give that context to an agent to produce an implementation plan.
+
+one thing i've come to insist on in that document is a record of the solutions that were considered and rejected, along with the reasons for rejecting them.
+
+i don't just want to read that we're going to use a queue to process an event. i want to understand why using a queue makes sense instead of handling the problem synchronously, for example. what happens if an event is delivered more than once? how are we going to handle failures? what does the user need to know while processing is still ongoing?
+
+obviously, this depends quite a bit on the problem we're solving. there's no need to produce an enormous architecture document for every small change.
+
+after reading the plan, i ask another agent to perform an adversarial review. the idea is to challenge the proposal, find problems, and suggest corrections that go back to the agent responsible for planning. they iterate until the review cycle i've defined is complete.
+
+i read the plan again and decide whether it's ready for implementation.
+
+when i approve it, the agent takes care of the implementation. there's another adversarial review at the end, this time of the code. i still read the changes before opening the PR.
+
+![diagram of the workflow, alternating between me and the agents: i read the problem, an agent writes the plan with the rejected alternatives, i read the plan, another agent runs an adversarial review and sends corrections back to the plan, i read it again and approve, the agent implements, another agent runs an adversarial review of the code, and i do the final read before opening the PR.](../../assets/posts/planning-flow.en.png)
+
+the difference is that i get to this last step with a much clearer idea of what i'm looking for. i have the plan, know the alternatives we discussed, and know which decisions should be reflected in the implementation.
+
+the documentation is also useful after delivery. if, a few months from now, a question comes up about why a particular solution was chosen, i'd rather be able to recover the context of that decision than have to infer everything from the current code.
+
+i've already written about the validation side of my workflow in [the agent shouldn't be the judge of its own code](https://www.joaoac.com/en/blog/the-agent-shouldnt-judge-its-own-code). i still want objective checks and a review that doesn't depend exclusively on the agent that implemented the change.
+
+but neither an independent review nor a set of tests can, on its own, answer whether we're building the right thing.
+
+## am i missing out on learning something?
+
+i think so.
+
+i no longer get the same amount of practice writing code by hand as i did when i spent most of my day doing it. it would be strange if i did, considering how much my routine has changed.
+
+on the other hand, i've come to spend much more attention on architecture decisions, defining problems, and evaluating proposed solutions. things that have always been part of software engineering but now occupy a larger part of my work.
+
+i've also noticed the importance of being able to communicate what i want to build. the quality of a task's specification makes a difference, especially when an agent has the autonomy to make a number of decisions during implementation.
+
+what i'm less sure about is how this exchange of skills will play out over time.
+
+much of the experience i have to evaluate solutions, discuss trade-offs, and identify certain problems came precisely from the years i spent implementing things manually.
+
+if i were getting into the profession today, i probably wouldn't copy my current workflow. i'd use ai to study, explain concepts, and guide me, but i'd still try to implement and debug things on my own.
+
+i don't know how much i would have developed my ability to evaluate solutions if i'd never gone through the process of building them and understanding why they didn't work.
+
+## how much of the code should i still read?
+
+there's an interesting discussion happening around this. on december 14, the Go team published [Go Contributions in the LLM Era](https://go.dev/blog/llm-era), explaining its expectations for contributions to the project.
+
+these include being able to explain every changed line. the reasoning involves not just software correctness, but long-term maintenance, responsibility to the people who depend on it, and the understanding gained through implementation and review.
+
+i think the context matters quite a bit here. a programming language and its libraries are building blocks other systems depend on. a problematic decision at that level can have much greater consequences than a visual change in an application.
+
+Oxide's document on [technical review](https://rfd.shared.oxide.computer/rfd/0801) makes a distinction i find useful: the review needs to account for the kind of artifact and the risks involved, without abandoning human reading of the code submitted for review.
+
+it makes sense to think about review depth in terms of the impact of a change, how difficult it is to reverse, and how we can investigate problems if something goes wrong.
+
+a change that affects who can access another user's information deserves a different level of attention than a layout change. the same goes, for example, for migrations that modify existing data or operations that move money.
+
+these are situations where i feel a much greater responsibility to look closely at the details. and it doesn't necessarily have to do with thinking a model is incapable of implementing these things correctly.
+
+the problem is what happens if it doesn't.
+
+i think we still need to keep code comprehensible, even when we're not the ones writing it. the fact that an agent can navigate a complex structure isn't a good enough reason to accept complexity that doesn't need to be there.
+
+## what are we delegating, exactly?
+
+i don't think everyone who works with software needs to know every line of everything they help deliver to the same level of detail.
+
+but in my case, it's still my responsibility to understand the problem, evaluate the solution, identify where i need to look more closely, and decide whether there are enough reasons to trust the change.
+
+if someone asks me why i used a particular approach, i want to be able to explain the decision. if the change doesn't behave as expected, i want to be able to understand the problem.
+
+i don't consider my current process a definitive answer. i'll probably change the way i work quite a bit as the tools evolve and as i better understand the risks i'm taking.
+
+what changed for me in 2026 is that writing the implementation stopped being the center of my work. understanding how a system works, and especially why it works that way, became even more relevant.
+
+**i've delegated much of the writing of code. the responsibility for what i'm delivering is still mine.**
