@@ -69,10 +69,14 @@ describe('formatPostDate', () => {
 });
 
 describe('topicsOf', () => {
-  it('returns each topic once, in first-seen order', () => {
-    assert.deepEqual(topicsOf([{ topic: 'ai' }, { topic: 'security' }, { topic: 'ai' }]), [
-      'ai',
-      'security',
-    ]);
+  it('returns every tag once, in first-seen order', () => {
+    assert.deepEqual(
+      topicsOf([
+        { tags: ['ai', 'career'] },
+        { tags: ['security'] },
+        { tags: ['ai', 'engineering'] },
+      ]),
+      ['ai', 'career', 'security', 'engineering'],
+    );
   });
 });

@@ -14,7 +14,7 @@ const dark = post.topic === 'ai';
 <a
   class:list={['post-tile', 'tile', { 'tile-dark': dark }]}
   href={localizedPath(`/blog/${post.slug}`, locale)}
-  data-topic={post.topic}
+  data-topics={post.tags.join(' ')}
   data-tilt-card
   data-tilt-strength="0.5"
   data-tilt-perspective="1000"
@@ -23,7 +23,7 @@ const dark = post.topic === 'ai';
     <PostCover topic={post.topic} cover={post.cover} />
   </div>
   <div class="text">
-    <span class="eyebrow">{topicLabel(post.topic, locale)}</span>
+    <span class="eyebrow">{post.tags.map((tag) => topicLabel(tag, locale)).join(' · ')}</span>
     <h2>{post.title}</h2>
     <p>{post.description}</p>
     <time datetime={post.date}>{formatPostDate(post.date, locale)}</time>

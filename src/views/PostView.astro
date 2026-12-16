@@ -67,7 +67,7 @@ const jsonLd = {
         ‹ {t.back}
       </a>
       <p class="eyebrow meta">
-        {topicLabel(post.topic, locale)} ·{' '}
+        {post.tags.map((tag) => topicLabel(tag, locale)).join(' · ')} ·{' '}
         <time datetime={post.date}>{formatPostDate(post.date, locale)}</time>
       </p>
       <h1>{post.title}</h1>

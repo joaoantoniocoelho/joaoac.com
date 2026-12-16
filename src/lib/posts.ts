@@ -74,6 +74,7 @@ export function formatPostDate(date: string, locale: Locale): string {
     .toLocaleLowerCase(locale);
 }
 
-export function topicsOf(posts: readonly { topic: string }[]): string[] {
-  return Array.from(new Set(posts.map((post) => post.topic)));
+// Every tag counts as a topic to filter by; a post's first tag stays its main topic.
+export function topicsOf(posts: readonly { tags: readonly string[] }[]): string[] {
+  return Array.from(new Set(posts.flatMap((post) => post.tags)));
 }
