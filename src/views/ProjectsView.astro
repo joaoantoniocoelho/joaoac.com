@@ -36,12 +36,10 @@ const t = ui[locale].projects;
   </section>
 
   <div class="page-wide list">
-    {projects.map((project, index) => (
+    {projects.map((project) => (
       <Poster
-        class:list={['project', { lead: index === 0 }]}
+        class="project"
         id={project.slug}
-        shape={index === 0 ? 'wide' : 'portrait'}
-        flip={index === 2}
         title={project.name}
         eyebrow={project.status === 'live' ? t.live : t.comingSoon}
         description={project.oneLiner[locale]}
@@ -75,33 +73,22 @@ const t = ui[locale].projects;
     color: var(--fg);
   }
 
+  /* The same wall as the texts: every project gets a poster of the same size. */
   .list {
     padding-top: 56px;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
     gap: 12px;
   }
 
   .list :global(.project) {
-    scroll-margin-top: 24px;
-  }
-
-  /* The first project opens the page as a spread; the others are posters. */
-  .list :global(.lead) {
-    grid-column: 1 / -1;
-  }
-
-  .list :global(.poster-portrait) {
     aspect-ratio: auto;
-    min-height: 560px;
-  }
-
-  .list :global(.poster-portrait .poster-title) {
-    font-size: clamp(40px, 12cqi, 68px);
+    scroll-margin-top: 24px;
+    --art-share: 64cqi;
   }
 
   .list :global(.poster-description) {
-    font-size: 17px;
+    font-size: 15px;
   }
 
   .project-actions {
@@ -115,16 +102,5 @@ const t = ui[locale].projects;
   .list :global(.poster-dark) .pill {
     background: var(--on-dark);
     color: var(--fg);
-  }
-
-  @media (max-width: 759px) {
-    .list {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .list :global(.poster-portrait) {
-      min-height: 0;
-      aspect-ratio: 4 / 5;
-    }
   }
 </style>

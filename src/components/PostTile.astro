@@ -8,9 +8,9 @@ import { localizedPath, type Locale } from '../lib/locale.ts';
 import { formatPostDate } from '../lib/posts.ts';
 import { topicLabel } from '../lib/ui.ts';
 
-type Props = { post: SitePost; locale: Locale; flip?: boolean };
+type Props = { post: SitePost; locale: Locale };
 
-const { post, locale, flip = false } = Astro.props;
+const { post, locale } = Astro.props;
 ---
 
 <Poster
@@ -18,7 +18,6 @@ const { post, locale, flip = false } = Astro.props;
   title={post.title}
   tone={post.tone}
   art={post.art}
-  flip={flip}
   href={localizedPath(`/blog/${post.slug}`, locale)}
   data-topics={post.tags.join(' ')}
   data-tilt-card

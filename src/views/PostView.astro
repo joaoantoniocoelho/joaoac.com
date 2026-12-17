@@ -138,8 +138,8 @@ const jsonLd = {
         <Punct text={t.more} />
       </h2>
       <div class="more-grid">
-        {otherPosts.map((other, index) => (
-          <PostTile post={other} locale={locale} flip={index % 2 === 1} />
+        {otherPosts.map((other) => (
+          <PostTile post={other} locale={locale} />
         ))}
       </div>
     </section>

@@ -23,14 +23,15 @@ and a piece of art, on paper (`tone: light`) or ink (`tone: dark`), with a light
 | ----------------------------- | ----------------------------------- |
 | home, latest text             | wide, with description and link     |
 | home, other texts             | landscape pair, title above the art |
-| blog listing, more texts      | portrait, every other one flipped   |
+| blog listing, more texts      | portrait, title above the art       |
 | article and case study header | wide, holds the `h1`                |
-| projects page                 | the first wide, the rest portrait   |
+| projects page                 | portrait, all the same size         |
 | share images (`/og/...png`)   | 1200×630, same layout               |
 
 rules of composition:
 
-- no two neighbours look the same: alternate `flip` (art above or below the text) and let tone vary
+- posters of the same size read the same way: title above, art below. neighbours differ by tone
+  and by their art, not by layout
 - one subject per poster, large, allowed to touch or cross an edge
 - text never sits on top of the art, and no text is baked into an image
 - orange appears once in the art and once in the title's punctuation, nowhere else

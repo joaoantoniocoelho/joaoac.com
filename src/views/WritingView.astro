@@ -39,8 +39,8 @@ const filters = [
   </section>
 
   <section class="page-wide grid" aria-label={t.title}>
-    {posts.map((post, index) => (
-      <PostTile post={post} locale={locale} flip={index % 2 === 1} />
+    {posts.map((post) => (
+      <PostTile post={post} locale={locale} />
     ))}
   </section>
 
