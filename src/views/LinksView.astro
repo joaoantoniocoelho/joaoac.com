@@ -86,7 +86,6 @@ const brandStyle = (icon: SocialIconName) => {
           title={t.writing}
           heading="h2"
           description={latestPost?.title}
-          flip
         >
           {latestPost && <PostCover slot="art" topic={latestPost.topic} cover={latestPost.cover} />}
         </Poster>
@@ -100,7 +99,6 @@ const brandStyle = (icon: SocialIconName) => {
           title={t.projects}
           heading="h2"
           description={projects.map((project) => project.name).join(' · ')}
-          flip
         >
           {leadProject && <ProjectCover slot="art" slug={leadProject.slug} />}
         </Poster>
@@ -286,10 +284,9 @@ const brandStyle = (icon: SocialIconName) => {
     transform: translateY(-3px);
   }
 
-  /* The newsletter is the page's main poster: landscape, with the art above the text. */
+  /* The newsletter is the page's main poster. */
   .cards :global(.digest-poster) {
     aspect-ratio: auto;
-    flex-direction: column-reverse;
     text-align: left;
     box-shadow: 0 22px 44px rgb(0 0 0 / 22%);
     --art-share: 52cqi;

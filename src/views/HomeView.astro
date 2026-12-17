@@ -118,7 +118,6 @@ const topicsLine = (tags: string[]) => tags.map((tag) => topicLabel(tag, locale)
         <Poster
           class="project"
           heading="h3"
-          flip
           title={project.name}
           eyebrow={project.status === 'live' ? t.projects.live : t.home.comingSoon}
           description={project.tagline[locale]}
@@ -143,7 +142,6 @@ const topicsLine = (tags: string[]) => tags.map((tag) => topicLabel(tag, locale)
     <Poster
       class="digest-poster"
       shape="wide"
-      flip
       tone="dark"
       art="rolled-newspaper"
       title="tech digest"
@@ -375,13 +373,8 @@ const topicsLine = (tags: string[]) => tags.map((tag) => topicLabel(tag, locale)
       scroll-snap-align: start;
     }
 
-    /* Every slide reads the same way: the art on top, then topic and title. The description, the
-       date and the link text stay on the page the slide opens. */
-    .rail :global(.poster) {
-      flex-direction: column-reverse;
-      justify-content: flex-end;
-    }
-
+    /* A slide keeps the topic, the title and the art. The description, the date and the link
+       text stay on the page the slide opens. */
     .rail :global(.poster-art) {
       flex: none;
       aspect-ratio: 3 / 2;
@@ -389,14 +382,13 @@ const topicsLine = (tags: string[]) => tags.map((tag) => topicLabel(tag, locale)
 
     .rail :global(.poster-img) {
       object-position: center;
-      padding-top: 14px;
+      padding-bottom: 14px;
     }
 
     .rail :global(.poster-text) {
-      flex: 1;
       justify-content: flex-start;
       gap: 6px;
-      padding: 14px 20px 22px;
+      padding: 20px 20px 10px;
     }
 
     .rail :global(.poster-title) {
