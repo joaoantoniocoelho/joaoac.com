@@ -11,7 +11,7 @@ o agente recebe uma tarefa, planeja a implementação, escreve o código, cria o
 
 tem alguma coisa estranha nesse fluxo.
 
-![diagrama: um único agente planeja, escreve o código, cria os testes, roda os checks, revisa o resultado e diz que terminou.](../../assets/posts/agent-every-role.pt-BR.png)
+![duas mãos idênticas se cumprimentando, saindo da mesma manga: um agente concordando consigo mesmo.](../../assets/art/same-sleeve.webp)
 
 em engenharia de software, code review por pares é uma prática comum por um motivo. quem implementou uma solução nem sempre é a melhor pessoa para encontrar os próprios erros. existe um viés natural em favor das decisões que você acabou de tomar.
 
@@ -138,7 +138,7 @@ também separei a implementação da entrega. normalmente, o agente deixa as alt
 
 a revisão por agente faz parte desse fluxo, mas ainda é acionada manualmente. é uma das coisas que pretendo melhorar.
 
-![diagrama do fluxo, alternando entre julgamento e código: o agente implementa, o scripts/check roda, outro agente revisa com /review, o /ship roda o check de novo e abre o PR em draft, o CI roda o mesmo check em todo PR e uma pessoa revisa antes de ir para produção.](../../assets/posts/harness-flow.pt-BR.png)
+![três catracas em fila, a última em laranja: as verificações pelas quais uma mudança passa antes de chegar à produção.](../../assets/art/three-turnstiles.webp)
 
 não considero o harness uma solução definitiva. ele é uma tentativa de transformar expectativas que estavam espalhadas em instruções em verificações mais consistentes.
 

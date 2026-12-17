@@ -14,7 +14,7 @@ an agent receives a task, plans the implementation, writes the code, creates the
 
 there's something odd about that workflow.
 
-![diagram: a single agent plans, writes the code, creates the tests, runs the checks, reviews the result and says it's done.](../../assets/posts/agent-every-role.en.png)
+![two identical hands shaking each other, both coming out of the same sleeve: one agent agreeing with itself.](../../assets/art/same-sleeve.webp)
 
 peer code review is a common practice in software engineering for a reason. the person who implemented a solution isn't always the best person to spot its flaws. there's a natural bias toward decisions you've just made.
 
@@ -141,7 +141,7 @@ i've also separated implementation from delivery. normally, the agent leaves the
 
 agent-based review is part of this workflow, but i still trigger it manually. that's one of the things i plan to improve.
 
-![diagram of the workflow, alternating between judgment and code: the agent implements, scripts/check runs, another agent reviews with /review, /ship runs the check again and opens a draft PR, CI runs the same check on every PR, and a human reviews before production.](../../assets/posts/harness-flow.en.png)
+![three turnstiles in a row, the last one in orange: the checks a change goes through before it reaches production.](../../assets/art/three-turnstiles.webp)
 
 i don't consider the harness a definitive solution. it's an attempt to turn expectations scattered across instructions into more consistent checks.
 

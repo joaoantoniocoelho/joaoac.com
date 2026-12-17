@@ -40,7 +40,7 @@ when i evaluate a solution today, i'm mostly concerned with understanding:
 
 depending on the change, understanding these things requires going into the code and examining an implementation in detail. in others, i can develop a sufficient understanding of what's being done without knowing each individual function.
 
-![diagram: four stacked levels of understanding (consequences, decisions, behavior and implementation) crossed by two probes. the one for a layout change goes through consequences and decisions and stops at behavior; the one for a stock reservation goes all the way down to implementation.](../../assets/posts/understanding-levels.en.png)
+![a chest of four drawers with a plumb line lowered to the bottom one: how deep i need to understand depends on the change.](../../assets/art/plumb-drawers.webp)
 
 an important distinction here is between not knowing every line in advance and not being able to investigate what the code actually does.
 
@@ -64,7 +64,7 @@ one option would be to cache availability for the product page and control reser
 
 with either approach, we still need to think about cancellations, reservation expiration, and what happens when an operation fails.
 
-![diagram of the hypothetical example in two parts. on the product page, the page reads from a cache that reads from the database and may be a few seconds stale. at checkout, purchases A and B compete for the last unit directly in the database, the source of truth, through an atomic update: stock goes from 1 to 0, one purchase is reserved and the other is rejected for being out of stock.](../../assets/posts/stock-reservation.en.png)
+![two hands reaching for the only box left on an empty shelf: two purchases competing for the last unit in stock.](../../assets/art/last-box.webp)
 
 notice that none of these discussions depends on knowing how the agent wrote the code to connect to Redis.
 
@@ -90,7 +90,7 @@ i read the plan again and decide whether it's ready for implementation.
 
 when i approve it, the agent takes care of the implementation. there's another adversarial review at the end, this time of the code. i still read the changes before opening the PR.
 
-![diagram of the workflow, alternating between me and the agents: i read the problem, an agent writes the plan with the rejected alternatives, i read the plan, another agent runs an adversarial review and sends corrections back to the plan, i read it again and approve, the agent implements, another agent runs an adversarial review of the code, and i do the final read before opening the PR.](../../assets/posts/planning-flow.en.png)
+![one hand passing a relay baton to another: the work alternating between me and the agents.](../../assets/art/relay-baton.webp)
 
 the difference is that i get to this last step with a much clearer idea of what i'm looking for. i have the plan, know the alternatives we discussed, and know which decisions should be reflected in the implementation.
 
