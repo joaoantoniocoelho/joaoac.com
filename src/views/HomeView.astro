@@ -110,6 +110,33 @@ const topicsLine = (tags: string[]) => tags.map((tag) => topicLabel(tag, locale)
     </a>
   </section>
 
+  <section class="page-wide projects" aria-labelledby="home-projects">
+    <h2 class="section-title" id="home-projects">
+      <Punct text={t.home.projectsTitle} />
+    </h2>
+    <div class="project-grid rail">
+      {projects.map((project) => (
+        <Poster
+          class="project"
+          heading="h3"
+          flip
+          title={project.name}
+          eyebrow={project.status === 'live' ? t.projects.live : t.home.comingSoon}
+          description={project.tagline[locale]}
+          cta={t.home.learnMore}
+          tone={project.tone}
+          art={project.art}
+          href={`${localizedPath('/projects', locale)}#${project.slug}`}
+          data-tilt-card
+          data-tilt-strength="0.5"
+          data-tilt-perspective="1000"
+        >
+          <ProjectCover slot="art" slug={project.slug} />
+        </Poster>
+      ))}
+    </div>
+  </section>
+
   <section class="page-wide digest" aria-labelledby="home-follow">
     <h2 class="section-title follow-title" id="home-follow">
       <Punct text={t.home.followTitle} />
@@ -148,33 +175,6 @@ const topicsLine = (tags: string[]) => tags.map((tag) => topicLabel(tag, locale)
       </span>
       <span class="pill insta-cta">{t.home.instaFollow}</span>
     </a>
-  </section>
-
-  <section class="page-wide projects" aria-labelledby="home-projects">
-    <h2 class="section-title" id="home-projects">
-      <Punct text={t.home.projectsTitle} />
-    </h2>
-    <div class="project-grid rail">
-      {projects.map((project) => (
-        <Poster
-          class="project"
-          heading="h3"
-          flip
-          title={project.name}
-          eyebrow={project.status === 'live' ? t.projects.live : t.home.comingSoon}
-          description={project.tagline[locale]}
-          cta={t.home.learnMore}
-          tone={project.tone}
-          art={project.art}
-          href={`${localizedPath('/projects', locale)}#${project.slug}`}
-          data-tilt-card
-          data-tilt-strength="0.5"
-          data-tilt-perspective="1000"
-        >
-          <ProjectCover slot="art" slug={project.slug} />
-        </Poster>
-      ))}
-    </div>
   </section>
 </Base>
 
