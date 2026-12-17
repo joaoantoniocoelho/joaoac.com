@@ -3,10 +3,13 @@ import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CodeBlock from '../components/CodeBlock.astro';
 import PostCover from '../components/PostCover.astro';
+import Poster from '../components/Poster.astro';
+import Punct from '../components/Punct.astro';
 import PostTile from '../components/PostTile.astro';
 import { postsFor, type SitePost } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { PERSON_ID, PROFILE_PATH, authorJsonLd } from '../lib/person.ts';
+import { ogImagePath } from '../lib/og-image.ts';
 import { formatPostDate } from '../lib/posts.ts';
 import { absoluteUrl, publishedAt } from '../lib/seo.ts';
 import { SITE_URL, digestUrl } from '../lib/site.ts';
@@ -19,6 +22,7 @@ const t = ui[locale].post;
 const { Content } = await render(post.entry);
 const otherPosts = (await postsFor(locale)).filter((other) => other.slug !== post.slug).slice(0, 2);
 const url = absoluteUrl(localizedPath(`/blog/${post.slug}`, locale));
+const ogImage = ogImagePath(`/blog/${post.slug}`, locale);
 const shareLinks = [
   {
     label: 'linkedin',
@@ -40,7 +44,7 @@ const jsonLd = {
   author: authorJsonLd(locale),
   publisher: { '@id': PERSON_ID },
   isPartOf: { '@id': `${SITE_URL}/#website` },
-  image: `${SITE_URL}/avatar.png`,
+  image: absoluteUrl(ogImage),
   mainEntityOfPage: url,
   url,
   inLanguage: locale === 'pt-BR' ? 'pt-BR' : 'en-US',
@@ -54,6 +58,7 @@ const jsonLd = {
   title={post.title}
   description={post.description}
   ogType="article"
+  ogImage={ogImage}
   article={{
     publishedTime: publishedAt(post.date),
     modifiedTime: publishedAt(post.updated ?? post.date),
@@ -62,44 +67,52 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <article>
-    <header class="page-narrow head">
-      <a class="back underline-hover" href={localizedPath('/blog', locale)}>
-        ‹ {t.back}
-      </a>
-      <p class="eyebrow meta">
-        {post.tags.map((tag) => topicLabel(tag, locale)).join(' · ')} ·{' '}
-        <time datetime={post.date}>{formatPostDate(post.date, locale)}</time>
-      </p>
-      <h1>{post.title}</h1>
-      <p class="description">{post.description}</p>
-      <p class="byline">
-        {t.by}{' '}
-        <a class="underline-hover" href={localizedPath(PROFILE_PATH, locale)} rel="author">
-          joão coelho
+    <header class="head">
+      <div class="page-wide">
+        <a class="back underline-hover" href={localizedPath('/blog', locale)}>
+          ‹ {t.back}
         </a>
-      </p>
-      <div class="share">
-        <button
-          type="button"
-          class="pill-soft"
-          data-copy-url={url}
-          data-copied-label={t.linkCopied}
+        <Poster
+          class="opening"
+          shape="wide"
+          heading="h1"
+          title={post.title}
+          description={post.description}
+          tone={post.tone}
+          art={post.art}
+          eager
         >
-          {t.copyLink}
-        </button>
-        {shareLinks.map((link) => (
-          <a class="pill-soft" href={link.href} target="_blank" rel="noopener noreferrer">
-            {link.label}
+          <Fragment slot="eyebrow">
+            <span>{post.tags.map((tag) => topicLabel(tag, locale)).join(' · ')}</span>
+            <time datetime={post.date}>{formatPostDate(post.date, locale)}</time>
+          </Fragment>
+          <PostCover slot="art" topic={post.topic} cover={post.cover} size="large" />
+        </Poster>
+      </div>
+      <div class="page-narrow credits">
+        <p class="byline">
+          {t.by}{' '}
+          <a class="underline-hover" href={localizedPath(PROFILE_PATH, locale)} rel="author">
+            joão coelho
           </a>
-        ))}
+        </p>
+        <div class="share">
+          <button
+            type="button"
+            class="pill-soft"
+            data-copy-url={url}
+            data-copied-label={t.linkCopied}
+          >
+            {t.copyLink}
+          </button>
+          {shareLinks.map((link) => (
+            <a class="pill-soft" href={link.href} target="_blank" rel="noopener noreferrer">
+              {link.label}
+            </a>
+          ))}
+        </div>
       </div>
     </header>
-
-    <div class="page-wide">
-      <div class:list={['tile', 'cover', { 'tile-dark': post.topic === 'ai' }]}>
-        <PostCover topic={post.topic} cover={post.cover} size="large" />
-      </div>
-    </div>
 
     <div class="page-narrow prose">
       <Content components={{ pre: CodeBlock }} />
@@ -110,7 +123,7 @@ const jsonLd = {
     <div class="tile digest-tile">
       <span class="eyebrow">newsletter</span>
       <h2 class="digest-name" id="post-digest">
-        tech digest
+        tech digest<span class="punct punct-added"></span>
       </h2>
       <p class="digest-pitch">{t.digestPitch}</p>
       <a class="pill" href={digestUrl(locale, 'post')}>
@@ -122,11 +135,11 @@ const jsonLd = {
   {otherPosts.length > 0 && (
     <section class="page-wide more" aria-labelledby="more-writing">
       <h2 class="section-title" id="more-writing">
-        {t.more}
+        <Punct text={t.more} />
       </h2>
       <div class="more-grid">
-        {otherPosts.map((other) => (
-          <PostTile post={other} locale={locale} />
+        {otherPosts.map((other, index) => (
+          <PostTile post={other} locale={locale} flip={index % 2 === 1} />
         ))}
       </div>
     </section>
@@ -153,10 +166,10 @@ const jsonLd = {
 
   .digest-name {
     margin-top: 4px;
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.015em;
+    font-size: 34px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.035em;
   }
 
   .digest-pitch {
@@ -167,32 +180,44 @@ const jsonLd = {
   }
 
   .head {
-    padding-top: 56px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+    padding-top: 32px;
   }
 
   .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-left: 10px;
     font-size: 14px;
     color: var(--fg-secondary);
   }
 
-  .meta {
-    margin-top: 24px;
+  /* The opening spread: the title set as large as the page allows, the art beside it. */
+  .head :global(.opening) {
+    margin-top: 4px;
   }
 
-  h1 {
-    font-size: clamp(36px, 4.6vw, 48px);
-    line-height: 1.05;
-    font-weight: 700;
-    letter-spacing: -0.015em;
+  .head :global(.opening .poster-description) {
+    font-size: clamp(17px, 1.7cqi, 20px);
   }
 
-  .description {
-    font-size: 19px;
-    line-height: 1.4;
-    color: var(--fg-secondary);
+  @media (min-width: 760px) {
+    .head :global(.opening) {
+      min-height: 480px;
+    }
+
+    .head :global(.opening .poster-title) {
+      font-size: clamp(40px, 5.6cqi, 68px);
+    }
+  }
+
+  .credits {
+    padding-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
   }
 
   .byline {
@@ -205,30 +230,24 @@ const jsonLd = {
   }
 
   .share {
-    margin-top: 8px;
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
   }
 
-  .cover {
-    margin-top: 44px;
-    aspect-ratio: 16 / 7;
-  }
-
   .prose {
-    padding-top: 44px;
+    padding-top: 36px;
     font-size: 18px;
     line-height: 1.6;
     letter-spacing: -0.005em;
   }
 
   .prose :global(h2) {
-    margin-top: 48px;
-    font-size: 32px;
-    line-height: 1.15;
-    font-weight: 700;
-    letter-spacing: -0.015em;
+    margin-top: 52px;
+    font-size: 34px;
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: -0.03em;
   }
 
   .prose :global(h3) {
@@ -299,7 +318,7 @@ const jsonLd = {
 
   .more-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 360px));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 340px));
     justify-content: center;
     gap: 12px;
   }

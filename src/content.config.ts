@@ -17,6 +17,9 @@ const posts = defineCollection({
     tags: z.array(z.string()),
     draft: z.boolean().default(false),
     cover: z.enum(['self-review', 'overflowing-hours', 'weighed-paths']).optional(),
+    // Editorial art: a file name in src/assets/art (without extension) and the poster it was made for.
+    art: z.string().optional(),
+    tone: z.enum(['light', 'dark']).optional(),
   }),
 });
 

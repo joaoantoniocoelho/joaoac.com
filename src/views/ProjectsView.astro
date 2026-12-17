@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import Poster from '../components/Poster.astro';
 import ProjectCover from '../components/ProjectCover.astro';
+import Punct from '../components/Punct.astro';
 import { projects } from '../data/projects.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { PROFILE_PATH } from '../lib/person.ts';
@@ -21,7 +23,9 @@ const t = ui[locale].projects;
   jsonLd={projectsJsonLd(projects, locale)}
 >
   <section class="hero">
-    <h1 class="display">{t.title}</h1>
+    <h1 class="display">
+      <Punct text={t.title} />
+    </h1>
     <p class="credit">
       {t.creditBefore}{' '}
       <a class="underline-hover" href={localizedPath(PROFILE_PATH, locale)} rel="author">
@@ -32,33 +36,29 @@ const t = ui[locale].projects;
   </section>
 
   <div class="page-wide list">
-    {projects.map((project, index) => {
-      const live = project.status === 'live';
-      return (
-        <section
-          class:list={['tile', 'project', { 'tile-dark': live, lead: index === 0 }]}
-          id={project.slug}
-          aria-labelledby={`${project.slug}-title`}
-        >
-          <div class="project-cover">
-            <ProjectCover slug={project.slug} dark={live} />
-          </div>
-          <div class="project-text">
-            <span class="eyebrow">{live ? t.live : t.comingSoon}</span>
-            <h2 id={`${project.slug}-title`}>{project.name}</h2>
-            <p class="one-liner">{project.oneLiner[locale]}</p>
-            <div class="project-actions">
-              <a class="pill" href={project.url}>
-                {t.visit}
-              </a>
-              <a class="chevron-link" href={localizedPath(caseStudyPath(project.slug), locale)}>
-                {t.caseStudy}
-              </a>
-            </div>
-          </div>
-        </section>
-      );
-    })}
+    {projects.map((project, index) => (
+      <Poster
+        class:list={['project', { lead: index === 0 }]}
+        id={project.slug}
+        shape={index === 0 ? 'wide' : 'portrait'}
+        flip={index === 2}
+        title={project.name}
+        eyebrow={project.status === 'live' ? t.live : t.comingSoon}
+        description={project.oneLiner[locale]}
+        tone={project.tone}
+        art={project.art}
+      >
+        <div class="project-actions">
+          <a class="pill" href={project.url}>
+            {t.visit}
+          </a>
+          <a class="chevron-link" href={localizedPath(caseStudyPath(project.slug), locale)}>
+            {t.caseStudy}
+          </a>
+        </div>
+        <ProjectCover slot="art" slug={project.slug} />
+      </Poster>
+    ))}
   </div>
 </Base>
 
@@ -82,92 +82,49 @@ const t = ui[locale].projects;
     gap: 12px;
   }
 
-  .project {
-    display: flex;
-    flex-direction: column;
+  .list :global(.project) {
     scroll-margin-top: 24px;
   }
 
-  .project-cover {
-    aspect-ratio: 16 / 10;
-  }
-
-  .project-text {
-    flex: 1;
-    padding: 28px 32px 32px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  /* The first project spans the row, with its cover beside the text. */
-  .lead {
+  /* The first project opens the page as a spread; the others are posters. */
+  .list :global(.lead) {
     grid-column: 1 / -1;
-    flex-direction: row;
   }
 
-  .lead .project-cover {
-    flex: 1 1 50%;
+  .list :global(.poster-portrait) {
     aspect-ratio: auto;
-    min-height: 320px;
+    min-height: 560px;
   }
 
-  .lead .project-text {
-    flex: 1 1 50%;
-    justify-content: center;
-    padding: 40px;
+  .list :global(.poster-portrait .poster-title) {
+    font-size: clamp(40px, 12cqi, 68px);
   }
 
-  @media (max-width: 760px) {
-    .list {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .lead {
-      flex-direction: column;
-    }
-
-    .lead .project-cover {
-      flex: none;
-      aspect-ratio: 16 / 10;
-      min-height: 0;
-    }
-
-    .lead .project-text {
-      flex: 1;
-      padding: 28px 32px 32px;
-    }
-  }
-
-  h2 {
-    font-size: clamp(30px, 3.2vw, 38px);
-    line-height: 1.08;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-  }
-
-  .one-liner {
+  .list :global(.poster-description) {
     font-size: 17px;
-    line-height: 1.45;
-    color: var(--fg-secondary);
-  }
-
-  .tile-dark .one-liner {
-    color: var(--on-dark-muted);
   }
 
   .project-actions {
-    margin-top: auto;
-    padding-top: 12px;
+    padding-top: 8px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px 24px;
   }
 
-  .tile-dark .pill {
+  .list :global(.poster-dark) .pill {
     background: var(--on-dark);
     color: var(--fg);
+  }
+
+  @media (max-width: 759px) {
+    .list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .list :global(.poster-portrait) {
+      min-height: 0;
+      aspect-ratio: 4 / 5;
+    }
   }
 </style>

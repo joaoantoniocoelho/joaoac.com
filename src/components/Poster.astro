@@ -1,0 +1,82 @@
+---
+// The editorial poster: a heavy title with an accent punctuation mark next to a black-and-white
+// collage. It is the one frame for articles, projects and openings; see docs/art-direction.md.
+import { Image } from 'astro:assets';
+import type { HTMLAttributes } from 'astro/types';
+import Punct from './Punct.astro';
+import { artFor, type Tone } from '../lib/art.ts';
+
+type Props = HTMLAttributes<'div'> & {
+  title: string;
+  tone: Tone;
+  // Name of a file in src/assets/art; without one, the `art` slot (a drawn cover) is shown.
+  art?: string | undefined;
+  // portrait stacks title and art; wide sets them side by side on larger screens.
+  shape?: 'portrait' | 'wide';
+  // Swaps the order: art first, title after.
+  flip?: boolean;
+  href?: string | undefined;
+  heading?: 'h1' | 'h2' | 'h3';
+  eyebrow?: string | undefined;
+  description?: string | undefined;
+  cta?: string | undefined;
+  // For the poster at the top of a page, whose art should not wait to load.
+  eager?: boolean;
+};
+
+const {
+  title,
+  tone,
+  art,
+  shape = 'portrait',
+  flip = false,
+  href,
+  heading: Heading = 'h2',
+  eyebrow,
+  description,
+  cta,
+  eager = false,
+  class: className,
+  ...rest
+} = Astro.props;
+const image = artFor(art);
+const Tag = href ? 'a' : 'div';
+const sizes =
+  shape === 'wide' ? '(min-width: 760px) 560px, 100vw' : '(min-width: 900px) 380px, 100vw';
+---
+
+<Tag
+  class:list={['poster', `poster-${tone}`, `poster-${shape}`, { 'poster-flip': flip }, className]}
+  href={href}
+  {...rest}
+>
+  <div class="poster-text">
+    {(eyebrow || Astro.slots.has('eyebrow')) && (
+      <div class="poster-eyebrow">
+        <slot name="eyebrow">{eyebrow}</slot>
+      </div>
+    )}
+    <Heading class="poster-title">
+      <Punct text={title} add />
+    </Heading>
+    {description && <p class="poster-description">{description}</p>}
+    {cta && <span class="poster-cta">{cta} ›</span>}
+    <slot />
+  </div>
+  <div class="poster-art" aria-hidden="true">
+    {image ? (
+      <Image
+        class="poster-img"
+        src={image}
+        alt=""
+        widths={[480, 800, 1200]}
+        sizes={sizes}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : 'auto'}
+      />
+    ) : (
+      <slot name="art" />
+    )}
+  </div>
+  <slot name="overlay" />
+</Tag>

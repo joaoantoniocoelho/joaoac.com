@@ -8,11 +8,14 @@ export type PostData = {
   tags: string[];
   draft: boolean;
   cover?: 'self-review' | 'overflowing-hours' | 'weighed-paths' | undefined;
+  art?: string | undefined;
+  tone?: 'light' | 'dark' | undefined;
 };
 
 export type PostEntry = { id: string; data: PostData };
 
-export type LocalizedPost<Entry extends PostEntry> = PostData & {
+export type LocalizedPost<Entry extends PostEntry> = Omit<PostData, 'tone'> & {
+  tone: 'light' | 'dark';
   slug: string;
   topic: string;
   entry: Entry;
@@ -25,20 +28,24 @@ function isTranslation(entry: PostEntry): boolean {
   return entry.id.endsWith(PORTUGUESE_SUFFIX);
 }
 
-// Translations reuse the English publication dates, draft flag and cover, so both languages stay in sync.
+// Translations reuse the English publication dates, draft flag, cover and art, so both languages stay in sync.
+// A post without a tone of its own keeps the old rule: ai posts are dark, the others light.
 function localize<Entry extends PostEntry>(
   english: Entry,
   translation: Entry | undefined,
 ): LocalizedPost<Entry> {
   const source = translation ?? english;
+  const topic = source.data.tags[0] ?? DEFAULT_TOPIC;
   return {
     ...source.data,
     date: english.data.date,
     updated: english.data.updated,
     draft: english.data.draft,
     cover: english.data.cover,
+    art: english.data.art,
+    tone: english.data.tone ?? (topic === 'ai' ? 'dark' : 'light'),
     slug: english.id,
-    topic: source.data.tags[0] ?? DEFAULT_TOPIC,
+    topic,
     entry: source,
   };
 }

@@ -18,11 +18,16 @@ export type Project = {
   stack: string;
   // What the product is to a search engine: a site used in the browser or an app installed on a phone.
   kind: 'web' | 'ios';
+  // Editorial art: a file name in src/assets/art (without extension) and the poster it was made for.
+  art: string;
+  tone: 'light' | 'dark';
 };
 
 export const projects: Project[] = [
   {
     slug: 'tech-digest',
+    art: 'sieve-clippings',
+    tone: 'dark',
     status: 'live',
     name: 'tech digest',
     url: 'https://digest.joaoac.com',
@@ -60,6 +65,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'porque',
+    art: 'single-match',
+    tone: 'light',
     status: 'coming-soon',
     name: 'por quê?',
     url: 'https://porque.app',
@@ -97,6 +104,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'alturo',
+    art: 'giraffe-books',
+    tone: 'light',
     status: 'coming-soon',
     name: 'alturo',
     url: 'https://usealturo.app',

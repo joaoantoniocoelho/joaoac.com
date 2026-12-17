@@ -4,15 +4,18 @@ import AvatarCard from '../components/AvatarCard.astro';
 import OutsideOfCode from '../components/OutsideOfCode.astro';
 import DigestBars from '../components/DigestBars.astro';
 import PostCover from '../components/PostCover.astro';
+import Poster from '../components/Poster.astro';
+import Punct from '../components/Punct.astro';
 import ProjectCover from '../components/ProjectCover.astro';
 import SocialIcon from '../components/SocialIcon.astro';
 import { projects } from '../data/projects.ts';
 import { postsFor } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
+import { formatPostDate } from '../lib/posts.ts';
 import { HOME_DESCRIPTION, HOME_TITLE } from '../lib/seo.ts';
 import { digestUrl } from '../lib/site.ts';
 import { INSTAGRAM_URL } from '../lib/socials.ts';
-import { ui } from '../lib/ui.ts';
+import { topicLabel, ui } from '../lib/ui.ts';
 
 type Props = { locale: Locale };
 
@@ -21,6 +24,7 @@ const t = ui[locale];
 const [featured, ...others] = await postsFor(locale);
 const morePosts = others.slice(0, 2);
 const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
+const topicsLine = (tags: string[]) => tags.map((tag) => topicLabel(tag, locale)).join(' · ');
 ---
 
 <Base
@@ -31,7 +35,9 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
   ogType="profile"
 >
   <section class="hero intro">
-    <h1 class="name">joão coelho.</h1>
+    <h1 class="display name">
+      <Punct text="joão coelho." />
+    </h1>
     <p class="lead">
       {t.home.lead}
       <br />
@@ -51,39 +57,51 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
 
   <section class="page-wide writing" aria-labelledby="home-writing">
     <h2 class="section-title" id="home-writing">
-      {t.home.writingTitle}
+      <Punct text={t.home.writingTitle} />
     </h2>
     {featured && (
-      <a
-        class:list={['tile', 'featured', { 'tile-dark': featured.topic === 'ai' }]}
+      <Poster
+        class="featured"
+        shape="wide"
+        heading="h3"
+        title={featured.title}
+        description={featured.description}
+        cta={t.home.readPost}
+        tone={featured.tone}
+        art={featured.art}
         href={postHref(featured.slug)}
         data-tilt-card
         data-tilt-strength="0.25"
         data-tilt-perspective="1400"
       >
-        <span class="featured-title">{featured.title}</span>
-        <span class="featured-description">{featured.description}</span>
-        <span class="chevron-link">{t.home.readPost}</span>
-        <div class="featured-cover">
-          <PostCover topic={featured.topic} cover={featured.cover} size="large" />
-        </div>
-      </a>
+        <Fragment slot="eyebrow">
+          <span>{topicsLine(featured.tags)}</span>
+          <time datetime={featured.date}>{formatPostDate(featured.date, locale)}</time>
+        </Fragment>
+        <PostCover slot="art" topic={featured.topic} cover={featured.cover} size="large" />
+      </Poster>
     )}
-    <div class="tile-row">
-      {morePosts.map((post) => (
-        <a
-          class:list={['tile', 'secondary', { 'tile-dark': post.topic === 'ai' }]}
+    <div class="secondary-row">
+      {morePosts.map((post, index) => (
+        <Poster
+          class="secondary"
+          heading="h3"
+          title={post.title}
+          cta={t.home.readPost}
+          tone={post.tone}
+          art={post.art}
+          flip={index % 2 === 1}
           href={postHref(post.slug)}
           data-tilt-card
           data-tilt-strength="0.4"
           data-tilt-perspective="1200"
         >
-          <span class="secondary-title">{post.title}</span>
-          <span class="chevron-link">{t.home.readPost}</span>
-          <div class="secondary-cover">
-            <PostCover topic={post.topic} cover={post.cover} />
-          </div>
-        </a>
+          <Fragment slot="eyebrow">
+            <span>{topicsLine(post.tags)}</span>
+            <time datetime={post.date}>{formatPostDate(post.date, locale)}</time>
+          </Fragment>
+          <PostCover slot="art" topic={post.topic} cover={post.cover} />
+        </Poster>
       ))}
     </div>
     <a class="chevron-link all" href={localizedPath('/blog', locale)}>
@@ -93,7 +111,7 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
 
   <section class="page-wide digest" aria-labelledby="home-follow">
     <h2 class="section-title follow-title" id="home-follow">
-      {t.home.followTitle}
+      <Punct text={t.home.followTitle} />
     </h2>
     <div class="tile tile-dark digest-tile" data-tilt-card data-tilt-idle data-tilt-strength="0.3">
       <span class="digest-bars">
@@ -101,7 +119,7 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
       </span>
       <span class="eyebrow digest-eyebrow">newsletter</span>
       <h2 class="digest-name" id="home-digest">
-        tech digest
+        tech digest<span class="punct punct-added"></span>
       </h2>
       <p class="digest-pitch">{t.home.digestPitch}</p>
       <div class="actions digest-actions">
@@ -130,33 +148,28 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
 
   <section class="page-wide projects" aria-labelledby="home-projects">
     <h2 class="section-title" id="home-projects">
-      {t.home.projectsTitle}
+      <Punct text={t.home.projectsTitle} />
     </h2>
     <div class="project-grid">
-      {projects.map((project) => {
-        const dark = project.status === 'live';
-        return (
-          <a
-            class:list={['tile', 'project', { 'tile-dark': dark }]}
-            href={`${localizedPath('/projects', locale)}#${project.slug}`}
-            data-tilt-card
-            data-tilt-strength="0.5"
-            data-tilt-perspective="1000"
-          >
-            <div class="project-cover">
-              <ProjectCover slug={project.slug} dark={dark} />
-            </div>
-            <div class="project-text">
-              <span class="eyebrow">
-                {project.status === 'live' ? t.projects.live : t.home.comingSoon}
-              </span>
-              <span class="project-name">{project.name}</span>
-              <span class="project-tagline">{project.tagline[locale]}</span>
-              <span class="project-more">{t.home.learnMore} ›</span>
-            </div>
-          </a>
-        );
-      })}
+      {projects.map((project) => (
+        <Poster
+          class="project"
+          heading="h3"
+          flip
+          title={project.name}
+          eyebrow={project.status === 'live' ? t.projects.live : t.home.comingSoon}
+          description={project.tagline[locale]}
+          cta={t.home.learnMore}
+          tone={project.tone}
+          art={project.art}
+          href={`${localizedPath('/projects', locale)}#${project.slug}`}
+          data-tilt-card
+          data-tilt-strength="0.5"
+          data-tilt-perspective="1000"
+        >
+          <ProjectCover slot="art" slug={project.slug} />
+        </Poster>
+      ))}
     </div>
   </section>
 
@@ -166,10 +179,6 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
 <style>
   .name {
     margin-top: 0;
-    font-size: clamp(56px, 7vw, 88px);
-    line-height: 1.02;
-    font-weight: 700;
-    letter-spacing: -0.015em;
   }
 
   .lead {
@@ -203,60 +212,27 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
     gap: 12px;
   }
 
-  .featured,
-  .secondary {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+  .secondary-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+    gap: 12px;
   }
 
-  .featured {
-    padding: 44px 24px 0;
+  /* Wider than the posters of the blog wall, so the home reads as a spread, not a grid. */
+  .writing :global(.secondary) {
+    --art-share: 34cqi;
+    aspect-ratio: 5 / 4;
   }
 
-  .featured-title {
-    margin-top: 0;
-    max-width: 760px;
-    font-size: clamp(32px, 3.5vw, 42px);
-    line-height: 1.08;
-    font-weight: 700;
-    letter-spacing: -0.015em;
+  .writing :global(.secondary .poster-title) {
+    font-size: clamp(28px, 7.4cqi, 48px);
   }
 
-  .featured-description {
-    margin-top: 10px;
-    max-width: 560px;
-    font-size: 19px;
-    line-height: 1.35;
-  }
-
-  .featured .chevron-link,
-  .secondary .chevron-link {
-    margin-top: 8px;
-  }
-
-  .featured-cover {
-    width: min(720px, 100%);
-    height: clamp(180px, 23vw, 240px);
-  }
-
-  .secondary {
-    padding: 44px 24px 0;
-  }
-
-  .secondary-title {
-    margin-top: 0;
-    max-width: 420px;
-    font-size: clamp(28px, 3vw, 34px);
-    line-height: 1.08;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-  }
-
-  .secondary-cover {
-    width: 100%;
-    height: 190px;
+  @media (max-width: 759px) {
+    .writing :global(.secondary) {
+      --art-share: 52cqi;
+      aspect-ratio: 4 / 5;
+    }
   }
 
   .all {
@@ -274,21 +250,12 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
     gap: 12px;
   }
 
-  .project {
-    display: flex;
-    flex-direction: column;
+  .project-grid :global(.poster-title) {
+    font-size: clamp(34px, 13cqi, 56px);
   }
 
-  .project-cover {
-    aspect-ratio: 16 / 10;
-  }
-
-  .project-text {
-    flex: 1;
-    padding: 24px 28px 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  .project-grid :global(.poster-description) {
+    font-size: 15px;
   }
 
   .digest {
@@ -329,10 +296,10 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
 
   .digest-name {
     margin-top: 8px;
-    font-size: clamp(36px, 4.4vw, 52px);
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: -0.015em;
+    font-size: clamp(40px, 5.4vw, 68px);
+    font-weight: 900;
+    line-height: 0.96;
+    letter-spacing: -0.035em;
     transform: translateZ(44px);
   }
 
@@ -408,32 +375,5 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
 
   .insta-cta {
     flex-shrink: 0;
-  }
-
-  .project-name {
-    font-size: 24px;
-    line-height: 1.15;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-  }
-
-  .project-tagline {
-    font-size: 15px;
-    line-height: 1.45;
-    color: var(--fg-secondary);
-  }
-
-  .project-more {
-    margin-top: auto;
-    padding-top: 8px;
-    font-size: 15px;
-  }
-
-  .project:hover .project-more {
-    text-decoration: underline;
-  }
-
-  .tile-dark .project-tagline {
-    color: var(--on-dark-muted);
   }
 </style>

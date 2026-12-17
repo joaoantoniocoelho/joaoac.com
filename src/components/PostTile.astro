@@ -1,85 +1,39 @@
 ---
+// An article as a poster on the wall of the blog listing. Neighbours alternate which end the title
+// sits at, so a row of posters never reads as a row of identical cards.
+import Poster from './Poster.astro';
 import PostCover from './PostCover.astro';
 import type { SitePost } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { formatPostDate } from '../lib/posts.ts';
 import { topicLabel } from '../lib/ui.ts';
 
-type Props = { post: SitePost; locale: Locale };
+type Props = { post: SitePost; locale: Locale; flip?: boolean };
 
-const { post, locale } = Astro.props;
-const dark = post.topic === 'ai';
+const { post, locale, flip = false } = Astro.props;
 ---
 
-<a
-  class:list={['post-tile', 'tile', { 'tile-dark': dark }]}
+<Poster
+  class="post-tile"
+  title={post.title}
+  tone={post.tone}
+  art={post.art}
+  flip={flip}
   href={localizedPath(`/blog/${post.slug}`, locale)}
   data-topics={post.tags.join(' ')}
   data-tilt-card
   data-tilt-strength="0.5"
   data-tilt-perspective="1000"
 >
-  <div class="cover-box">
-    <PostCover topic={post.topic} cover={post.cover} />
-  </div>
-  <div class="text">
-    <span class="eyebrow">{post.tags.map((tag) => topicLabel(tag, locale)).join(' · ')}</span>
-    <h2>{post.title}</h2>
-    <p>{post.description}</p>
+  <Fragment slot="eyebrow">
+    <span>{post.tags.map((tag) => topicLabel(tag, locale)).join(' · ')}</span>
     <time datetime={post.date}>{formatPostDate(post.date, locale)}</time>
-  </div>
-</a>
+  </Fragment>
+  <PostCover slot="art" topic={post.topic} cover={post.cover} />
+</Poster>
 
-<style>
-  .post-tile {
-    display: flex;
-    flex-direction: column;
-  }
-
+<style is:global>
   .post-tile[hidden] {
     display: none;
-  }
-
-  .cover-box {
-    aspect-ratio: 16 / 10;
-    background: #ebebef;
-  }
-
-  .tile-dark .cover-box {
-    background: #000000;
-  }
-
-  .text {
-    padding: 24px 28px 32px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  h2 {
-    font-size: 24px;
-    line-height: 1.15;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-  }
-
-  p {
-    font-size: 15px;
-    line-height: 1.45;
-    color: var(--fg-secondary);
-  }
-
-  time {
-    margin-top: 8px;
-    font-size: 13px;
-    color: var(--muted);
-  }
-
-  .tile-dark p {
-    color: var(--on-dark-muted);
-  }
-
-  .tile-dark time {
-    color: var(--on-dark-muted);
   }
 </style>

@@ -26,6 +26,9 @@ scripts/check                        # format, lint, types, tests, build and the
 - case studies: `src/content/case-studies/<project-slug>.mdx` and `<project-slug>.pt-BR.mdx`
 - projects, experience, ichiro: `src/data/`
 - interface copy: `src/lib/ui.ts`, `digest/src/lib/copy.ts`
+- editorial art: `node scripts/art.mjs <image> <name> <light|dark>`, then `art` and `tone` in the post or project
+
+the visual identity, the poster and the rules for new art are in [`docs/art-direction.md`](docs/art-direction.md).
 
 ## deploy
 

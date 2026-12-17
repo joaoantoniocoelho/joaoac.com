@@ -1,8 +1,8 @@
 ---
 // Text-free illustration for each project, in the same vocabulary as the post covers instead of an app icon.
-type Props = { slug: string; dark?: boolean };
+type Props = { slug: string };
 
-const { slug, dark = false } = Astro.props;
+const { slug } = Astro.props;
 // tech digest: the day's links, ranked, with the pick in the accent color.
 const digestLinks = [
   { width: 150, tone: 'ink' },
@@ -26,7 +26,7 @@ const stages = [
 ].map((stage, index) => ({ ...stage, x: 97 + index * (STAGE_WIDTH + 18) }));
 ---
 
-<div class:list={['cover', { 'cover-dark': dark }]} aria-hidden="true">
+<div class="cover" aria-hidden="true">
   <svg viewBox="0 0 400 200" fill="none">
     {slug === 'tech-digest' &&
       digestLinks.map((link, row) => (
@@ -58,22 +58,13 @@ const stages = [
 </div>
 
 <style>
+  /* Ink and soft tones come from the poster the cover sits in. */
   .cover {
-    --ink: var(--fg);
-    --soft: #b4b4ba;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
     height: 100%;
-    background: #ebebef;
-    transition: transform 0.7s var(--ease-out);
-  }
-
-  .cover-dark {
-    --ink: var(--on-dark);
-    --soft: var(--faint);
-    background: #000000;
   }
 
   svg {
@@ -83,11 +74,11 @@ const stages = [
   }
 
   .tone-ink {
-    fill: var(--ink);
+    fill: var(--cover-ink, var(--fg));
   }
 
   .tone-soft {
-    fill: var(--soft);
+    fill: var(--cover-soft, #b4b4ba);
   }
 
   .tone-accent {
@@ -101,11 +92,6 @@ const stages = [
     stroke: var(--faint);
     stroke-width: 1.5;
     stroke-dasharray: 4 4;
-  }
-
-  /* Same hover as the post covers: the cover zooms a little and the accent shape grows. */
-  :global([data-tilt-card]:hover) .cover {
-    transform: scale(1.05);
   }
 
   :global([data-tilt-card]:hover) .tone-accent {

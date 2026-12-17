@@ -1,0 +1,13 @@
+---
+// A title with its final punctuation mark in the accent color. With `add`, a title that has no
+// final mark gets a period drawn by CSS, so the text itself stays as written.
+import { punctuate } from '../lib/punctuation.ts';
+
+type Props = { text: string; add?: boolean };
+
+const { text, add = false } = Astro.props;
+const { body, mark } = punctuate(text);
+---
+
+{body}
+{mark ? <span class="punct">{mark}</span> : add && <span class="punct punct-added" />}

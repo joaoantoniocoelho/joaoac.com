@@ -21,6 +21,11 @@
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   --accent: #fca052;
+  /* Paper and ink of the editorial posters; see docs/art-direction.md. */
+  --paper: #f5f5f7;
+  --ink: #000000;
+  /* Film grain: a small noise tile laid over posters and blended in. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
   --insta-gradient: linear-gradient(45deg, #f9ce34, #ee2a7b 50%, #6228d7);
 
   --radius-tile: 28px;
@@ -152,10 +157,19 @@ h3,
 }
 
 .display {
-  font-size: clamp(56px, 7vw, 80px);
-  line-height: 1.02;
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  font-size: clamp(56px, 8vw, 96px);
+  line-height: 0.96;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+
+/* The final punctuation mark of a title, in the accent color. */
+.punct {
+  color: var(--accent);
+}
+
+.punct-added::after {
+  content: '.';
 }
 
 .subhead {
@@ -171,10 +185,10 @@ h3,
 .section-title {
   margin-bottom: 28px;
   text-align: center;
-  font-size: clamp(40px, 4vw, 48px);
-  line-height: 1.05;
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  font-size: clamp(44px, 5vw, 60px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.035em;
 }
 
 .eyebrow {
@@ -279,6 +293,186 @@ h3,
 .tile-row > * {
   flex: 1 1 420px;
   min-width: 0;
+}
+
+/* Editorial posters (components/Poster.astro): a heavy title beside a black-and-white collage, on
+   paper or on ink. Sizes follow the poster's own width, so one poster works at any column size. */
+.poster {
+  --poster-bg: var(--paper);
+  --poster-ink: var(--fg);
+  --poster-muted: var(--fg-secondary);
+  --cover-ink: var(--fg);
+  --cover-soft: #b4b4ba;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-tile);
+  overflow: hidden;
+  background: var(--poster-bg);
+  color: var(--poster-ink);
+}
+
+.poster-dark {
+  --poster-bg: var(--ink);
+  --poster-ink: var(--on-dark);
+  --poster-muted: var(--on-dark-muted);
+  --cover-ink: var(--on-dark);
+  --cover-soft: var(--faint);
+}
+
+/* Grain sits over art and background alike, as on a printed page. */
+.poster::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-image: var(--grain);
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.poster-dark::after {
+  opacity: 0.3;
+  mix-blend-mode: screen;
+}
+
+.poster-text {
+  position: relative;
+  z-index: 3;
+  padding: clamp(20px, 6cqi, 44px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(8px, 2.4cqi, 14px);
+}
+
+.poster-eyebrow {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--poster-muted);
+}
+
+.poster-title {
+  font-family: var(--font-display);
+  font-variation-settings:
+    'SOFT' 20,
+    'WONK' 0;
+  font-size: clamp(28px, 9.2cqi, 56px);
+  line-height: 0.94;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.poster-description {
+  max-width: 34em;
+  font-size: clamp(15px, 2.2cqi, 19px);
+  line-height: 1.4;
+  color: var(--poster-muted);
+}
+
+.poster-cta {
+  font-size: 15px;
+}
+
+a.poster:hover .poster-cta {
+  text-decoration: underline;
+}
+
+/* The art keeps at least this share of a poster, however long the title runs. */
+.poster-art {
+  position: relative;
+  flex: 1 0 var(--art-share, 52cqi);
+  min-height: 0;
+  transition: transform 0.7s var(--ease-out);
+}
+
+a.poster:hover .poster-art {
+  transform: scale(1.04);
+}
+
+/* The art is a subject on pure white or pure black: blended in, its background becomes the
+   poster's own, so it can bleed off any edge. */
+.poster-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  mix-blend-mode: multiply;
+}
+
+.poster-dark .poster-img {
+  mix-blend-mode: screen;
+}
+
+.poster-art > .cover {
+  position: absolute;
+  inset: 0;
+}
+
+.poster-portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.poster-flip {
+  flex-direction: column-reverse;
+}
+
+.poster-flip .poster-img {
+  object-position: center top;
+}
+
+@media (min-width: 760px) {
+  .poster-wide {
+    flex-direction: row;
+    min-height: 420px;
+  }
+
+  .poster-wide.poster-flip {
+    flex-direction: row-reverse;
+  }
+
+  .poster-wide .poster-text {
+    flex: 1 1 54%;
+    justify-content: center;
+    padding: clamp(32px, 5cqi, 64px);
+  }
+
+  .poster-wide .poster-art {
+    flex: 1 1 46%;
+    min-height: auto;
+  }
+
+  .poster-wide .poster-title {
+    font-size: clamp(40px, 6.4cqi, 76px);
+  }
+
+  .poster-wide .poster-img {
+    object-position: center;
+  }
+}
+
+@media (max-width: 759px) {
+  .poster-wide .poster-art {
+    flex: none;
+    aspect-ratio: 5 / 4;
+  }
+
+  .poster-wide.poster-flip {
+    flex-direction: column-reverse;
+  }
 }
 
 /* Glare for [data-tilt-card] elements: twice the card's size, moved by scripts/tilt-cards.ts and

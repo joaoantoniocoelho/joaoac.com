@@ -124,7 +124,6 @@ const owned = columns + Math.floor(columns / 2) - 1;
     justify-content: center;
     width: 100%;
     height: 100%;
-    transition: transform 0.7s var(--ease-out);
   }
 
   .grid {
@@ -137,23 +136,23 @@ const owned = columns + Math.floor(columns / 2) - 1;
   .grid span {
     aspect-ratio: 1;
     border-radius: 4px;
-    background: #dcdce1;
+    background: color-mix(in srgb, var(--cover-ink, var(--fg)) 16%, transparent);
   }
 
   .grid .owned {
-    background: var(--fg);
+    background: var(--cover-ink, var(--fg));
   }
 
   .grid .probed {
     background: none;
-    border: 1.5px dashed var(--fg);
+    border: 1.5px dashed var(--cover-ink, var(--fg));
   }
 
   .prompt {
     font-size: clamp(44px, 6vw, 72px);
     font-weight: 500;
     letter-spacing: -0.04em;
-    color: var(--on-dark);
+    color: var(--cover-ink, var(--on-dark));
   }
 
   .caret {
@@ -192,7 +191,7 @@ const owned = columns + Math.floor(columns / 2) - 1;
   }
 
   .path-chosen {
-    stroke: var(--on-dark);
+    stroke: var(--cover-ink, var(--on-dark));
     stroke-width: 2.5;
     stroke-linecap: round;
   }
@@ -206,18 +205,18 @@ const owned = columns + Math.floor(columns / 2) - 1;
   }
 
   .mirror-axis {
-    stroke: #3a3a3c;
+    stroke: var(--cover-soft, #3a3a3c);
     stroke-width: 2;
     stroke-dasharray: 2 8;
     stroke-linecap: round;
   }
 
   .tone-ink {
-    fill: var(--on-dark);
+    fill: var(--cover-ink, var(--on-dark));
   }
 
   .tone-soft {
-    fill: var(--faint);
+    fill: var(--cover-soft, var(--faint));
   }
 
   .tone-accent {
@@ -227,11 +226,7 @@ const owned = columns + Math.floor(columns / 2) - 1;
     transition: transform 0.6s var(--ease-out);
   }
 
-  /* Inside a tilting card, hovering zooms the cover a little and lets the accent shape grow. */
-  :global([data-tilt-card]:hover) .cover {
-    transform: scale(1.05);
-  }
-
+  /* Inside a tilting card, hovering lets the accent shape grow. */
   :global([data-tilt-card]:hover) .tone-accent {
     transform: scale(1.22);
   }
@@ -246,10 +241,10 @@ const owned = columns + Math.floor(columns / 2) - 1;
   .lines span {
     height: 5px;
     border-radius: 3px;
-    background: var(--fg);
+    background: var(--cover-ink, var(--fg));
   }
 
   .lines .soft {
-    background: var(--faint);
+    background: var(--cover-soft, var(--faint));
   }
 </style>

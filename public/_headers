@@ -7,7 +7,7 @@
 /avatar.png
   Cache-Control: public, max-age=604800
 
-/og.png
+/og/*
   Cache-Control: public, max-age=604800
 
 /_astro/*

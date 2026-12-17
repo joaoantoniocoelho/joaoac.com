@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostTile from '../components/PostTile.astro';
+import Punct from '../components/Punct.astro';
 import { postsFor } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { topicsOf } from '../lib/posts.ts';
@@ -19,7 +20,9 @@ const filters = [
 
 <Base locale={locale} path="/blog" title="blog" description={t.metaDescription}>
   <section class="hero">
-    <h1 class="display">{t.title}</h1>
+    <h1 class="display">
+      <Punct text={t.title} />
+    </h1>
     {filters.length > 2 && (
       <div class="filters" role="group" aria-label={t.filterLabel} data-topic-filters>
         {filters.map((filter) => (
@@ -36,8 +39,8 @@ const filters = [
   </section>
 
   <section class="page-wide grid" aria-label={t.title}>
-    {posts.map((post) => (
-      <PostTile post={post} locale={locale} />
+    {posts.map((post, index) => (
+      <PostTile post={post} locale={locale} flip={index % 2 === 1} />
     ))}
   </section>
 
@@ -88,7 +91,7 @@ const filters = [
   .grid {
     padding-top: 44px;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
     gap: 12px;
   }
 

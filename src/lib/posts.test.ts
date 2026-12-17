@@ -47,6 +47,21 @@ describe('localizedPosts', () => {
     assert.equal(posts[1]?.title, 'title old');
   });
 
+  it('keeps the English art and tone on the translation', () => {
+    const illustrated = [entry('post', { art: 'hourglass', tone: 'light' }), entry('post.pt-BR')];
+    const [post] = localizedPosts(illustrated, 'pt-BR', false);
+    assert.ok(post);
+    assert.equal(post.art, 'hourglass');
+    assert.equal(post.tone, 'light');
+  });
+
+  it('falls back to a dark poster for ai posts and a light one for the rest', () => {
+    const [ai] = localizedPosts([entry('post', { tags: ['ai'] })], 'en', false);
+    const [other] = localizedPosts([entry('post', { tags: ['security'] })], 'en', false);
+    assert.equal(ai?.tone, 'dark');
+    assert.equal(other?.tone, 'light');
+  });
+
   it('keeps the English cover on the translation', () => {
     const covered = [entry('post', { cover: 'self-review' }), entry('post.pt-BR')];
     const [post] = localizedPosts(covered, 'pt-BR', false);

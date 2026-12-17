@@ -6,6 +6,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import IchiroChat from '../components/IchiroChat.astro';
 import { localizedPath, pathForLocale, type Locale } from '../lib/locale.ts';
+import { SITE_OG_IMAGE } from '../lib/og-image.ts';
 import { PERSON_ID, personJsonLd } from '../lib/person.ts';
 import {
   absoluteUrl,
@@ -28,6 +29,8 @@ type Props = {
   // Standalone pages (like /links) drop the site chrome: nav, footer and the Ichiro chat.
   minimal?: boolean;
   jsonLd?: Record<string, unknown>;
+  // Path of this page's share image; pages without their own use the site's.
+  ogImage?: string;
   // For a page whose address for search engines is not its URL on this host.
   address?: { canonical: string; alternates: Alternate[] };
 };
@@ -42,13 +45,14 @@ const {
   noindex,
   minimal = false,
   jsonLd,
+  ogImage: ogImagePath = SITE_OG_IMAGE,
   address,
 } = Astro.props;
 const canonical = address?.canonical ?? absoluteUrl(pathForLocale(path, locale));
 const alternates = address?.alternates ?? languageAlternates(path);
 const og = ogLocale(locale);
 const fullTitle = pageTitle(title);
-const ogImage = absoluteUrl('/og.png');
+const ogImage = absoluteUrl(ogImagePath);
 const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 
 const siteJsonLd = {
