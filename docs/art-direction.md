@@ -54,63 +54,34 @@ paper, screen on ink). a grey or textured background shows up as a rectangle.
 to choose the metaphor, read the text and write its thesis in one sentence. then look for an
 everyday object that fails, or is misused, in the same way. do not repeat an object already in use.
 
-| art                     | for                                          | tone  | metaphor                                                                         |
-| ----------------------- | -------------------------------------------- | ----- | -------------------------------------------------------------------------------- |
-| `puppet-keyboard`       | i delegated the code, not the responsibility | light | a hand working an old keyboard with puppet strings, the strings in orange        |
-| `watching-monitor`      | the agent shouldn't judge its own code       | dark  | a crt monitor whose screen is a human eye, the iris in orange                    |
-| `overflowing-hourglass` | ai didn't give me more time                  | light | an hourglass whose lower bulb overflows, the sand in orange                      |
-| `empty-typewriter`      | coding in the age of ai (draft)              | dark  | a typewriter typing by itself, the empty chair beside it, the sheet in orange    |
-| `sorted-type`           | the art of clean code (draft)                | light | a tray of metal type in perfect order, one piece in orange                       |
-| `wrong-key`             | this breach was preventable (draft)          | dark  | an open padlock with the key still hanging from it, the key in orange            |
-| `sieve-clippings`       | tech digest                                  | dark  | a kitchen sieve full of newspaper clippings, one orange clipping falling through |
-| `single-match`          | por quê?                                     | light | an open matchbox with a single match, its head in orange                         |
-| `giraffe-books`         | alturo                                       | light | a stack of books with a giraffe's neck rising from it, an orange bookmark        |
+| art                     | for                                                                                      | tone  | metaphor                                                                                  |
+| ----------------------- | ---------------------------------------------------------------------------------------- | ----- | ----------------------------------------------------------------------------------------- |
+| `puppet-keyboard`       | i delegated the code, not the responsibility                                             | light | a hand working an old keyboard with puppet strings, the strings in orange                 |
+| `watching-monitor`      | the agent shouldn't judge its own code                                                   | dark  | a crt monitor whose screen is a human eye, the iris in orange                             |
+| `overflowing-hourglass` | ai didn't give me more time                                                              | light | an hourglass whose lower bulb overflows, the sand in orange                               |
+| `empty-typewriter`      | coding in the age of ai (draft)                                                          | dark  | a typewriter typing by itself, the empty chair beside it, the sheet in orange             |
+| `sorted-type`           | the art of clean code (draft)                                                            | light | a tray of metal type in perfect order, one piece in orange                                |
+| `wrong-key`             | this breach was preventable (draft)                                                      | dark  | an open padlock with the key still hanging from it, the key in orange                     |
+| `sieve-clippings`       | tech digest                                                                              | dark  | a kitchen sieve full of newspaper clippings, one orange clipping falling through          |
+| `single-match`          | por quê?                                                                                 | light | an open matchbox with a single match, its head in orange                                  |
+| `giraffe-books`         | alturo                                                                                   | light | a stack of books with a giraffe's neck rising from it, an orange bookmark                 |
+| `rolled-newspaper`      | tech digest, newsletter poster on the home page                                          | dark  | a rolled newspaper held by a rubber band, the band in orange                              |
+| `same-sleeve`           | inside "the agent shouldn't judge its own code": one agent, every role                   | dark  | two hands shaking each other, both coming out of the same sleeve, the cufflink in orange  |
+| `three-turnstiles`      | inside "the agent shouldn't judge its own code": the checks between agent and production | light | three old turnstiles in a row, the arm of the last one in orange                          |
+| `plumb-drawers`         | inside "i delegated the code": how deep to understand depends on the change              | light | a chest of four drawers with a plumb line lowered to the bottom one, the string in orange |
+| `last-box`              | inside "i delegated the code": two purchases, one unit left                              | dark  | two hands reaching for the only box on an empty shelf, the box in orange                  |
+| `relay-baton`           | inside "i delegated the code": work alternating between me and agents                    | light | one hand passing a relay baton to another, the baton in orange                            |
 
 ## generating
 
-one prompt generates the whole set. attach `art-direction/reference.webp` as the style reference
-and keep only the lines for the images you need.
-
-```text
-create a series of editorial photomontages for an independent technology magazine. generate one
-separate image per item in the list below, all in the same style as the attached reference.
-
-style, for every image:
-- black-and-white analog photography of real physical objects, cut out and assembled as a
-  surreal collage. high contrast, visible film grain, slight halftone print texture on the objects
-- exactly one element in flat orange (#fca052), described in each item. everything else is
-  grayscale
-- a single subject, centered, filling about 70% of the frame, with clean margin on all sides
-- seamless, flat, empty background with no texture, shadow gradient, vignette or horizon:
-  pure white (#ffffff) where the item says "white", pure black (#000000) where it says "black"
-- absolutely no text, letters, numbers, logos, watermarks, frames or borders
-- no robots, no glowing brains, no neon, no gradients, no circuit boards, no 3d render look
-- square format, at least 1536×1536
-
-images:
-1. puppet-keyboard (white): a human hand seen from above holding an old mechanical keyboard
-   by puppet strings tied to its keys. the strings are orange.
-2. watching-monitor (black): an old crt computer monitor, three-quarter view, whose screen shows
-   a close-up human eye looking at the viewer. the iris is orange.
-3. overflowing-hourglass (white): an hourglass whose lower bulb is already full and spilling
-   sand over its base, while more keeps falling. the sand is orange.
-4. empty-typewriter (black): a vintage typewriter with its keys pressed down by no one, beside an
-   empty wooden chair. the sheet of paper in the typewriter is orange.
-5. sorted-type (white): a printer's tray of metal movable type, every piece in perfect rows,
-   seen from above at an angle. one single piece of type is orange.
-6. wrong-key (black): a heavy open padlock hanging from a broken chain, its key still in the
-   lock. the key is orange.
-7. sieve-clippings (black): a metal kitchen sieve full of crumpled newspaper clippings, with one
-   small clipping falling through the mesh. the falling clipping is orange and blank.
-8. single-match (white): an open matchbox, almost empty, with one single unlit match standing
-   upright in front of it. the match head is orange.
-9. giraffe-books (white): a tall stack of old hardcover books with a giraffe's neck and head
-   rising out of the top book. a ribbon bookmark hanging from one book is orange.
-```
+the art is generated by a coding agent working in this repository. give it
+[`art-direction/brief.md`](art-direction/brief.md) as its only prompt: it lists every image of the
+site, where each one goes and how to check the result. when a text or a project is added, add its
+line to the table above and to the brief.
 
 ## adding art
 
-1. generate the image and save it anywhere outside the repository
+1. generate the image and save it outside the repository
 2. `node scripts/art.mjs <image> <name> <light|dark>` cleans the background and writes
    `src/assets/art/<name>.webp`
 3. point to it: `art` and `tone` in the frontmatter of the english post (the translation inherits
@@ -122,6 +93,10 @@ while a piece of art does not exist, the poster shows the drawn cover (`PostCove
 
 ## inside a text
 
-diagrams, screenshots and charts inform, so they stay as they are: flat, labelled in ibm plex sans,
-in the palette, one version per language, with alt text. editorial art does not go in the middle
-of a text to decorate it. if a section needs an image, it needs a diagram.
+images inside a text follow the same rules as the covers: a photomontage, one metaphor for the idea
+of that section, no text, the same file for both languages. they are prepared with
+`scripts/art.mjs` and referenced as `![alt](../../assets/art/<name>.webp)`. the alt text describes
+what the image shows and the idea it stands for, in the language of the text.
+
+what stays out of this style because it documents something real: the portrait, ichiro, and the
+covers of albums, books and films.

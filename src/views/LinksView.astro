@@ -8,6 +8,7 @@ import ProjectMark from '../components/ProjectMark.astro';
 import SocialIcon from '../components/SocialIcon.astro';
 import peeking from '../assets/ichiro/ichiro-peeking.png';
 import { projects } from '../data/projects.ts';
+import { artFor } from '../lib/art.ts';
 import { postsFor } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { absoluteUrl, linksAlternates, linksUrl } from '../lib/seo.ts';
@@ -25,6 +26,10 @@ const otherLocale: Locale = locale === 'en' ? 'pt-BR' : 'en';
 const identity = `${t.areas} · ${t.place}`;
 
 const [latestPost] = await postsFor(locale);
+// The thumbnails borrow the editorial art of the latest text and of the first project, once it exists.
+const latestArt = artFor(latestPost?.art);
+const [leadProject] = projects;
+const projectArt = artFor(leadProject?.art);
 // Absolute because this page is also served at me.joaoac.com, where / is the page itself.
 const siteHref = absoluteUrl(localizedPath('/', locale));
 const writingHref = absoluteUrl(localizedPath('/blog', locale));
@@ -107,8 +112,19 @@ const brandStyle = (icon: SocialIconName) => {
       </li>
       <li class="half">
         <a class="card tall" href={writingHref}>
-          <span class="thumb thumb-dark">
-            {latestPost && <PostCover topic={latestPost.topic} cover={latestPost.cover} />}
+          <span class:list={['thumb', `thumb-${latestPost?.tone ?? 'dark'}`]}>
+            {latestArt ? (
+              <Image
+                src={latestArt}
+                alt=""
+                widths={[200, 400]}
+                sizes="200px"
+                format="webp"
+                class="thumb-art"
+              />
+            ) : (
+              latestPost && <PostCover topic={latestPost.topic} cover={latestPost.cover} />
+            )}
           </span>
           <span class="card-title">{t.writing}</span>
           {latestPost && <span class="card-desc">{latestPost.title}</span>}
@@ -116,11 +132,24 @@ const brandStyle = (icon: SocialIconName) => {
       </li>
       <li class="half">
         <a class="card tall" href={projectsHref}>
-          <span class="thumb marks" aria-hidden="true">
-            {projects.map((project) => (
-              <ProjectMark slug={project.slug} size={44} />
-            ))}
-          </span>
+          {projectArt && leadProject ? (
+            <span class:list={['thumb', `thumb-${leadProject.tone}`]}>
+              <Image
+                src={projectArt}
+                alt=""
+                widths={[200, 400]}
+                sizes="200px"
+                format="webp"
+                class="thumb-art"
+              />
+            </span>
+          ) : (
+            <span class="thumb marks" aria-hidden="true">
+              {projects.map((project) => (
+                <ProjectMark slug={project.slug} size={44} />
+              ))}
+            </span>
+          )}
           <span class="card-title">{t.projects}</span>
           <span class="card-desc">{projects.map((project) => project.name).join(' · ')}</span>
         </a>
@@ -451,7 +480,26 @@ const brandStyle = (icon: SocialIconName) => {
   }
 
   .thumb-dark {
-    background: var(--tile-dark);
+    background: var(--ink);
+    --cover-ink: var(--on-dark);
+  }
+
+  .thumb-light {
+    background: var(--paper);
+  }
+
+  .thumb :global(.thumb-art) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .thumb-light :global(.thumb-art) {
+    mix-blend-mode: multiply;
+  }
+
+  .thumb-dark :global(.thumb-art) {
+    mix-blend-mode: screen;
   }
 
   .marks {

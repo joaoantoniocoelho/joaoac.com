@@ -8,8 +8,10 @@ personal site and blog. astro, mdx, plain css. portuguese at the root, english u
 - every visual change follows [`docs/art-direction.md`](docs/art-direction.md): fraunces and
   ibm plex sans, the existing palette, the orange punctuation, and `Poster.astro` for anything
   that presents a text or a project
-- a new text needs `art` and `tone` in its english frontmatter and a new line in the art table of
-  `docs/art-direction.md`. write its metaphor and its prompt line there; the art itself is
-  generated outside the repository and prepared with `scripts/art.mjs`
-- never bake text into an image, and never use editorial art where a diagram is needed
+- a new text needs `art` and `tone` in its english frontmatter, and a line for each of its images
+  in the art table of `docs/art-direction.md` and in `docs/art-direction/brief.md`. the art is
+  generated from that brief and prepared with `scripts/art.mjs`
+- every image is a photomontage in that style, inside the texts too. the portrait, ichiro and the
+  covers of albums, books and films are the exceptions
+- never bake text into an image
 - `digest/` and `porque/` are separate projects with their own instructions
