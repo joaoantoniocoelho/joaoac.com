@@ -10,11 +10,10 @@ import SocialIcon from '../components/SocialIcon.astro';
 import { projects } from '../data/projects.ts';
 import { postsFor } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
-import { formatPostDate } from '../lib/posts.ts';
 import { HOME_DESCRIPTION, HOME_TITLE } from '../lib/seo.ts';
 import { digestUrl } from '../lib/site.ts';
 import { INSTAGRAM_URL } from '../lib/socials.ts';
-import { topicLabel, ui } from '../lib/ui.ts';
+import { ui } from '../lib/ui.ts';
 
 type Props = { locale: Locale };
 
@@ -23,7 +22,6 @@ const t = ui[locale];
 const [featured, ...others] = await postsFor(locale);
 const morePosts = others.slice(0, 2);
 const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
-const topicsLine = (tags: string[]) => tags.map((tag) => topicLabel(tag, locale)).join(' · ');
 ---
 
 <Base
@@ -74,10 +72,6 @@ const topicsLine = (tags: string[]) => tags.map((tag) => topicLabel(tag, locale)
           data-tilt-strength="0.25"
           data-tilt-perspective="1400"
         >
-          <Fragment slot="eyebrow">
-            <span>{topicsLine(featured.tags)}</span>
-            <time datetime={featured.date}>{formatPostDate(featured.date, locale)}</time>
-          </Fragment>
           <PostCover slot="art" topic={featured.topic} cover={featured.cover} size="large" />
         </Poster>
       )}
@@ -95,10 +89,6 @@ const topicsLine = (tags: string[]) => tags.map((tag) => topicLabel(tag, locale)
             data-tilt-strength="0.4"
             data-tilt-perspective="1200"
           >
-            <Fragment slot="eyebrow">
-              <span>{topicsLine(post.tags)}</span>
-              <time datetime={post.date}>{formatPostDate(post.date, locale)}</time>
-            </Fragment>
             <PostCover slot="art" topic={post.topic} cover={post.cover} />
           </Poster>
         ))}

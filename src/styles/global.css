@@ -389,6 +389,13 @@ a.poster:hover .poster-cta {
   text-decoration: underline;
 }
 
+/* Actions under the art, aligned with the text above it. */
+.poster-footer {
+  position: relative;
+  z-index: 3;
+  padding: 0 clamp(20px, 6cqi, 44px) clamp(20px, 6cqi, 44px);
+}
+
 /* The art keeps at least this share of a poster, however long the title runs. */
 .poster-art {
   position: relative;

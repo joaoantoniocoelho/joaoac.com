@@ -20,6 +20,7 @@ type Props = HTMLAttributes<'div'> & {
   eyebrow?: string | undefined;
   description?: string | undefined;
   cta?: string | undefined;
+  // The `footer` slot holds actions that sit under the art.
   // For the poster at the top of a page, whose art should not wait to load.
   eager?: boolean;
 };
@@ -78,5 +79,10 @@ const sizes =
       <slot name="art" />
     )}
   </div>
+  {Astro.slots.has('footer') && (
+    <div class="poster-footer">
+      <slot name="footer" />
+    </div>
+  )}
   <slot name="overlay" />
 </Tag>

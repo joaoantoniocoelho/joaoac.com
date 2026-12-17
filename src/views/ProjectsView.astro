@@ -46,7 +46,7 @@ const t = ui[locale].projects;
         tone={project.tone}
         art={project.art}
       >
-        <div class="project-actions">
+        <div class="project-actions" slot="footer">
           <a class="pill" href={project.url}>
             {t.visit}
           </a>
@@ -92,7 +92,7 @@ const t = ui[locale].projects;
   }
 
   .project-actions {
-    padding-top: 8px;
+    padding-top: 16px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
