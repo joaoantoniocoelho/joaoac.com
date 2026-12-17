@@ -132,7 +132,7 @@ export const prompts: Record<PromptId, Prompt> = {
   },
   'site-secret': {
     question: 'anything hidden on this site?',
-    answer: 'click the pixel portrait on the home page. the card flips over.',
+    answer: 'click the portrait on the home page. the card flips over.',
     next: ['meet-ichiro', 'ichiro-secret', 'tech-opinion', 'contact'],
   },
   'meet-ichiro': {
@@ -241,7 +241,7 @@ export const promptsPtBr: Record<PromptId, Prompt> = {
   },
   'site-secret': {
     question: 'tem algo escondido neste site?',
-    answer: 'clique no retrato em pixels na página inicial. o card vira.',
+    answer: 'clique no retrato na página inicial. o card vira.',
     next: ['meet-ichiro', 'ichiro-secret', 'tech-opinion', 'contact'],
   },
   'meet-ichiro': {

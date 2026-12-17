@@ -80,7 +80,7 @@ export const ui = {
     card: {
       flip: 'flip the card to learn more about me',
       flipBack: 'flip the card back',
-      hintFront: 'a pixel version of me. click to flip the card.',
+      hintFront: 'that is me. click to flip the card.',
       hintBack: 'click × to turn the card back over.',
       verseLabel: 'words to live by',
       bio: 'colossians 3:23',
@@ -261,7 +261,7 @@ export const ui = {
     card: {
       flip: 'virar o card para saber mais sobre mim',
       flipBack: 'virar o card para a frente',
-      hintFront: 'meu retrato em pixels. clique para virar o card.',
+      hintFront: 'esse sou eu. clique para virar o card.',
       hintBack: 'clique no × para virar de volta.',
       verseLabel: 'pra levar pra vida',
       bio: 'colossenses 3:23',

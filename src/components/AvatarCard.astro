@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import avatar from '../assets/avatar.png';
+import avatar from '../assets/portrait.jpg';
 import experiencesEn from '../data/experiences.en.json';
 import experiencesPt from '../data/experiences.pt-BR.json';
 import SocialIcon from './SocialIcon.astro';
@@ -209,7 +209,6 @@ const facts = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-    image-rendering: pixelated;
   }
 
   .front :global(.mono) {
@@ -292,7 +291,6 @@ const facts = [
     height: 52px;
     flex-shrink: 0;
     border-radius: 50%;
-    image-rendering: pixelated;
   }
 
   .name {
