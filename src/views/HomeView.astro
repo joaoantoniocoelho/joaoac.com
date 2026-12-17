@@ -82,7 +82,7 @@ const topicsLine = (tags: string[]) => tags.map((tag) => topicLabel(tag, locale)
         </Poster>
       )}
       <div class="secondary-row">
-        {morePosts.map((post, index) => (
+        {morePosts.map((post) => (
           <Poster
             class="secondary"
             heading="h3"
@@ -90,7 +90,6 @@ const topicsLine = (tags: string[]) => tags.map((tag) => topicLabel(tag, locale)
             cta={t.home.readPost}
             tone={post.tone}
             art={post.art}
-            flip={index % 2 === 1}
             href={postHref(post.slug)}
             data-tilt-card
             data-tilt-strength="0.4"

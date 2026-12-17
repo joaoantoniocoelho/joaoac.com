@@ -394,10 +394,15 @@ a.poster:hover .poster-cta {
   position: relative;
   flex: 1 0 var(--art-share, 52cqi);
   min-height: 0;
+}
+
+/* The zoom is on the picture itself: a transform on its container would give the picture a layer
+   of its own to blend with, and its white or black background would show. */
+.poster-art > * {
   transition: transform 0.7s var(--ease-out);
 }
 
-a.poster:hover .poster-art {
+a.poster:hover .poster-art > * {
   transform: scale(1.04);
 }
 

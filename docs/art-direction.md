@@ -19,14 +19,14 @@ these do not change with the art direction:
 `src/components/Poster.astro` is the one editorial surface. it carries a title in the real fonts
 and a piece of art, on paper (`tone: light`) or ink (`tone: dark`), with a light grain on top.
 
-| where                         | shape                              |
-| ----------------------------- | ---------------------------------- |
-| home, latest text             | wide, with description and link    |
-| home, other texts             | landscape pair, the second flipped |
-| blog listing, more texts      | portrait, every other one flipped  |
-| article and case study header | wide, holds the `h1`               |
-| projects page                 | the first wide, the rest portrait  |
-| share images (`/og/...png`)   | 1200×630, same layout              |
+| where                         | shape                               |
+| ----------------------------- | ----------------------------------- |
+| home, latest text             | wide, with description and link     |
+| home, other texts             | landscape pair, title above the art |
+| blog listing, more texts      | portrait, every other one flipped   |
+| article and case study header | wide, holds the `h1`                |
+| projects page                 | the first wide, the rest portrait   |
+| share images (`/og/...png`)   | 1200×630, same layout               |
 
 rules of composition:
 
