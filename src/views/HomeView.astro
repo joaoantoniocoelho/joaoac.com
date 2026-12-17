@@ -59,50 +59,52 @@ const topicsLine = (tags: string[]) => tags.map((tag) => topicLabel(tag, locale)
     <h2 class="section-title" id="home-writing">
       <Punct text={t.home.writingTitle} />
     </h2>
-    {featured && (
-      <Poster
-        class="featured"
-        shape="wide"
-        heading="h3"
-        title={featured.title}
-        description={featured.description}
-        cta={t.home.readPost}
-        tone={featured.tone}
-        art={featured.art}
-        href={postHref(featured.slug)}
-        data-tilt-card
-        data-tilt-strength="0.25"
-        data-tilt-perspective="1400"
-      >
-        <Fragment slot="eyebrow">
-          <span>{topicsLine(featured.tags)}</span>
-          <time datetime={featured.date}>{formatPostDate(featured.date, locale)}</time>
-        </Fragment>
-        <PostCover slot="art" topic={featured.topic} cover={featured.cover} size="large" />
-      </Poster>
-    )}
-    <div class="secondary-row">
-      {morePosts.map((post, index) => (
+    <div class="post-rail rail">
+      {featured && (
         <Poster
-          class="secondary"
+          class="featured"
+          shape="wide"
           heading="h3"
-          title={post.title}
+          title={featured.title}
+          description={featured.description}
           cta={t.home.readPost}
-          tone={post.tone}
-          art={post.art}
-          flip={index % 2 === 1}
-          href={postHref(post.slug)}
+          tone={featured.tone}
+          art={featured.art}
+          href={postHref(featured.slug)}
           data-tilt-card
-          data-tilt-strength="0.4"
-          data-tilt-perspective="1200"
+          data-tilt-strength="0.25"
+          data-tilt-perspective="1400"
         >
           <Fragment slot="eyebrow">
-            <span>{topicsLine(post.tags)}</span>
-            <time datetime={post.date}>{formatPostDate(post.date, locale)}</time>
+            <span>{topicsLine(featured.tags)}</span>
+            <time datetime={featured.date}>{formatPostDate(featured.date, locale)}</time>
           </Fragment>
-          <PostCover slot="art" topic={post.topic} cover={post.cover} />
+          <PostCover slot="art" topic={featured.topic} cover={featured.cover} size="large" />
         </Poster>
-      ))}
+      )}
+      <div class="secondary-row">
+        {morePosts.map((post, index) => (
+          <Poster
+            class="secondary"
+            heading="h3"
+            title={post.title}
+            cta={t.home.readPost}
+            tone={post.tone}
+            art={post.art}
+            flip={index % 2 === 1}
+            href={postHref(post.slug)}
+            data-tilt-card
+            data-tilt-strength="0.4"
+            data-tilt-perspective="1200"
+          >
+            <Fragment slot="eyebrow">
+              <span>{topicsLine(post.tags)}</span>
+              <time datetime={post.date}>{formatPostDate(post.date, locale)}</time>
+            </Fragment>
+            <PostCover slot="art" topic={post.topic} cover={post.cover} />
+          </Poster>
+        ))}
+      </div>
     </div>
     <a class="chevron-link all" href={localizedPath('/blog', locale)}>
       {t.home.allWriting}
@@ -153,7 +155,7 @@ const topicsLine = (tags: string[]) => tags.map((tag) => topicLabel(tag, locale)
     <h2 class="section-title" id="home-projects">
       <Punct text={t.home.projectsTitle} />
     </h2>
-    <div class="project-grid">
+    <div class="project-grid rail">
       {projects.map((project) => (
         <Poster
           class="project"
@@ -215,6 +217,12 @@ const topicsLine = (tags: string[]) => tags.map((tag) => topicLabel(tag, locale)
     gap: 12px;
   }
 
+  .post-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
   .secondary-row {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
@@ -229,13 +237,6 @@ const topicsLine = (tags: string[]) => tags.map((tag) => topicLabel(tag, locale)
 
   .writing :global(.secondary .poster-title) {
     font-size: clamp(28px, 7.4cqi, 48px);
-  }
-
-  @media (max-width: 759px) {
-    .writing :global(.secondary) {
-      --art-share: 52cqi;
-      aspect-ratio: 4 / 5;
-    }
   }
 
   .all {
@@ -344,5 +345,47 @@ const topicsLine = (tags: string[]) => tags.map((tag) => topicLabel(tag, locale)
 
   .insta-cta {
     flex-shrink: 0;
+  }
+
+  /* On a phone the posters sit side by side and are swiped, one at a time, with the next one
+     showing at the edge. */
+  @media (max-width: 759px) {
+    .rail {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 10px;
+      margin-inline: -12px;
+      padding: 4px 12px 16px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 12px;
+      scrollbar-width: none;
+    }
+
+    .rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .secondary-row {
+      display: contents;
+    }
+
+    .rail :global(.poster) {
+      flex: 0 0 84%;
+      aspect-ratio: auto;
+      min-height: 0;
+      scroll-snap-align: start;
+    }
+
+    .rail :global(.poster-art) {
+      flex: 1 0 auto;
+      aspect-ratio: 5 / 4;
+    }
+
+    .writing :global(.secondary) {
+      --art-share: 52cqi;
+    }
   }
 </style>
