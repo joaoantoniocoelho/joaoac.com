@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import AvatarCard from '../components/AvatarCard.astro';
-import OutsideOfCode from '../components/OutsideOfCode.astro';
 import DigestBars from '../components/DigestBars.astro';
 import PostCover from '../components/PostCover.astro';
 import Poster from '../components/Poster.astro';
@@ -177,8 +176,6 @@ const topicsLine = (tags: string[]) => tags.map((tag) => topicLabel(tag, locale)
       ))}
     </div>
   </section>
-
-  <OutsideOfCode locale={locale} />
 </Base>
 
 <style>
