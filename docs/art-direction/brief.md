@@ -42,84 +42,10 @@ these are already wired: once `src/assets/art/<name>.webp` exists, the site uses
 | `giraffe-books`         | light | a tall stack of old hardcover books with a giraffe's neck and head rising out of the top book. a ribbon bookmark is orange         |
 | `rolled-newspaper`      | dark  | a rolled-up newspaper held closed by a rubber band, lying at an angle. the rubber band is orange                                   |
 
-## images inside the texts
-
-these replace the diagrams that are in the texts today. for each one, generate the image, then
-replace the whole image line in both files with the line given here, and delete the two old png
-files. change nothing else in the texts.
-
-### the agent shouldn't judge its own code
-
-files: `src/content/posts/the-agent-shouldnt-judge-its-own-code.mdx` (english) and
-`src/content/posts/the-agent-shouldnt-judge-its-own-code.pt-BR.mdx` (portuguese).
-
-`same-sleeve`, dark: two identical hands shaking each other, both coming out of the same jacket
-sleeve. the cufflink is orange. replaces `agent-every-role.en.png` and `agent-every-role.pt-BR.png`.
-
-```md
-![two identical hands shaking each other, both coming out of the same sleeve: one agent agreeing with itself.](../../assets/art/same-sleeve.webp)
-```
-
-```md
-![duas mãos idênticas se cumprimentando, saindo da mesma manga: um agente concordando consigo mesmo.](../../assets/art/same-sleeve.webp)
-```
-
-`three-turnstiles`, light: three old metal subway turnstiles standing in a row, one behind the
-other, seen at an angle. the arm of the last one is orange. replaces `harness-flow.en.png` and
-`harness-flow.pt-BR.png`.
-
-```md
-![three turnstiles in a row, the last one in orange: the checks a change goes through before it reaches production.](../../assets/art/three-turnstiles.webp)
-```
-
-```md
-![três catracas em fila, a última em laranja: as verificações pelas quais uma mudança passa antes de chegar à produção.](../../assets/art/three-turnstiles.webp)
-```
-
-### i delegated the code, not the responsibility
-
-files: `src/content/posts/i-delegated-the-code-not-the-responsibility.mdx` (english) and
-`src/content/posts/i-delegated-the-code-not-the-responsibility.pt-BR.mdx` (portuguese).
-
-`plumb-drawers`, light: an old wooden chest of four drawers, each drawer pulled out a little more
-than the one above, with a brass plumb bob hanging on a string down to the bottom drawer. the
-string is orange. replaces `understanding-levels.en.png` and `understanding-levels.pt-BR.png`.
-
-```md
-![a chest of four drawers with a plumb line lowered to the bottom one: how deep i need to understand depends on the change.](../../assets/art/plumb-drawers.webp)
-```
-
-```md
-![uma cômoda de quatro gavetas com um prumo descendo até a última: a profundidade do que preciso entender depende da mudança.](../../assets/art/plumb-drawers.webp)
-```
-
-`last-box`, dark: an empty metal store shelf holding a single small cardboard box, with two hands
-reaching for it from opposite sides. the box is orange. replaces `stock-reservation.en.png` and
-`stock-reservation.pt-BR.png`.
-
-```md
-![two hands reaching for the only box left on an empty shelf: two purchases competing for the last unit in stock.](../../assets/art/last-box.webp)
-```
-
-```md
-![duas mãos tentando pegar a única caixa em uma prateleira vazia: duas compras disputando a última unidade do estoque.](../../assets/art/last-box.webp)
-```
-
-`relay-baton`, light: one hand passing a relay baton to another hand, close-up, both hands
-entering from opposite sides. the baton is orange. replaces `planning-flow.en.png` and
-`planning-flow.pt-BR.png`.
-
-```md
-![one hand passing a relay baton to another: the work alternating between me and the agents.](../../assets/art/relay-baton.webp)
-```
-
-```md
-![uma mão passando um bastão de revezamento para outra: o trabalho alternando entre mim e os agentes.](../../assets/art/relay-baton.webp)
-```
-
 ## what not to touch
 
-- the text of the articles, apart from the image lines above
+- the articles and their diagrams in `src/assets/posts/`: the images inside the texts are diagrams,
+  not photomontages, and they are not part of this brief
 - `src/assets/avatar.png`, `src/assets/ichiro/`, `src/assets/albums/`, `src/assets/books/`,
   `src/assets/films/`, and everything in `public/`
 - `digest/` and `porque/`
@@ -127,6 +53,5 @@ entering from opposite sides. the baton is orange. replaces `planning-flow.en.pn
 ## done
 
 - `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` pass in the repository root
-- `npm run build`, then look at `/`, `/blog`, both texts, `/projects` and `/links` on a wide and
+- `npm run build`, then look at `/`, `/blog`, the texts, `/projects` and `/links` on a wide and
   on a narrow screen: every poster shows its photomontage, with no rectangle around it
-- no file in `src/assets/posts/` is left without a reference
