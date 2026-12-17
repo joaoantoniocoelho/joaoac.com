@@ -20,7 +20,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
         poster: {
           title: `${SITE_NAME}.`,
           tone: 'dark',
-          photo: 'avatar.png',
+          photo: 'portrait.jpg',
           kicker: 'i build software and write about what i learn along the way.',
         },
       },
