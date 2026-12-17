@@ -94,7 +94,7 @@ editorial art stays on the covers and never replaces a diagram.
 
 a diagram is a printed plate in the same identity:
 
-- paper `#f5f5f7` with the poster's grain, or ink `#000000` when the subject is a terminal
+- flat paper `#f5f5f7`, or ink `#000000` when the subject is a terminal
 - a rule on top with `fig. n` and, when it has one, the title in fraunces 900 with the orange period
 - white boxes with a 2.5px ink outline and 16px corners; the step that matters is a black box with
   orange text; at most one orange element

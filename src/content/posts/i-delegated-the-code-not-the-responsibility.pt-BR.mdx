@@ -37,7 +37,7 @@ quando avalio uma solução hoje, tenho me preocupado principalmente em entender
 
 dependendo da mudança, entender essas coisas exige que eu vá até o código e examine uma implementação em detalhes. em outras, consigo ter uma compreensão suficiente do que está sendo feito sem conhecer cada função individualmente.
 
-![uma cômoda de quatro gavetas com um prumo descendo até a última: a profundidade do que preciso entender depende da mudança.](../../assets/art/plumb-drawers.webp)
+![diagrama: quatro níveis de compreensão empilhados (consequências, decisões, comportamento e implementação) atravessados por duas sondas. a de uma mudança de layout passa por consequências e decisões e para no comportamento; a de uma reserva de estoque desce até a implementação.](../../assets/posts/understanding-levels.pt-BR.png)
 
 uma distinção que acho importante aqui é entre não conhecer antecipadamente cada linha e não ser capaz de investigar o que o código faz.
 
@@ -61,7 +61,7 @@ uma possibilidade seria manter a disponibilidade exibida na página em cache e c
 
 em qualquer uma dessas opções, ainda precisamos pensar em cancelamentos, expiração de reservas e no que acontece quando uma operação falha.
 
-![duas mãos tentando pegar a única caixa em uma prateleira vazia: duas compras disputando a última unidade do estoque.](../../assets/art/last-box.webp)
+![diagrama do exemplo hipotético em duas partes. na página de produto, a página consulta um cache que lê do banco de dados e pode ficar alguns segundos desatualizado. no checkout, as compras A e B disputam a última unidade direto no banco de dados, a fonte de verdade, com uma atualização atômica: o estoque vai de 1 para 0, uma compra é reservada e a outra é recusada por falta de estoque.](../../assets/posts/stock-reservation.pt-BR.png)
 
 percebe que nenhuma dessas discussões depende de saber como o agente escreveu o código para conectar ao Redis?
 
@@ -87,7 +87,7 @@ leio o plano novamente e decido se ele está pronto para implementação.
 
 quando aprovo, a implementação fica com o agente. no final, há outra etapa de revisão adversarial, desta vez sobre o código. ainda faço minha leitura antes de abrir o PR.
 
-![uma mão passando um bastão de revezamento para outra: o trabalho alternando entre mim e os agentes.](../../assets/art/relay-baton.webp)
+![diagrama do fluxo, alternando entre mim e os agentes: leio o problema, um agente escreve o plano com as alternativas descartadas, leio o plano, outro agente faz a revisão adversarial e devolve correções ao plano, leio de novo e aprovo, o agente implementa, outro agente faz a revisão adversarial do código e eu faço a leitura final antes de abrir o PR.](../../assets/posts/planning-flow.pt-BR.png)
 
 a diferença é que chego a essa última etapa com uma ideia muito mais clara do que estou procurando. tenho o plano, conheço as alternativas discutidas e sei quais decisões deveriam aparecer na implementação.
 
