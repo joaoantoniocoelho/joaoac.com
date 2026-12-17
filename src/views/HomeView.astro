@@ -373,15 +373,44 @@ const topicsLine = (tags: string[]) => tags.map((tag) => topicLabel(tag, locale)
     }
 
     .rail :global(.poster) {
-      flex: 0 0 84%;
+      flex: 0 0 80%;
       aspect-ratio: auto;
       min-height: 0;
       scroll-snap-align: start;
     }
 
+    /* Every slide reads the same way: the art on top, then topic and title. The description, the
+       date and the link text stay on the page the slide opens. */
+    .rail :global(.poster) {
+      flex-direction: column-reverse;
+      justify-content: flex-end;
+    }
+
     .rail :global(.poster-art) {
-      flex: 1 0 auto;
-      aspect-ratio: 5 / 4;
+      flex: none;
+      aspect-ratio: 3 / 2;
+    }
+
+    .rail :global(.poster-img) {
+      object-position: center;
+      padding-top: 14px;
+    }
+
+    .rail :global(.poster-text) {
+      flex: 1;
+      justify-content: flex-start;
+      gap: 6px;
+      padding: 14px 20px 22px;
+    }
+
+    .rail :global(.poster-title) {
+      font-size: 27px;
+    }
+
+    .rail :global(.poster-description),
+    .rail :global(.poster-cta),
+    .rail :global(.poster-eyebrow time) {
+      display: none;
     }
 
     .writing :global(.secondary) {
