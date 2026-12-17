@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import DigestBars from '../components/DigestBars.astro';
 import LinkAvatar from '../components/LinkAvatar.astro';
@@ -8,7 +7,6 @@ import Poster from '../components/Poster.astro';
 import Punct from '../components/Punct.astro';
 import ProjectCover from '../components/ProjectCover.astro';
 import SocialIcon from '../components/SocialIcon.astro';
-import peeking from '../assets/ichiro/ichiro-peeking.png';
 import { projects } from '../data/projects.ts';
 import { postsFor } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
@@ -30,7 +28,6 @@ const [latestPost] = await postsFor(locale);
 // The two small posters borrow the art of the latest text and of the first project.
 const [leadProject] = projects;
 // Absolute because this page is also served at me.joaoac.com, where / is the page itself.
-const siteHref = absoluteUrl(localizedPath('/', locale));
 const writingHref = absoluteUrl(localizedPath('/blog', locale));
 const projectsHref = absoluteUrl(localizedPath('/projects', locale));
 
@@ -80,35 +77,6 @@ const brandStyle = (icon: SocialIconName) => {
           </span>
         </Poster>
       </li>
-      <li>
-        <a class="card insta" href={INSTAGRAM_URL} rel="me">
-          <span class="insta-icon">
-            <SocialIcon name="instagram" size={24} />
-          </span>
-          <span class="card-text">
-            <span class="card-title">instagram</span>
-            <span class="card-desc">{t.instaText}</span>
-          </span>
-          <span class="insta-cta">{t.instaCta}</span>
-        </a>
-      </li>
-      <li>
-        <a class="card site" href={siteHref}>
-          <span class="card-text">
-            <span class="card-title">{t.site}</span>
-            <span class="card-desc">{t.siteText}</span>
-          </span>
-          <Image
-            src={peeking}
-            alt=""
-            widths={[80, 160]}
-            sizes="80px"
-            format="webp"
-            loading="lazy"
-            class="ichiro"
-          />
-        </a>
-      </li>
       <li class="half">
         <Poster
           class="mini"
@@ -136,6 +104,18 @@ const brandStyle = (icon: SocialIconName) => {
         >
           {leadProject && <ProjectCover slot="art" slug={leadProject.slug} />}
         </Poster>
+      </li>
+      <li>
+        <a class="card insta" href={INSTAGRAM_URL} rel="me">
+          <span class="insta-icon">
+            <SocialIcon name="instagram" size={24} />
+          </span>
+          <span class="card-text">
+            <span class="card-title">instagram</span>
+            <span class="card-desc">{t.instaText}</span>
+          </span>
+          <span class="insta-cta">{t.instaCta}</span>
+        </a>
       </li>
     </ul>
 
@@ -403,28 +383,6 @@ const brandStyle = (icon: SocialIconName) => {
     color: #ffffff;
     font-size: 14px;
     font-weight: 600;
-  }
-
-  /* Ichiro peeks in from the corner of the site card and leans in on hover. */
-  .site {
-    position: relative;
-    min-height: 84px;
-    padding-right: 96px;
-    overflow: hidden;
-  }
-
-  .site :global(.ichiro) {
-    position: absolute;
-    right: 0;
-    bottom: -6px;
-    width: 80px;
-    height: auto;
-    image-rendering: pixelated;
-    transition: transform 0.5s var(--ease-out);
-  }
-
-  .site:hover :global(.ichiro) {
-    transform: translateX(-4px) rotate(-3deg);
   }
 
   .contact {
