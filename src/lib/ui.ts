@@ -168,7 +168,6 @@ export const ui = {
       projectsText: 'everything i am building outside work.',
       social: 'find me elsewhere',
       email: 'email',
-      contactTitle: 'say hello.',
       metaDescription:
         'joão coelho, around the internet: his site, writing, projects, github, linkedin and email.',
       digestText: 'up to five links a day on software and ai, in your inbox every morning.',
@@ -348,7 +347,6 @@ export const ui = {
       projectsText: 'tudo o que construo fora do trabalho.',
       social: 'me encontre por aí',
       email: 'e-mail',
-      contactTitle: 'diga olá.',
       metaDescription:
         'joão coelho pela internet: site, textos, projetos, github, linkedin e e-mail.',
       digestText: 'até cinco links por dia sobre software e ia, no seu e-mail toda manhã.',

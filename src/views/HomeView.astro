@@ -2,17 +2,16 @@
 import Base from '../layouts/Base.astro';
 import AvatarCard from '../components/AvatarCard.astro';
 import DigestBars from '../components/DigestBars.astro';
+import InstagramCard from '../components/InstagramCard.astro';
 import PostCover from '../components/PostCover.astro';
 import Poster from '../components/Poster.astro';
 import Punct from '../components/Punct.astro';
 import ProjectCover from '../components/ProjectCover.astro';
-import SocialIcon from '../components/SocialIcon.astro';
 import { projects } from '../data/projects.ts';
 import { postsFor } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { HOME_DESCRIPTION, HOME_TITLE } from '../lib/seo.ts';
 import { digestUrl } from '../lib/site.ts';
-import { INSTAGRAM_URL } from '../lib/socials.ts';
 import { ui } from '../lib/ui.ts';
 
 type Props = { locale: Locale };
@@ -152,16 +151,7 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
         <DigestBars width={120} thickness={10} gap={13} />
       </span>
     </Poster>
-    <a class="tile insta" href={INSTAGRAM_URL} rel="me">
-      <span class="insta-icon">
-        <SocialIcon name="instagram" size={30} />
-      </span>
-      <span class="insta-text">
-        <span class="insta-name">instagram</span>
-        <span class="insta-pitch">{t.home.instaPitch}</span>
-      </span>
-      <span class="pill insta-cta">{t.home.instaFollow}</span>
-    </a>
+    <InstagramCard description={t.home.instaPitch} cta={t.home.instaFollow} heading="h3" />
   </section>
 </Base>
 
@@ -278,57 +268,6 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
 
   .digest-subscribe:hover {
     background: #ffffff;
-  }
-
-  /* A gradient border: the tile's own background fills the padding box, the gradient shows at the edge. */
-  .insta {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 20px 28px;
-    border: 2px solid transparent;
-    background:
-      linear-gradient(var(--bg), var(--bg)) padding-box,
-      var(--insta-gradient) border-box;
-    transition: transform 0.7s var(--ease-out);
-  }
-
-  .insta:hover {
-    transform: scale(1.008);
-  }
-
-  .insta-icon {
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    width: 60px;
-    height: 60px;
-    border-radius: 18px;
-    background: var(--insta-gradient);
-    color: #ffffff;
-  }
-
-  .insta-text {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-width: 0;
-  }
-
-  .insta-name {
-    font-size: 26px;
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.015em;
-  }
-
-  .insta-pitch {
-    line-height: 1.4;
-    color: var(--muted);
-  }
-
-  .insta-cta {
-    flex-shrink: 0;
   }
 
   /* On a phone the posters sit side by side and are swiped, one at a time, with the next one

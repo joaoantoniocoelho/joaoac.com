@@ -41,6 +41,7 @@ these are already wired: once `src/assets/art/<name>.webp` exists, the site uses
 | `single-match`          | light | an open matchbox, almost empty, with one unlit match standing upright in front of it. the match head is orange                     |
 | `giraffe-books`         | light | a tall stack of old hardcover books with a giraffe's neck and head rising out of the top book. a ribbon bookmark is orange         |
 | `rolled-newspaper`      | dark  | a rolled-up newspaper held closed by a rubber band, lying at an angle. the rubber band is orange                                   |
+| `super8-film`           | light | a vintage super 8 movie camera with a short loop of orange photographic film curling out; landscape artwork for a compact card     |
 
 ## what not to touch
 
