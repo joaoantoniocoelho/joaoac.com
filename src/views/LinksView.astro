@@ -27,6 +27,7 @@ const [latestPost] = await postsFor(locale);
 // The two small posters borrow the art of the latest text and of the first project.
 const [leadProject] = projects;
 // Absolute because this page is also served at me.joaoac.com, where / is the page itself.
+const siteHref = absoluteUrl(localizedPath('/', locale));
 const writingHref = absoluteUrl(localizedPath('/blog', locale));
 const projectsHref = absoluteUrl(localizedPath('/projects', locale));
 
@@ -62,18 +63,15 @@ const brandStyle = (icon: SocialIconName) => {
     <ul class="cards">
       <li>
         <Poster
-          class="digest-poster"
-          href={digestUrl(locale, 'me')}
+          class="site-poster lift"
+          href={siteHref}
           tone="dark"
-          art="rolled-newspaper"
-          title="tech digest"
-          eyebrow="newsletter"
-          description={t.digestText}
+          art="paper-house"
+          title={t.site}
+          eyebrow="joaoac.com"
+          description={t.siteText}
         >
-          <span class="poster-pill">{t.digestCta}</span>
-          <span slot="art" class="bars">
-            <DigestBars width={72} thickness={6} gap={8} />
-          </span>
+          <span class="poster-pill">{t.siteCta}</span>
         </Poster>
       </li>
       <li class="half">
@@ -100,6 +98,23 @@ const brandStyle = (icon: SocialIconName) => {
           description={projects.map((project) => project.name).join(' · ')}
         >
           {leadProject && <ProjectCover slot="art" slug={leadProject.slug} />}
+        </Poster>
+      </li>
+      <li>
+        <Poster
+          class="digest-poster lift"
+          shape="compact"
+          href={digestUrl(locale, 'me')}
+          tone="dark"
+          art="rolled-newspaper"
+          title="tech digest"
+          eyebrow="newsletter"
+          description={t.digestText}
+        >
+          <span class="pill poster-compact-cta">{t.digestCta}</span>
+          <span slot="art" class="bars">
+            <DigestBars width={72} thickness={6} gap={8} />
+          </span>
         </Poster>
       </li>
       <li>
@@ -205,15 +220,15 @@ const brandStyle = (icon: SocialIconName) => {
     transform: translateY(-3px);
   }
 
-  /* The newsletter is the page's main poster. */
-  .cards :global(.digest-poster) {
+  /* The personal site is the page's main poster. */
+  .cards :global(.site-poster) {
     aspect-ratio: auto;
     text-align: left;
     box-shadow: 0 22px 44px rgb(0 0 0 / 22%);
-    --art-share: clamp(144px, 37cqi, 190px);
+    --art-share: clamp(128px, 34cqi, 176px);
   }
 
-  .cards :global(.digest-poster .poster-title) {
+  .cards :global(.site-poster .poster-title) {
     font-size: clamp(36px, 10cqi, 54px);
   }
 
@@ -222,7 +237,7 @@ const brandStyle = (icon: SocialIconName) => {
     align-items: center;
     align-self: flex-start;
     min-height: 40px;
-    margin-top: 16px;
+    margin-top: 8px;
     padding: 0 18px;
     border-radius: var(--radius-pill);
     background: var(--on-dark);

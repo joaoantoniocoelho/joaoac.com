@@ -27,6 +27,8 @@ and a piece of art, on paper (`tone: light`) or ink (`tone: dark`), with a light
 | article and case study header | wide, holds the `h1`                |
 | projects page                 | portrait, all the same size         |
 | share images (`/og/...png`)   | 1200×630, same layout               |
+| links, personal site          | main poster, ink tone               |
+| links, newsletter             | compact landscape, ink tone         |
 | instagram, home and links     | compact landscape, paper tone       |
 
 rules of composition:
@@ -69,6 +71,7 @@ everyday object that fails, or is misused, in the same way. do not repeat an obj
 | `giraffe-books`         | alturo                                          | light | a stack of books with a giraffe's neck rising from it, an orange bookmark        |
 | `rolled-newspaper`      | tech digest, newsletter poster on the home page | dark  | a rolled newspaper held by a rubber band, the band in orange                     |
 | `super8-film`           | instagram, home and links                       | light | a vintage super 8 movie camera with one orange loop of motion-picture film       |
+| `paper-house`           | personal site, links                            | dark  | folded blank paper sheets form a house, the little front door is orange          |
 
 ## generating
 

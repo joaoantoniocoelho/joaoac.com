@@ -162,6 +162,9 @@ export const ui = {
     links: {
       areas: 'ai, backend, software architecture',
       place: 'porto alegre',
+      site: 'my website',
+      siteText: 'software, systems, products and a little about me.',
+      siteCta: 'visit website',
       writing: 'writing',
       latest: 'latest',
       projects: 'projects',
@@ -341,6 +344,9 @@ export const ui = {
     links: {
       areas: 'ia, backend, arquitetura',
       place: 'porto alegre',
+      site: 'meu site',
+      siteText: 'software, sistemas, produtos e um pouco sobre mim.',
+      siteCta: 'visitar site',
       writing: 'textos',
       latest: 'mais recente',
       projects: 'projetos',

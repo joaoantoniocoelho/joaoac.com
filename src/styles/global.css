@@ -486,6 +486,62 @@ a.poster:hover .poster-art > * {
   }
 }
 
+/* Compact editorial posters: social cards and newsletter links, horizontal at every width. */
+.poster-compact {
+  min-height: 0;
+  flex-direction: row;
+  text-align: left;
+}
+
+.poster-compact.poster-flip {
+  flex-direction: row-reverse;
+}
+
+.poster-compact .poster-text {
+  flex: 1 1 58%;
+  min-width: 0;
+  justify-content: center;
+  gap: 8px;
+  padding: clamp(16px, 4cqi, 44px);
+  padding-right: 0;
+}
+
+.poster-compact .poster-title {
+  font-size: clamp(24px, 6cqi, 48px);
+}
+
+.poster-compact .poster-description {
+  font-size: clamp(14px, 1.9cqi, 18px);
+  line-height: 1.4;
+}
+
+.poster-compact .poster-art {
+  flex: 0 1 42%;
+  min-width: 0;
+  aspect-ratio: auto;
+}
+
+.poster-compact .poster-img {
+  object-position: center;
+  padding: 12px clamp(10px, 3cqi, 32px) 12px 4px;
+}
+
+.poster-compact-cta {
+  min-height: 36px;
+  margin-top: 6px;
+  padding: 0 17px;
+  font-size: clamp(14px, 1.6cqi, 16px);
+}
+
+.poster-dark .poster-compact-cta {
+  background: var(--on-dark);
+  color: var(--fg);
+}
+
+.poster-dark .poster-compact-cta:hover {
+  background: #ffffff;
+}
+
 /* Glare for [data-tilt-card] elements: twice the card's size, moved by scripts/tilt-cards.ts and
    clipped to the card's corners. */
 .tilt-glare-clip {

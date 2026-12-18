@@ -15,7 +15,7 @@ the style only. do not copy their subjects or their text.
   white `#ffffff` for `light`, pure black `#000000` for `dark`
 - no text, letters, numbers, logos, watermarks, frames or borders
 - no robots, glowing brains, neon, gradients, circuit boards or 3d render look
-- square, at least 1536×1536
+- square, at least 1536×1536, except when the item specifies a landscape format
 
 ## steps, for every image
 
@@ -42,6 +42,7 @@ these are already wired: once `src/assets/art/<name>.webp` exists, the site uses
 | `giraffe-books`         | light | a tall stack of old hardcover books with a giraffe's neck and head rising out of the top book. a ribbon bookmark is orange         |
 | `rolled-newspaper`      | dark  | a rolled-up newspaper held closed by a rubber band, lying at an angle. the rubber band is orange                                   |
 | `super8-film`           | light | a vintage super 8 movie camera with a short loop of orange photographic film curling out; landscape artwork for a compact card     |
+| `paper-house`           | dark  | a miniature house made from folded blank paper sheets, the little front door is orange                                             |
 
 ## what not to touch
 

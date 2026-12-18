@@ -11,8 +11,8 @@ type Props = HTMLAttributes<'div'> & {
   tone: Tone;
   // Name of a file in src/assets/art; without one, the `art` slot (a drawn cover) is shown.
   art?: string | undefined;
-  // portrait stacks title and art; wide sets them side by side on larger screens.
-  shape?: 'portrait' | 'wide';
+  // portrait stacks title and art; wide is side by side on larger screens; compact is always horizontal.
+  shape?: 'portrait' | 'wide' | 'compact';
   // Swaps the order: art first, title after.
   flip?: boolean;
   href?: string | undefined;
@@ -44,7 +44,11 @@ const {
 const image = artFor(art);
 const Tag = href ? 'a' : 'div';
 const sizes =
-  shape === 'wide' ? '(min-width: 760px) 560px, 100vw' : '(min-width: 900px) 380px, 100vw';
+  shape === 'compact'
+    ? '(min-width: 1120px) 460px, 42vw'
+    : shape === 'wide'
+      ? '(min-width: 760px) 560px, 100vw'
+      : '(min-width: 900px) 380px, 100vw';
 ---
 
 <Tag

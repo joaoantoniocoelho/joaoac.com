@@ -11,63 +11,16 @@ type Props = {
 const { description, cta, heading = 'h2' } = Astro.props;
 ---
 
-<div class="instagram-card">
-  <Poster
-    class="instagram-poster lift"
-    shape="wide"
-    tone="light"
-    art="super8-film"
-    title="instagram"
-    {heading}
-    {description}
-    href={INSTAGRAM_URL}
-    rel="me"
-  >
-    <span class="pill instagram-cta">{cta}</span>
-  </Poster>
-</div>
-
-<style>
-  /* Keep the social poster horizontal and quieter than the full newsletter poster, even on phones. */
-  .instagram-card :global(.poster) {
-    min-height: 0;
-    flex-direction: row;
-    text-align: left;
-  }
-
-  .instagram-card :global(.poster-text) {
-    flex: 1 1 58%;
-    min-width: 0;
-    justify-content: center;
-    gap: 8px;
-    padding: clamp(16px, 4cqi, 44px);
-    padding-right: 0;
-  }
-
-  .instagram-card :global(.poster-title) {
-    font-size: clamp(24px, 6cqi, 48px);
-  }
-
-  .instagram-card :global(.poster-description) {
-    font-size: clamp(14px, 1.9cqi, 18px);
-    line-height: 1.4;
-  }
-
-  .instagram-card :global(.poster-art) {
-    flex: 0 1 42%;
-    min-width: 0;
-    aspect-ratio: auto;
-  }
-
-  .instagram-card :global(.poster-img) {
-    object-position: center;
-    padding: 12px clamp(10px, 3cqi, 32px) 12px 4px;
-  }
-
-  .instagram-cta {
-    min-height: 36px;
-    margin-top: 6px;
-    padding: 0 17px;
-    font-size: clamp(14px, 1.6cqi, 16px);
-  }
-</style>
+<Poster
+  class="instagram-poster lift"
+  shape="compact"
+  tone="light"
+  art="super8-film"
+  title="instagram"
+  {heading}
+  {description}
+  href={INSTAGRAM_URL}
+  rel="me"
+>
+  <span class="pill poster-compact-cta">{cta}</span>
+</Poster>
