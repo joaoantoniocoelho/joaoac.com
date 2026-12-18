@@ -51,7 +51,6 @@ export const ui = {
       digestSubscribe: 'subscribe for free',
       digestLatest: 'read the latest edition',
       instaPitch: 'short videos on software and ai.',
-      instaFollow: 'follow',
       followTitle: 'follow along.',
     },
     outside: {
@@ -164,7 +163,6 @@ export const ui = {
       place: 'porto alegre',
       site: 'my website',
       siteText: 'software, systems, products and a little about me.',
-      siteCta: 'visit website',
       writing: 'writing',
       latest: 'latest',
       projects: 'projects',
@@ -174,9 +172,7 @@ export const ui = {
       metaDescription:
         'joão coelho, around the internet: his site, writing, projects, github, linkedin and email.',
       digestText: 'up to five links a day on software and ai, in your inbox every morning.',
-      digestCta: 'subscribe for free',
       instaText: 'short videos on software and ai.',
-      instaCta: 'follow',
     },
     notFound: {
       eyebrow: 'error 404',
@@ -234,7 +230,6 @@ export const ui = {
       digestSubscribe: 'assinar grátis',
       digestLatest: 'ler a última edição',
       instaPitch: 'vídeos curtos sobre software e ia.',
-      instaFollow: 'seguir',
       followTitle: 'acompanhe.',
     },
     outside: {
@@ -346,7 +341,6 @@ export const ui = {
       place: 'porto alegre',
       site: 'meu site',
       siteText: 'software, sistemas, produtos e um pouco sobre mim.',
-      siteCta: 'visitar site',
       writing: 'textos',
       latest: 'mais recente',
       projects: 'projetos',
@@ -356,9 +350,7 @@ export const ui = {
       metaDescription:
         'joão coelho pela internet: site, textos, projetos, github, linkedin e e-mail.',
       digestText: 'até cinco links por dia sobre software e ia, no seu e-mail toda manhã.',
-      digestCta: 'assinar grátis',
       instaText: 'vídeos curtos sobre software e ia.',
-      instaCta: 'seguir',
     },
     notFound: {
       eyebrow: 'erro 404',

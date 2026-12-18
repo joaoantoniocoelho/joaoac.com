@@ -68,15 +68,12 @@ const brandStyle = (icon: SocialIconName) => {
           tone="dark"
           art="paper-house"
           title={t.site}
-          eyebrow="joaoac.com"
           description={t.siteText}
-        >
-          <span class="poster-pill">{t.siteCta}</span>
-        </Poster>
+        />
       </li>
       <li class="half">
         <Poster
-          class="mini"
+          class="mini lift"
           href={writingHref}
           tone={latestPost?.tone ?? 'dark'}
           art={latestPost?.art}
@@ -89,7 +86,7 @@ const brandStyle = (icon: SocialIconName) => {
       </li>
       <li class="half">
         <Poster
-          class="mini"
+          class="mini lift"
           href={projectsHref}
           tone={leadProject?.tone ?? 'dark'}
           art={leadProject?.art}
@@ -108,17 +105,15 @@ const brandStyle = (icon: SocialIconName) => {
           tone="dark"
           art="rolled-newspaper"
           title="tech digest"
-          eyebrow="newsletter"
           description={t.digestText}
         >
-          <span class="pill poster-compact-cta">{t.digestCta}</span>
           <span slot="art" class="bars">
             <DigestBars width={72} thickness={6} gap={8} />
           </span>
         </Poster>
       </li>
       <li>
-        <InstagramCard description={t.instaText} cta={t.instaCta} />
+        <InstagramCard description={t.instaText} />
       </li>
     </ul>
 
@@ -225,25 +220,11 @@ const brandStyle = (icon: SocialIconName) => {
     aspect-ratio: auto;
     text-align: left;
     box-shadow: 0 22px 44px rgb(0 0 0 / 22%);
-    --art-share: clamp(128px, 34cqi, 176px);
+    --art-share: clamp(148px, 39cqi, 200px);
   }
 
   .cards :global(.site-poster .poster-title) {
     font-size: clamp(36px, 10cqi, 54px);
-  }
-
-  .poster-pill {
-    display: inline-flex;
-    align-items: center;
-    align-self: flex-start;
-    min-height: 40px;
-    margin-top: 8px;
-    padding: 0 18px;
-    border-radius: var(--radius-pill);
-    background: var(--on-dark);
-    color: var(--fg);
-    font-size: 15px;
-    font-weight: 600;
   }
 
   .bars {

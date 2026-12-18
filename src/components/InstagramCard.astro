@@ -4,11 +4,10 @@ import { INSTAGRAM_URL } from '../lib/socials.ts';
 
 type Props = {
   description: string;
-  cta: string;
   heading?: 'h2' | 'h3';
 };
 
-const { description, cta, heading = 'h2' } = Astro.props;
+const { description, heading = 'h2' } = Astro.props;
 ---
 
 <Poster
@@ -21,6 +20,4 @@ const { description, cta, heading = 'h2' } = Astro.props;
   {description}
   href={INSTAGRAM_URL}
   rel="me"
->
-  <span class="pill poster-compact-cta">{cta}</span>
-</Poster>
+/>
