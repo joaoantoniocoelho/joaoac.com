@@ -7,10 +7,10 @@ import { EDITIONS_TAG } from '../../lib/revalidate.ts';
 import { archiveRoute } from '../../lib/routes.ts';
 
 const result = await archiveRoute(env.DIGEST_API_URL, Astro.url.searchParams.get('page'));
-if (result.kind === 'redirect') return Astro.redirect(archivePath('en'));
+if (result.kind === 'redirect') return Astro.redirect(archivePath('pt-BR'));
 if (result.kind === 'missing') return Astro.rewrite('/404');
 if (result.kind === 'unavailable') {
-  return new Response('Tech Digest is unavailable right now.', {
+  return new Response('o tech digest está indisponível no momento.', {
     status: 503,
     headers: { 'Cache-Control': NO_STORE, 'Retry-After': '300' },
   });
@@ -20,4 +20,4 @@ for (const [name, value] of Object.entries(edgeCacheHeaders([EDITIONS_TAG]))) {
 }
 ---
 
-<Archive locale="en" archive={result.value} />
+<Archive locale="pt-BR" archive={result.value} />

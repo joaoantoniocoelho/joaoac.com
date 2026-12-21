@@ -43,10 +43,10 @@ describe('sitemap', () => {
     assert.deepEqual(locs, [
       'https://digest.joaoac.com',
       'https://digest.joaoac.com/digest',
-      'https://digest.joaoac.com/pt-BR',
-      'https://digest.joaoac.com/pt-BR/digest',
+      'https://digest.joaoac.com/en',
+      'https://digest.joaoac.com/en/digest',
       'https://digest.joaoac.com/digest/2026-11-17',
-      'https://digest.joaoac.com/pt-BR/digest/2026-11-17',
+      'https://digest.joaoac.com/en/digest/2026-11-17',
     ]);
     assert.match(xml, /<lastmod>2026-11-17<\/lastmod>/);
   });

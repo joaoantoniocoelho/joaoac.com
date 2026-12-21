@@ -7,7 +7,7 @@ export type PublicArticle = {
   topics: string[];
 };
 
-// Written by hand and always in English, whatever the page locale.
+// Keep the author’s original wording in both locales.
 // A note without a url is a short comment with no post behind it.
 export type EditionNote = { title: string; url: string | null; paragraphs: string[] };
 

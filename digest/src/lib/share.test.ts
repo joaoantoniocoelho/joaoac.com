@@ -13,8 +13,8 @@ describe('sharedEditionUrl', () => {
 
   it('keeps the locale prefix of Portuguese editions', () => {
     assert.equal(
-      sharedEditionUrl('https://digest.joaoac.com/pt-BR/digest/2026-10-05', 'x'),
-      'https://digest.joaoac.com/pt-BR/digest/2026-10-05?ref=x',
+      sharedEditionUrl('https://digest.joaoac.com/en/digest/2026-10-05', 'x'),
+      'https://digest.joaoac.com/en/digest/2026-10-05?ref=x',
     );
   });
 });

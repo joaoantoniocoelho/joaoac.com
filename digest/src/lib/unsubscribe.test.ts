@@ -22,9 +22,9 @@ describe('unsubscribe', () => {
     assert.equal(unsubscribeOutcome(500), 'unavailable');
   });
 
-  it('prefers the saved language, then the browser language', () => {
-    assert.equal(preferredLocale('en', 'pt-BR'), 'en');
-    assert.equal(preferredLocale(null, 'pt-PT'), 'pt-BR');
-    assert.equal(preferredLocale('fr', 'en-GB'), 'en');
+  it('prefers the saved language, otherwise defaults to Brazilian Portuguese', () => {
+    assert.equal(preferredLocale('en'), 'en');
+    assert.equal(preferredLocale(null), 'pt-BR');
+    assert.equal(preferredLocale('fr'), 'pt-BR');
   });
 });
