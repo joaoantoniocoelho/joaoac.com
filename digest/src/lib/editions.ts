@@ -1,5 +1,6 @@
 export type PublicArticle = {
   title: string;
+  title_pt_br?: string;
   url: string;
   source: string;
   published_at: string | null;
@@ -53,6 +54,7 @@ function parseArticle(value: unknown): PublicArticle | null {
     return null;
   return {
     title,
+    title_pt_br: optionalString(value.title_pt_br)?.trim() || undefined,
     url,
     source,
     published_at: optionalString(value.published_at),
@@ -140,4 +142,8 @@ export async function loadLatestEdition(
   if (!latest) return null;
   const edition = await loadEdition(apiUrl, latest.date, fetcher);
   return edition.ok ? edition.value : null;
+}
+
+export function articleTitle(article: PublicArticle, locale: 'pt-BR' | 'en') {
+  return locale === 'pt-BR' ? article.title_pt_br || article.title : article.title;
 }

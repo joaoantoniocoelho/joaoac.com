@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
+  articleTitle,
   loadEdition,
   loadEditionPage,
   loadLatestEdition,
@@ -156,4 +157,22 @@ describe('safeArticleUrl', () => {
     assert.equal(safeArticleUrl('javascript:alert(1)'), null);
     assert.equal(safeArticleUrl('https://example.com'), 'https://example.com');
   });
+});
+
+it('uses the translated title in Portuguese without replacing the original or breaking old editions', () => {
+  const article = parseEdition({
+    ...edition,
+    articles: [
+      {
+        ...edition.articles[0],
+        title_pt_br: 'Métodos formais',
+      },
+    ],
+  })?.articles[0];
+  assert.ok(article);
+  assert.equal(articleTitle(article, 'pt-BR'), 'Métodos formais');
+  assert.equal(articleTitle(article, 'en'), 'Formal methods');
+  const old = parseEdition(edition)?.articles[0];
+  assert.ok(old);
+  assert.equal(articleTitle(old, 'pt-BR'), old.title);
 });
