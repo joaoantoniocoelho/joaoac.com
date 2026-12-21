@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
+  articleSource,
   articleTitle,
   loadEdition,
   loadEditionPage,
   loadLatestEdition,
   parseEdition,
+  parseEditionPage,
   safeArticleUrl,
   type Fetcher,
 } from './editions.ts';
@@ -175,4 +177,41 @@ it('uses the translated title in Portuguese without replacing the original or br
   const old = parseEdition(edition)?.articles[0];
   assert.ok(old);
   assert.equal(articleTitle(old, 'pt-BR'), old.title);
+});
+
+describe('articleSource', () => {
+  const article = (source: string, url: string) => {
+    const parsed = parseEdition({ ...edition, articles: [{ title: 'Story', url, source }] });
+    assert.ok(parsed?.articles[0]);
+    return parsed.articles[0];
+  };
+
+  it('names the site a link opens when the source only points at it', () => {
+    assert.equal(articleSource(article('Hacker News', 'https://www.example.com/a')), 'example.com');
+    assert.equal(
+      articleSource(article('Lobsters', 'https://blog.example.com/a')),
+      'blog.example.com',
+    );
+  });
+
+  it('keeps every other source, and an aggregator with an unusable link', () => {
+    assert.equal(articleSource(article('TechCrunch', 'https://techcrunch.com/a')), 'TechCrunch');
+    assert.equal(articleSource(article('Hacker News', 'javascript:alert(1)')), 'Hacker News');
+  });
+});
+
+describe('parseEditionPage', () => {
+  it('reads the top story when the api sends it and works without it', () => {
+    const page = parseEditionPage({
+      editions: [
+        { date: '2026-12-22', article_count: 5, title: ' Top story ', title_pt_br: 'Destaque' },
+        { date: '2026-12-21', article_count: 5, title: 42 },
+      ],
+      page: 1,
+      has_more: false,
+    });
+    assert.equal(page?.editions[0]?.title, 'Top story');
+    assert.equal(page.editions[0].title_pt_br, 'Destaque');
+    assert.equal(page.editions[1]?.title, undefined);
+  });
 });

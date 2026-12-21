@@ -6,11 +6,10 @@ type Props = {
   locale: Locale;
   // A page can render more than one form, so each needs its own input id for the label.
   inputId: string;
-  action?: string;
   tone?: 'light' | 'dark';
 };
 
-const { locale, inputId, action, tone = 'light' } = Astro.props;
+const { locale, inputId, tone = 'light' } = Astro.props;
 const t = copy[locale];
 const messageId = `${inputId}-message`;
 ---
@@ -41,7 +40,7 @@ const messageId = `${inputId}-message`;
       required
       aria-describedby={messageId}
     />
-    <button type="submit">{action ?? t.subscribe}</button>
+    <button type="submit">{t.subscribe}</button>
   </div>
   <p class="message" id={messageId} role="status" aria-live="polite"></p>
 </form>

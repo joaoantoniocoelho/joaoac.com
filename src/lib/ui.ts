@@ -47,7 +47,7 @@ export const ui = {
       readPost: 'read post',
       learnMore: 'learn more',
       comingSoon: 'coming soon',
-      digestPitch: 'up to five links a day on software and ai, in your inbox every morning.',
+      digestPitch: 'the tech news that matters, in up to five links, in your inbox every morning.',
       digestSubscribe: 'subscribe for free',
       digestLatest: 'read the latest edition',
       instaPitch: 'short videos on software and ai.',
@@ -110,7 +110,7 @@ export const ui = {
       copyCode: 'copy',
       codeCopied: 'copied',
       digestPitch:
-        'liked this? tech digest sends up to five reads on software and ai every morning.',
+        'liked this? tech digest sends the tech news that matters every morning, in up to five links.',
       digestCta: 'subscribe for free',
     },
     ambitionChart: {
@@ -171,7 +171,7 @@ export const ui = {
       email: 'email',
       metaDescription:
         'joão coelho, around the internet: his site, writing, projects, github, linkedin and email.',
-      digestText: 'up to five links a day on software and ai, in your inbox every morning.',
+      digestText: 'the tech news that matters, in up to five links, in your inbox every morning.',
       instaText: 'short videos on software and ai.',
     },
     notFound: {
@@ -226,7 +226,7 @@ export const ui = {
       readPost: 'ler o texto',
       learnMore: 'conhecer o projeto',
       comingSoon: 'em breve',
-      digestPitch: 'até cinco links por dia sobre software e ia, no seu e-mail toda manhã.',
+      digestPitch: 'o que importa em tecnologia, em até cinco links, no seu e-mail toda manhã.',
       digestSubscribe: 'assinar grátis',
       digestLatest: 'ler a última edição',
       instaPitch: 'vídeos curtos sobre software e ia.',
@@ -288,7 +288,8 @@ export const ui = {
       more: 'outros textos.',
       copyCode: 'copiar',
       codeCopied: 'copiado',
-      digestPitch: 'gostou? o tech digest envia até cinco leituras sobre software e ia toda manhã.',
+      digestPitch:
+        'gostou? o tech digest manda toda manhã o que importa em tecnologia, em até cinco links.',
       digestCta: 'assinar grátis',
     },
     ambitionChart: {
@@ -349,7 +350,7 @@ export const ui = {
       email: 'e-mail',
       metaDescription:
         'joão coelho pela internet: site, textos, projetos, github, linkedin e e-mail.',
-      digestText: 'até cinco links por dia sobre software e ia, no seu e-mail toda manhã.',
+      digestText: 'o que importa em tecnologia, em até cinco links, no seu e-mail toda manhã.',
       instaText: 'vídeos curtos sobre software e ia.',
     },
     notFound: {

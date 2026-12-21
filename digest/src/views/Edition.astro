@@ -5,7 +5,12 @@ import ShareDigest from '../components/ShareDigest.astro';
 import SignupForm from '../components/SignupForm.astro';
 import { copy, type Locale } from '../lib/copy.ts';
 import { archivePath, editionPath, editionUrl, formatEditionDate } from '../lib/digest-routes.ts';
-import { articleTitle, safeArticleUrl, type PublicEdition } from '../lib/editions.ts';
+import {
+  articleSource,
+  articleTitle,
+  safeArticleUrl,
+  type PublicEdition,
+} from '../lib/editions.ts';
 
 type Props = { locale: Locale; edition: PublicEdition };
 
@@ -13,12 +18,13 @@ const { locale, edition } = Astro.props;
 const t = copy[locale];
 const day = formatEditionDate(locale, edition.date);
 const count = edition.articles.length;
+const [lead = '', ...others] = edition.articles.map((article) => articleTitle(article, locale));
 ---
 
 <DigestLayout
   locale={locale}
-  title={t.editionMetaTitle(day)}
-  description={t.editionMetaDescription(count, day)}
+  title={lead || t.editionMetaTitle(day)}
+  description={t.editionMetaDescription(day, others.join(' · '))}
   paths={{ en: editionPath('en', edition.date), 'pt-BR': editionPath('pt-BR', edition.date) }}
   ogType="article"
 >
@@ -56,10 +62,10 @@ const count = edition.articles.length;
       {edition.articles.map((article, index) => {
         const title = articleTitle(article, locale);
         const url = safeArticleUrl(article.url);
-        const meta = [
-          article.source,
-          ...article.topics.map((topic) => topicLabel(topic, locale)),
-        ].join(' · ');
+        const source = articleSource(article);
+        const topics = article.topics.map((topic) => topicLabel(topic, locale)).join(' · ');
+        const meta = [source, topics].filter(Boolean).join(' · ');
+        const why = article.why_interesting && topicLabel(article.why_interesting, locale);
         // A lone article needs no "pick" label.
         const featured = index === 0 && count > 1;
         return (
@@ -85,12 +91,11 @@ const count = edition.articles.length;
                   title
                 )}
               </h2>
-              {article.why_interesting && (
-                <p class="why">{topicLabel(article.why_interesting, locale)}</p>
-              )}
+              {/* Most editions only repeat the topics here, and those are already in the line above. */}
+              {why && why !== topics && <p class="why">{why}</p>}
               {url && (
                 <a class="chevron-link source" href={url} target="_blank" rel="noopener noreferrer">
-                  {t.readAt(article.source)}
+                  {t.readAt(source)}
                 </a>
               )}
             </div>
@@ -100,7 +105,12 @@ const count = edition.articles.length;
     </ol>
 
     <div class="share-wrap">
-      <ShareDigest locale={locale} editionUrl={editionUrl(locale, edition.date)} day={day} />
+      <ShareDigest
+        locale={locale}
+        editionUrl={editionUrl(locale, edition.date)}
+        day={day}
+        lead={lead}
+      />
     </div>
 
     <nav class="pager" aria-label={t.editionNavigation}>
@@ -143,7 +153,7 @@ const count = edition.articles.length;
   }
   .edition {
     max-width: 760px;
-    padding-top: 80px;
+    padding-top: 64px;
   }
 
   .kicker {
@@ -153,7 +163,7 @@ const count = edition.articles.length;
 
   h1 {
     margin-top: 8px;
-    font-size: clamp(44px, 7vw, 80px);
+    font-size: clamp(34px, 5.4vw, 60px);
     line-height: 1.02;
     font-weight: 875;
     letter-spacing: -0.04em;

@@ -39,7 +39,10 @@ const title = page > 1 ? `${t.archiveMetaTitle} · ${t.archivePageLabel(page)}` 
               <a class="row" href={editionPath(locale, day.date)}>
                 <span class="day">
                   <span class="number">{day.day}</span>
-                  <span>{day.weekday}</span>
+                  <span class="story">
+                    {day.title && <strong>{day.title}</strong>}
+                    <span class:list={{ weekday: day.title }}>{day.weekday}</span>
+                  </span>
                 </span>
                 <span class="count">
                   {t.articleCount(day.articleCount)} <span aria-hidden="true">›</span>
@@ -126,7 +129,7 @@ const title = page > 1 ? `${t.archiveMetaTitle} · ${t.archivePageLabel(page)}` 
   .row {
     min-height: 64px;
     margin: 0 -12px;
-    padding: 0 12px;
+    padding: 12px;
     border-radius: 12px;
     display: flex;
     justify-content: space-between;
@@ -146,14 +149,33 @@ const title = page > 1 ? `${t.archiveMetaTitle} · ${t.archivePageLabel(page)}` 
   }
 
   .number {
-    width: 32px;
+    flex: 0 0 32px;
     font-size: 24px;
     font-weight: 700;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
   }
 
+  .story {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .story strong {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .weekday {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
   .count {
+    flex-shrink: 0;
     font-size: 15px;
     color: var(--muted);
   }
