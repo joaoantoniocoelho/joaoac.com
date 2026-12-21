@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { linkedInShareUrl, sharedEditionUrl, xShareUrl } from './share.ts';
+import { linkedInShareUrl, postTitle, sharedEditionUrl, xShareUrl } from './share.ts';
 
 const edition = 'https://digest.joaoac.com/digest/2026-10-05';
 
@@ -35,5 +35,14 @@ describe('linkedInShareUrl', () => {
       shareUrl,
       `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${edition}?ref=linkedin`)}`,
     );
+  });
+});
+
+describe('postTitle', () => {
+  it('cuts only titles that would not fit in a post', () => {
+    assert.equal(postTitle('Short title'), 'Short title');
+    const long = postTitle('a'.repeat(400));
+    assert.equal(long.length, 180);
+    assert.ok(long.endsWith('…'));
   });
 });

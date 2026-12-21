@@ -32,10 +32,17 @@ const labels: Record<string, string> = {
   'Gadget reviews': 'análises de dispositivos',
   'Entertainment & culture': 'entretenimento e cultura',
 };
+
+// The interface is lowercase; names and acronyms keep their own spelling.
+const lowercased = (part: string) =>
+  !Object.hasOwn(labels, part) || /^(AI|Apple)\b/.test(part)
+    ? part
+    : part.charAt(0).toLowerCase() + part.slice(1);
+
 export function topicLabel(value: string, locale: Locale) {
-  if (locale === 'en') return value;
-  return value
-    .split(' · ')
-    .map((part) => (Object.hasOwn(labels, part) ? labels[part] : part))
-    .join(' · ');
+  const label =
+    locale === 'en'
+      ? lowercased
+      : (part: string) => (Object.hasOwn(labels, part) ? labels[part] : part);
+  return value.split(' · ').map(label).join(' · ');
 }

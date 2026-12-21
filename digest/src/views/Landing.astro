@@ -5,7 +5,12 @@ import Countdown from '../components/Countdown.astro';
 import SignupForm from '../components/SignupForm.astro';
 import { copy, type Locale } from '../lib/copy.ts';
 import { archivePath, editionPath, formatEditionDate } from '../lib/digest-routes.ts';
-import { articleTitle, safeArticleUrl, type PublicEdition } from '../lib/editions.ts';
+import {
+  articleSource,
+  articleTitle,
+  safeArticleUrl,
+  type PublicEdition,
+} from '../lib/editions.ts';
 
 type Props = { locale: Locale; latestEdition: PublicEdition | null };
 
@@ -30,13 +35,13 @@ const preview = latestEdition
       stamp: latestEdition.date.slice(8),
       date: formatEditionDate(locale, latestEdition.date),
       count: t.articleCount(latestEdition.articles.length),
-      note: t.latestIntro,
       articles: latestEdition.articles.slice(0, 3).map((article) => ({
         title: articleTitle(article, locale),
         url: safeArticleUrl(article.url),
-        meta: [article.source, ...article.topics.map((topic) => topicLabel(topic, locale))].join(
-          ' · ',
-        ),
+        meta: [
+          articleSource(article),
+          ...article.topics.map((topic) => topicLabel(topic, locale)),
+        ].join(' · '),
       })),
     }
   : {
@@ -44,7 +49,6 @@ const preview = latestEdition
       stamp: t.sampleStamp,
       date: t.sampleEditionDate,
       count: t.sampleEditionCount,
-      note: t.sampleIntro,
       articles: sampleArticles.map((article, index) => ({
         title: article.title,
         url: article.url,
@@ -90,7 +94,11 @@ const [answerFirst, answerSecond] = t.answerTitle.split(/(?<=\.)\s/);
         fetchpriority="high"
       />
     </div>
-    <div class="mail rise" aria-label={t.sampleLabel}>
+    <div
+      class="mail rise"
+      role="group"
+      aria-label={latestEdition ? preview.heading : t.sampleLabel}
+    >
       <div class="mail-sheet">
         <div class="mail-head">
           <div class="mail-title">
@@ -125,17 +133,16 @@ const [answerFirst, answerSecond] = t.answerTitle.split(/(?<=\.)\s/);
             </li>
           ))}
         </ol>
-        <span class="mail-foot">
-          {t.sampleCurated} · {t.sampleWebsite} · {t.sampleUnsubscribe}
-        </span>
+        {latestEdition ? (
+          <a class="chevron-link mail-more" href={editionPath(locale, latestEdition.date)}>
+            {t.readFullEdition}
+          </a>
+        ) : (
+          <p class="mail-note">{t.sampleIntro}</p>
+        )}
       </div>
     </div>
-    <p class="mail-note">{preview.note}</p>
   </section>
-
-  <div class="page-wide block">
-    <Countdown locale={locale} />
-  </div>
 
   <section class="hero statement">
     <h2>
@@ -168,20 +175,26 @@ const [answerFirst, answerSecond] = t.answerTitle.split(/(?<=\.)\s/);
       {t.curatorTitle}.
     </h2>
     <p>{t.curatorText}</p>
-    <a class="chevron-link" href={t.curatorHref} rel="author">
-      {t.curatorLink}
-    </a>
-    <a class="chevron-link" href={t.caseStudyHref}>
-      {t.caseStudyLink}
-    </a>
+    <div class="actions">
+      <a class="chevron-link" href={t.curatorHref} rel="author">
+        {t.curatorLink}
+      </a>
+      <a class="chevron-link" href={t.caseStudyHref}>
+        {t.caseStudyLink}
+      </a>
+    </div>
   </section>
+
+  <div class="page-wide block">
+    <Countdown locale={locale} />
+  </div>
 
   <section class="hero final" aria-labelledby="final">
     <p class="kicker">{t.finalLabel}</p>
     <h2 id="final">{t.finalTitle}</h2>
     <p class="final-text">{t.finalDescription}</p>
     <div class="form-wrap">
-      <SignupForm locale={locale} inputId="digest-email-final" action={t.finalAction} />
+      <SignupForm locale={locale} inputId="digest-email-final" />
     </div>
   </section>
 </DigestLayout>
@@ -294,6 +307,8 @@ const [answerFirst, answerSecond] = t.answerTitle.split(/(?<=\.)\s/);
     padding: clamp(20px, 6vw, 64px) clamp(16px, 6vw, 64px) 0;
     border-radius: var(--radius-tile);
     background: var(--accent);
+    /* The sheet's shadow stays inside the green tile. */
+    overflow: hidden;
     animation-delay: 0.34s;
   }
 
@@ -393,16 +408,15 @@ const [answerFirst, answerSecond] = t.answerTitle.split(/(?<=\.)\s/);
     color: var(--muted);
   }
 
-  .mail-foot {
-    margin-top: 20px;
-    font-size: 12px;
-    color: var(--faint);
+  .mail-more {
+    align-self: flex-start;
+    margin-top: 12px;
+    font-weight: 600;
   }
 
   .mail-note {
     margin-top: 16px;
-    max-width: 560px;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--muted);
   }
 
@@ -452,7 +466,7 @@ const [answerFirst, answerSecond] = t.answerTitle.split(/(?<=\.)\s/);
   }
 
   .statement {
-    padding-top: 160px;
+    padding-top: 120px;
   }
 
   .statement h2,
@@ -488,13 +502,12 @@ const [answerFirst, answerSecond] = t.answerTitle.split(/(?<=\.)\s/);
     color: var(--fg-secondary);
   }
 
-  .curator .chevron-link {
+  .curator .actions {
     margin-top: 12px;
-    margin-right: 24px;
   }
 
   .final {
-    padding-top: 160px;
+    padding-top: 120px;
   }
 
   .final h2 {

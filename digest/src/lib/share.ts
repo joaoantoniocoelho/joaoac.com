@@ -14,6 +14,15 @@ export function sharedEditionUrl(editionUrl: string, channel: ShareChannel): str
   return url.toString();
 }
 
+// Leaves room for the date, the link and the rest of the sentence inside one X post.
+const POST_TITLE_LIMIT = 180;
+
+export function postTitle(title: string): string {
+  return title.length > POST_TITLE_LIMIT
+    ? `${title.slice(0, POST_TITLE_LIMIT - 1).trimEnd()}…`
+    : title;
+}
+
 export function xShareUrl(text: string, url: string): string {
   return `https://x.com/intent/post?${new URLSearchParams({ text, url })}`;
 }

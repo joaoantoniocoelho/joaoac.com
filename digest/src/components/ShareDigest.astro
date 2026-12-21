@@ -1,10 +1,10 @@
 ---
 import { copy, type Locale } from '../lib/copy.ts';
-import { linkedInShareUrl, sharedEditionUrl, xShareUrl } from '../lib/share.ts';
+import { linkedInShareUrl, postTitle, sharedEditionUrl, xShareUrl } from '../lib/share.ts';
 
-type Props = { locale: Locale; editionUrl: string; day: string };
+type Props = { locale: Locale; editionUrl: string; day: string; lead: string };
 
-const { locale, editionUrl, day } = Astro.props;
+const { locale, editionUrl, day, lead } = Astro.props;
 const t = copy[locale];
 const copyUrl = sharedEditionUrl(editionUrl, 'copy');
 ---
@@ -26,7 +26,7 @@ const copyUrl = sharedEditionUrl(editionUrl, 'copy');
     </button>
     <a
       class="pill-soft"
-      href={xShareUrl(t.sharePost(day), sharedEditionUrl(editionUrl, 'x'))}
+      href={xShareUrl(t.sharePost(day, postTitle(lead)), sharedEditionUrl(editionUrl, 'x'))}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${t.shareOnX} ${t.opensInNewTab}`}

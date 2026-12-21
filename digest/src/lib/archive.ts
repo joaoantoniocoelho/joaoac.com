@@ -1,7 +1,13 @@
 import type { Locale } from './copy.ts';
 import type { EditionSummary } from './editions.ts';
 
-export type ArchiveDay = { date: string; day: string; weekday: string; articleCount: number };
+export type ArchiveDay = {
+  date: string;
+  day: string;
+  weekday: string;
+  articleCount: number;
+  title: string | null;
+};
 export type ArchiveMonth = { label: string; days: ArchiveDay[] };
 
 const intlLocale = (locale: Locale) => (locale === 'en' ? 'en-US' : 'pt-BR');
@@ -26,6 +32,7 @@ export function groupByMonth(locale: Locale, editions: readonly EditionSummary[]
       day: edition.date.slice(8),
       weekday: weekdayFormat.format(noon(edition.date)).toLocaleLowerCase(locale),
       articleCount: edition.article_count,
+      title: (locale === 'pt-BR' && edition.title_pt_br) || edition.title || null,
     };
     const last = months.at(-1);
     if (last?.label === label)

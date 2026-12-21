@@ -20,7 +20,13 @@ export type PublicEdition = {
   newer_date: string | null;
 };
 
-export type EditionSummary = { date: string; article_count: number };
+// `title` is the edition's top story. Older API versions do not send it.
+export type EditionSummary = {
+  date: string;
+  article_count: number;
+  title?: string;
+  title_pt_br?: string;
+};
 
 export type EditionPage = { editions: EditionSummary[]; page: number; has_more: boolean };
 
@@ -99,7 +105,14 @@ export function parseEditionPage(value: unknown): EditionPage | null {
     if (!isRecord(edition) || !isDate(edition.date) || typeof edition.article_count !== 'number') {
       return [];
     }
-    return [{ date: edition.date, article_count: edition.article_count }];
+    return [
+      {
+        date: edition.date,
+        article_count: edition.article_count,
+        title: optionalString(edition.title)?.trim() || undefined,
+        title_pt_br: optionalString(edition.title_pt_br)?.trim() || undefined,
+      },
+    ];
   });
   return { editions, page: value.page, has_more: value.has_more };
 }
@@ -146,4 +159,12 @@ export async function loadLatestEdition(
 
 export function articleTitle(article: PublicArticle, locale: 'pt-BR' | 'en') {
   return locale === 'pt-BR' ? article.title_pt_br || article.title : article.title;
+}
+
+// These sites only point at the story, so the reader is told where the link really opens.
+const AGGREGATORS = new Set(['Hacker News', 'Lobsters', 'Techmeme']);
+
+export function articleSource(article: PublicArticle): string {
+  if (!AGGREGATORS.has(article.source) || !safeArticleUrl(article.url)) return article.source;
+  return new URL(article.url).hostname.replace(/^www\./, '');
 }
