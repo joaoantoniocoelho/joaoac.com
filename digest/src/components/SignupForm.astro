@@ -88,15 +88,16 @@ const messageId = `${inputId}-message`;
     padding: 0 24px;
     border: 0;
     border-radius: var(--radius-pill);
-    background: var(--fg);
-    color: #ffffff;
+    background: var(--accent);
+    color: var(--ink);
+    font-weight: 700;
     font-size: 17px;
     cursor: pointer;
     transition: background 0.25s;
   }
 
   button:hover {
-    background: #3a3a3c;
+    background: #b1ec2d;
   }
 
   button:disabled {
@@ -104,6 +105,14 @@ const messageId = `${inputId}-message`;
     opacity: 0.7;
   }
 
+  @media (max-width: 480px) {
+    button {
+      width: 100%;
+    }
+  }
+  .message:empty {
+    min-height: 0;
+  }
   .message {
     min-height: 20px;
     margin-top: 12px;
@@ -122,7 +131,7 @@ const messageId = `${inputId}-message`;
   }
 
   .dark button {
-    background: var(--on-dark);
+    background: var(--accent);
     color: var(--fg);
   }
 
