@@ -69,19 +69,19 @@ const siteJsonLd = {
         <link rel="alternate" hreflang="x-default" href={`${siteOrigin}${paths.en}`} />
       </>
     )}
-    <link rel="icon" href="/icon.png?v=5" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5" />
+    <link rel="icon" href="/digest.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/digest.png" />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="tech digest" />
     <meta property="og:title" content={title ?? t.homeTitle} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'pt_BR'} />
-    <meta property="og:image" content={`${siteOrigin}/og.png`} />
+    <meta property="og:image" content={`${siteOrigin}/digest.jpg`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content={`${siteOrigin}/og.png`} />
+    <meta name="twitter:image" content={`${siteOrigin}/digest.jpg`} />
     <script type="application/ld+json" set:html={JSON.stringify(siteJsonLd)} />
     {analyticsToken && (
       <script
@@ -109,7 +109,7 @@ const siteJsonLd = {
     <header class="product-bar">
       <nav class="bar-inner" aria-label="tech digest">
         <a class="product-name" href={homePath(locale)}>
-          tech digest
+          <img src="/digest.png" alt="" width="32" height="32" /> tech digest
         </a>
         <span class="product-links">
           <a href={archivePath(locale)} aria-current={current === 'archive' ? 'page' : undefined}>
@@ -179,7 +179,7 @@ const siteJsonLd = {
   }
 
   .product-bar {
-    height: 52px;
+    height: 68px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -188,16 +188,39 @@ const siteJsonLd = {
   }
 
   .product-name {
-    font-size: 21px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: clamp(19px, 4vw, 26px);
+    font-weight: 900;
+    white-space: nowrap;
+    letter-spacing: -0.045em;
+  }
+  .product-name img {
+    border-radius: 6px;
+  }
+  @media (max-width: 420px) {
+    .product-bar {
+      padding-inline: 12px;
+    }
+    .product-bar .product-links,
+    .product-bar .bar-inner {
+      gap: 8px;
+    }
+    .product-name img {
+      width: 25px;
+      height: 25px;
+    }
+    .product-bar .subscribe {
+      padding: 0 8px;
+    }
   }
 
   .product-links {
     display: flex;
     align-items: center;
     gap: 24px;
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .product-links a {
@@ -212,14 +235,16 @@ const siteJsonLd = {
   .product-links .subscribe {
     display: inline-flex;
     align-items: center;
-    min-height: 28px;
+    min-height: 36px;
     padding: 0 12px;
     border-radius: var(--radius-pill);
-    background: var(--fg);
-    color: #ffffff;
+    background: var(--accent);
+    color: var(--ink);
+    font-weight: 700;
   }
 
   .footer {
+    border-top: 3px solid var(--accent);
     margin-top: 120px;
     background: var(--tile);
     padding: 20px var(--gutter) 28px;
