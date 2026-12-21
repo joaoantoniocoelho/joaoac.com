@@ -5,7 +5,7 @@ import ShareDigest from '../components/ShareDigest.astro';
 import SignupForm from '../components/SignupForm.astro';
 import { copy, type Locale } from '../lib/copy.ts';
 import { archivePath, editionPath, editionUrl, formatEditionDate } from '../lib/digest-routes.ts';
-import { articleCopy, safeArticleUrl, type PublicEdition } from '../lib/editions.ts';
+import { articleTitle, safeArticleUrl, type PublicEdition } from '../lib/editions.ts';
 
 type Props = { locale: Locale; edition: PublicEdition };
 
@@ -54,7 +54,7 @@ const count = edition.articles.length;
 
     <ol class="articles">
       {edition.articles.map((article, index) => {
-        const { title, summary } = articleCopy(article, locale);
+        const title = articleTitle(article, locale);
         const url = safeArticleUrl(article.url);
         const meta = [
           article.source,
@@ -85,12 +85,8 @@ const count = edition.articles.length;
                   title
                 )}
               </h2>
-              {summary ? (
-                <p class="why">{summary}</p>
-              ) : (
-                article.why_interesting && (
-                  <p class="why">{topicLabel(article.why_interesting, locale)}</p>
-                )
+              {article.why_interesting && (
+                <p class="why">{topicLabel(article.why_interesting, locale)}</p>
               )}
               {url && (
                 <a class="chevron-link source" href={url} target="_blank" rel="noopener noreferrer">

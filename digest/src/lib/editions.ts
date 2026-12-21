@@ -1,8 +1,6 @@
 export type PublicArticle = {
   title: string;
   title_pt_br?: string;
-  summary_pt_br?: string;
-  summary_en?: string;
   url: string;
   source: string;
   published_at: string | null;
@@ -57,8 +55,6 @@ function parseArticle(value: unknown): PublicArticle | null {
   return {
     title,
     title_pt_br: optionalString(value.title_pt_br)?.trim() || undefined,
-    summary_pt_br: optionalString(value.summary_pt_br)?.trim() || undefined,
-    summary_en: optionalString(value.summary_en)?.trim() || undefined,
     url,
     source,
     published_at: optionalString(value.published_at),
@@ -148,8 +144,6 @@ export async function loadLatestEdition(
   return edition.ok ? edition.value : null;
 }
 
-export function articleCopy(article: PublicArticle, locale: 'pt-BR' | 'en') {
-  return locale === 'pt-BR'
-    ? { title: article.title_pt_br || article.title, summary: article.summary_pt_br }
-    : { title: article.title, summary: article.summary_en };
+export function articleTitle(article: PublicArticle, locale: 'pt-BR' | 'en') {
+  return locale === 'pt-BR' ? article.title_pt_br || article.title : article.title;
 }
