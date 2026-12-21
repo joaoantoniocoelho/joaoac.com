@@ -14,8 +14,7 @@ export function unsubscribeOutcome(status: number): UnsubscribeOutcome {
   return 'unavailable';
 }
 
-// The unsubscribe link has no language prefix, so the page follows the reader's saved choice, then the browser.
-export function preferredLocale(saved: string | null, browserLanguage: string): Locale {
-  if (saved === 'en' || saved === 'pt-BR') return saved;
-  return browserLanguage.toLowerCase().startsWith('pt') ? 'pt-BR' : 'en';
+// The unsubscribe link has no language prefix, so the page follows the reader's saved choice, defaulting to Brazilian Portuguese.
+export function preferredLocale(saved: string | null): Locale {
+  return saved === 'en' ? 'en' : 'pt-BR';
 }

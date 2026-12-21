@@ -60,7 +60,7 @@ export function startUnsubscribe(): void {
   const detail = find(card, '[data-text=detail]', HTMLElement);
   const back = find(card, '[data-text=back]', HTMLAnchorElement);
   const button = find(card, '[data-unsubscribe-confirm]', HTMLButtonElement);
-  const locale = preferredLocale(savedLocale(), navigator.language);
+  const locale = preferredLocale(savedLocale());
   const strings = readStrings(card.dataset.strings, locale);
   const { api, token } = card.dataset;
   if (!title || !detail || !back || !button || !strings) return;

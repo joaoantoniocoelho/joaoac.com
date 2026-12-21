@@ -1,7 +1,7 @@
 import { archivePath, editionPath, homePath, siteOrigin } from './digest-routes.ts';
 import { loadEditionPage, type Fetcher } from './editions.ts';
 
-const LOCALES = ['en', 'pt-BR'] as const;
+const LOCALES = ['pt-BR', 'en'] as const;
 // Far above what the archive holds; only stops a broken API from paging forever.
 const MAX_PAGES = 200;
 

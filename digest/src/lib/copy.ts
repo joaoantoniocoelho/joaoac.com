@@ -29,7 +29,8 @@ export const copy = {
     invalidEmail: 'enter a valid email address.',
     rateLimited: 'too many attempts. please try again later.',
     unavailable: 'the service is unavailable right now. please try again later.',
-    privacy: 'free, no account needed. unsubscribe anytime.',
+    privacy:
+      'free daily email in Brazilian Portuguese. articles in their original language. unsubscribe anytime.',
     from: 'curated by',
     curatorTitle: 'who picks the links',
     curatorText:
@@ -82,7 +83,7 @@ export const copy = {
     ],
     finalLabel: 'want the next one?',
     finalTitle: 'tomorrow’s reads, in your inbox at 7.',
-    finalDescription: 'one email a day. unsubscribe anytime.',
+    finalDescription: 'one email a day in Brazilian Portuguese. unsubscribe anytime.',
     finalAction: 'get the next edition',
     subscribeLink: 'subscribe',
     navArchive: 'archive',
@@ -108,10 +109,10 @@ export const copy = {
       `this edition has ${String(count)} ${count === 1 ? 'article' : 'articles'} on software and technology. links open the original pieces.`,
     editionSignupLabel: 'subscribe to tech digest',
     editionCta:
-      'want the next set of links by email? a new edition arrives each morning with links to the original articles.',
+      'want the next set of links by email? get the Brazilian Portuguese edition every morning.',
     editionBottomTitle: 'get the next edition.',
     editionBottomText:
-      'a new list arrives each morning, with direct links to the original articles.',
+      'a new list in Brazilian Portuguese arrives each morning, with links to the original articles.',
     readAt: (source: string) => `read at ${source}`,
     editionNavigation: 'edition navigation',
     previousEdition: 'previous edition',
@@ -137,7 +138,7 @@ export const copy = {
     language: 'idioma',
     homeTitle: 'tech digest: newsletter de engenharia de software e ia',
     homeDescription:
-      'newsletter diária e grátis com até cinco artigos sobre engenharia de software, ia e tecnologia, de fontes como hacker news e the pragmatic engineer. em inglês.',
+      'newsletter diária e grátis com até cinco artigos sobre engenharia de software, ia e tecnologia, de fontes como hacker news e the pragmatic engineer.',
     title: 'o melhor de software e ia, toda manhã',
     detail:
       'uma newsletter grátis com até cinco artigos sobre engenharia de software, ia e tecnologia. você abre o que interessar, direto na fonte original.',
@@ -162,7 +163,7 @@ export const copy = {
     rateLimited: 'muitas tentativas. tente novamente mais tarde.',
     unavailable: 'o serviço está indisponível agora. tente novamente mais tarde.',
     privacy:
-      'grátis e sem criar conta. o e-mail e os artigos são em inglês. cancele quando quiser.',
+      'grátis e sem criar conta. e-mail em português, artigos no idioma original. cancele quando quiser.',
     from: 'curadoria de',
     curatorTitle: 'quem escolhe os links',
     curatorText:

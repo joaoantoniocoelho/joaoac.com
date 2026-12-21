@@ -4,7 +4,7 @@ export type SearchParams = Record<string, string | string[] | undefined>;
 
 export const siteOrigin = 'https://digest.joaoac.com';
 
-const localePrefix: Record<Locale, string> = { en: '', 'pt-BR': '/pt-BR' };
+const localePrefix: Record<Locale, string> = { en: '/en', 'pt-BR': '' };
 
 export function otherLocale(locale: Locale): Locale {
   return locale === 'en' ? 'pt-BR' : 'en';
