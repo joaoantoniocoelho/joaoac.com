@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
+  articleCopy,
   loadEdition,
   loadEditionPage,
   loadLatestEdition,
@@ -156,4 +157,24 @@ describe('safeArticleUrl', () => {
     assert.equal(safeArticleUrl('javascript:alert(1)'), null);
     assert.equal(safeArticleUrl('https://example.com'), 'https://example.com');
   });
+});
+
+it('uses localized edition copy without replacing the original or breaking old editions', () => {
+  const article = parseEdition({
+    ...edition,
+    articles: [
+      {
+        ...edition.articles[0],
+        title_pt_br: 'Métodos formais',
+        summary_pt_br: 'Resumo.',
+        summary_en: 'Summary.',
+      },
+    ],
+  })?.articles[0];
+  assert.ok(article);
+  assert.deepEqual(articleCopy(article, 'pt-BR'), { title: 'Métodos formais', summary: 'Resumo.' });
+  assert.deepEqual(articleCopy(article, 'en'), { title: 'Formal methods', summary: 'Summary.' });
+  const old = parseEdition(edition)?.articles[0];
+  assert.ok(old);
+  assert.equal(articleCopy(old, 'pt-BR').title, old.title);
 });

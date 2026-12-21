@@ -5,7 +5,7 @@ import Countdown from '../components/Countdown.astro';
 import SignupForm from '../components/SignupForm.astro';
 import { copy, type Locale } from '../lib/copy.ts';
 import { archivePath, editionPath, formatEditionDate } from '../lib/digest-routes.ts';
-import { safeArticleUrl, type PublicEdition } from '../lib/editions.ts';
+import { articleCopy, safeArticleUrl, type PublicEdition } from '../lib/editions.ts';
 
 type Props = { locale: Locale; latestEdition: PublicEdition | null };
 
@@ -32,7 +32,7 @@ const preview = latestEdition
       count: t.articleCount(latestEdition.articles.length),
       note: t.latestIntro,
       articles: latestEdition.articles.slice(0, 3).map((article) => ({
-        title: article.title,
+        title: articleCopy(article, locale).title,
         url: safeArticleUrl(article.url),
         meta: [article.source, ...article.topics.map((topic) => topicLabel(topic, locale))].join(
           ' · ',
