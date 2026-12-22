@@ -27,7 +27,7 @@ export const copy = {
     subscribe: 'sign me up',
     subscribing: 'subscribing…',
     subscribeSuccess:
-      "you're on the list. the next edition goes out at 7:00 AM, Brasília time. if it doesn't show up, check your spam folder.",
+      "almost there: check your inbox. we sent you an email from tech digest, and if it asks you to confirm, that's what puts you on the list. nothing there? check your spam folder.",
     invalidEmail: "that email doesn't look right. check it and try again.",
     rateLimited: 'too many attempts. wait a little and try again.',
     unavailable: "that didn't go through. try again in a few minutes.",
@@ -157,7 +157,7 @@ export const copy = {
     subscribe: 'quero receber',
     subscribing: 'enviando…',
     subscribeSuccess:
-      'pronto, você está na lista. a próxima edição sai às 7h. se ela não aparecer, olhe o spam.',
+      'falta pouco: confira seu e-mail. mandamos uma mensagem do tech digest e, se ela pedir confirmação, é isso que coloca você na lista. não chegou? olhe o spam.',
     invalidEmail: 'esse e-mail não parece válido. confira e tente de novo.',
     rateLimited: 'foram tentativas demais. espere um pouco e tente de novo.',
     unavailable: 'não deu para concluir agora. tente de novo daqui a pouco.',

@@ -14,7 +14,7 @@ This folder is the public site at `digest.joaoac.com` (Astro on Cloudflare Worke
 
 It has no data of its own. Everything comes from the Tech Digest API (`DIGEST_API_URL`, `https://api.digest.joaoac.com`), which lives in the `tech-digest` repository and runs on a VPS. That repository's `AGENTS.md` and `docs/production.md` describe the pipeline, the schedule and how production is operated.
 
-- `POST /subscribe`: signup form (`src/scripts/signup.ts`), with acquisition attribution.
+- `POST /subscribe`: signup form (`src/scripts/signup.ts`), with acquisition attribution. The API then emails a confirmation link to `/confirm/<token>`, a page of the API; the success message must not promise that the person is already on the list.
 - `GET /digests?page=N` and `GET /digests/<date>`: archive and edition pages (`src/lib/editions.ts`). An edition may carry `note`, an authorial note that is kept in the author’s original language; only its label and call to action follow the page locale.
 - `/unsubscribe/<token>`: confirmation page and `POST` to the API.
 - `POST /api/revalidate` (this site): the API calls it after sending an edition, authenticated with the secret shared as `DIGEST_REVALIDATE_TOKEN`, so cached pages refresh right away.
