@@ -58,20 +58,24 @@ paper, screen on ink). a grey or textured background shows up as a rectangle.
 to choose the metaphor, read the text and write its thesis in one sentence. then look for an
 everyday object that fails, or is misused, in the same way. do not repeat an object already in use.
 
-| art                     | for                                             | tone  | metaphor                                                                         |
-| ----------------------- | ----------------------------------------------- | ----- | -------------------------------------------------------------------------------- |
-| `puppet-keyboard`       | i delegated the code, not the responsibility    | light | a hand working an old keyboard with puppet strings, the strings in orange        |
-| `watching-monitor`      | the agent shouldn't judge its own code          | dark  | a crt monitor whose screen is a human eye, the iris in orange                    |
-| `overflowing-hourglass` | ai didn't give me more time                     | light | an hourglass whose lower bulb overflows, the sand in orange                      |
-| `empty-typewriter`      | coding in the age of ai (draft)                 | dark  | a typewriter typing by itself, the empty chair beside it, the sheet in orange    |
-| `sorted-type`           | the art of clean code (draft)                   | light | a tray of metal type in perfect order, one piece in orange                       |
-| `wrong-key`             | this breach was preventable (draft)             | dark  | an open padlock with the key still hanging from it, the key in orange            |
-| `sieve-clippings`       | tech digest                                     | dark  | a kitchen sieve full of newspaper clippings, one orange clipping falling through |
-| `single-match`          | por quê?                                        | light | an open matchbox with a single match, its head in orange                         |
-| `giraffe-books`         | alturo                                          | light | a stack of books with a giraffe's neck rising from it, an orange bookmark        |
-| `rolled-newspaper`      | tech digest, newsletter poster on the home page | dark  | a rolled newspaper held by a rubber band, the band in orange                     |
-| `super8-film`           | instagram, home and links                       | light | a vintage super 8 movie camera with one orange loop of motion-picture film       |
-| `paper-house`           | personal site, links                            | dark  | folded blank paper sheets form a house, the little front door is orange          |
+| art                     | for                                          | tone  | metaphor                                                                         |
+| ----------------------- | -------------------------------------------- | ----- | -------------------------------------------------------------------------------- |
+| `puppet-keyboard`       | i delegated the code, not the responsibility | light | a hand working an old keyboard with puppet strings, the strings in orange        |
+| `watching-monitor`      | the agent shouldn't judge its own code       | dark  | a crt monitor whose screen is a human eye, the iris in orange                    |
+| `overflowing-hourglass` | ai didn't give me more time                  | light | an hourglass whose lower bulb overflows, the sand in orange                      |
+| `empty-typewriter`      | coding in the age of ai (draft)              | dark  | a typewriter typing by itself, the empty chair beside it, the sheet in orange    |
+| `sorted-type`           | the art of clean code (draft)                | light | a tray of metal type in perfect order, one piece in orange                       |
+| `wrong-key`             | this breach was preventable (draft)          | dark  | an open padlock with the key still hanging from it, the key in orange            |
+| `sieve-clippings`       | tech digest, project page                    | dark  | a kitchen sieve full of newspaper clippings, one orange clipping falling through |
+| `single-match`          | por quê?                                     | light | an open matchbox with a single match, its head in orange                         |
+| `giraffe-books`         | alturo                                       | light | a stack of books with a giraffe's neck rising from it, an orange bookmark        |
+| `rolled-newspaper`      | not in use                                   | dark  | a rolled newspaper held by a rubber band, the band in orange                     |
+| `super8-film`           | instagram, home and links                    | light | a vintage super 8 movie camera with one orange loop of motion-picture film       |
+| `paper-house`           | personal site, links                         | dark  | folded blank paper sheets form a house, the little front door is orange          |
+
+the tech digest banners on the home page and on `/links` do not use this art. they carry the digest's
+own identity, in lime instead of orange (`src/components/DigestPoster.astro`), described in
+[`digest/AGENTS.md`](../digest/AGENTS.md).
 
 ## generating
 

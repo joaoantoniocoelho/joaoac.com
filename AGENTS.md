@@ -14,4 +14,5 @@ personal site and blog. astro, mdx, plain css. portuguese at the root, english u
 - images inside a text are diagrams that explain the text, drawn as plates in the same identity
   (see "inside a text" in the art direction), one per language. never swap one for editorial art
 - never bake text into a piece of editorial art
-- `digest/` and `porque/` are separate projects with their own instructions
+- `digest/` and `porque/` are separate projects with their own instructions. the tech digest has its
+  own brand, voice and audience: read `digest/AGENTS.md` before writing or designing for it

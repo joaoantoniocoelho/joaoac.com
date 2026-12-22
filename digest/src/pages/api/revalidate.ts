@@ -10,7 +10,7 @@ import {
 const json = (body: unknown, status: number) =>
   Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
-// Called by the Railway job after each daily send, with the new edition's date and the previous one.
+// Called by the Tech Digest API after each daily send, with the new edition's date and the previous one.
 export const POST: APIRoute = async ({ request, locals }) => {
   const secret = env.DIGEST_REVALIDATE_TOKEN;
   if (!secret) return json({ ok: false }, 503);
