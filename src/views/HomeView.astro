@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import AvatarCard from '../components/AvatarCard.astro';
-import DigestBars from '../components/DigestBars.astro';
+import DigestPoster from '../components/DigestPoster.astro';
 import InstagramCard from '../components/InstagramCard.astro';
 import PostCover from '../components/PostCover.astro';
 import Poster from '../components/Poster.astro';
@@ -11,7 +11,6 @@ import { projects } from '../data/projects.ts';
 import { postsFor } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { HOME_DESCRIPTION, HOME_TITLE } from '../lib/seo.ts';
-import { digestUrl } from '../lib/site.ts';
 import { ui } from '../lib/ui.ts';
 
 type Props = { locale: Locale };
@@ -128,29 +127,7 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
     <h2 class="section-title follow-title" id="home-follow">
       <Punct text={t.home.followTitle} />
     </h2>
-    <Poster
-      class="digest-poster"
-      shape="wide"
-      tone="dark"
-      art="rolled-newspaper"
-      title="tech digest"
-      heading="h2"
-      id="home-digest"
-      eyebrow="newsletter"
-      description={t.home.digestPitch}
-    >
-      <div class="actions digest-actions">
-        <a class="pill digest-subscribe" href={digestUrl(locale, 'home')}>
-          {t.home.digestSubscribe}
-        </a>
-        <a class="chevron-link" href={digestUrl(locale, 'home', '/digest')}>
-          {t.home.digestLatest}
-        </a>
-      </div>
-      <span slot="art" class="digest-bars">
-        <DigestBars width={120} thickness={10} gap={13} />
-      </span>
-    </Poster>
+    <DigestPoster locale={locale} placement="home" />
     <InstagramCard description={t.home.instaPitch} heading="h3" />
   </section>
 </Base>
@@ -247,27 +224,6 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
   /* The section gap already spaces the title from the tiles, so it drops its own margin. */
   .follow-title {
     margin-bottom: 6px;
-  }
-
-  .digest-bars {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-  }
-
-  .digest-actions {
-    margin-top: 24px;
-  }
-
-  .digest-subscribe {
-    background: var(--on-dark);
-    color: var(--fg);
-  }
-
-  .digest-subscribe:hover {
-    background: #ffffff;
   }
 
   /* On a phone the posters sit side by side and are swiped, one at a time, with the next one
