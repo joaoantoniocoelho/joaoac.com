@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import DigestBars from '../components/DigestBars.astro';
+import DigestPoster from '../components/DigestPoster.astro';
 import InstagramCard from '../components/InstagramCard.astro';
 import LinkAvatar from '../components/LinkAvatar.astro';
 import PostCover from '../components/PostCover.astro';
@@ -11,7 +11,7 @@ import { projects } from '../data/projects.ts';
 import { postsFor } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { absoluteUrl, linksAlternates, linksUrl } from '../lib/seo.ts';
-import { CONTACT_EMAIL, digestUrl } from '../lib/site.ts';
+import { CONTACT_EMAIL } from '../lib/site.ts';
 import { INSTAGRAM_URL, SOCIALS, type SocialIconName } from '../lib/socials.ts';
 import { ui } from '../lib/ui.ts';
 
@@ -101,19 +101,7 @@ const brandStyle = (icon: SocialIconName) => {
         </Poster>
       </li>
       <li>
-        <Poster
-          class="digest-poster lift"
-          shape="compact"
-          href={digestUrl(locale, 'me')}
-          tone="dark"
-          art="rolled-newspaper"
-          title="tech digest"
-          description={t.digestText}
-        >
-          <span slot="art" class="bars">
-            <DigestBars width={72} thickness={6} gap={8} />
-          </span>
-        </Poster>
+        <DigestPoster locale={locale} placement="me" />
       </li>
       <li>
         <InstagramCard description={t.instaText} />
@@ -224,14 +212,6 @@ const brandStyle = (icon: SocialIconName) => {
 
   .cards :global(.site-poster .poster-title) {
     font-size: clamp(36px, 10cqi, 54px);
-  }
-
-  .bars {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
   }
 
   .cards :global(.mini) {
