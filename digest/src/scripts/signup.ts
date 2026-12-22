@@ -10,7 +10,8 @@ import {
 } from '../lib/subscribe.ts';
 import { find, findAll } from './dom.ts';
 
-type Messages = Record<SubscribeOutcome | 'subscribing', string>;
+type SubscribeError = Exclude<SubscribeOutcome, 'success'>;
+type Messages = Record<SubscribeError | 'subscribing', string>;
 
 function readMessages(raw: string | undefined): Messages | null {
   if (!raw) return null;
@@ -26,7 +27,6 @@ function readMessages(raw: string | undefined): Messages | null {
     return typeof message === 'string' ? message : '';
   };
   return {
-    success: read('success'),
     invalid: read('invalid'),
     rate: read('rate'),
     unavailable: read('unavailable'),
@@ -64,16 +64,38 @@ function startForm(form: HTMLFormElement): void {
   const input = find(form, 'input[type=email]', HTMLInputElement);
   const button = find(form, 'button[type=submit]', HTMLButtonElement);
   const message = find(form, '.message', HTMLElement);
+  const row = find(form, '.row', HTMLElement);
+  const done = find(form, '.done', HTMLElement);
+  const sentTo = find(form, '[data-signup-email]', HTMLElement);
+  const again = find(form, '.done button', HTMLButtonElement);
   const messages = readMessages(form.dataset.messages);
   const apiUrl = form.dataset.api;
   if (!input || !button || !message || !messages || !apiUrl) return;
+  if (!row || !done || !sentTo || !again) return;
   const idleLabel = button.textContent;
 
-  const show = (outcome: SubscribeOutcome) => {
-    message.dataset.kind = outcome === 'success' ? 'success' : 'error';
+  const showError = (outcome: SubscribeError) => {
     message.textContent = messages[outcome];
     input.setAttribute('aria-invalid', String(outcome === 'invalid'));
   };
+
+  // The panel takes the place of the form, so nobody wonders whether the click worked.
+  // Moving focus to it also makes screen readers announce it.
+  const showDone = (email: string) => {
+    sentTo.textContent = email;
+    input.value = '';
+    message.textContent = '';
+    input.removeAttribute('aria-invalid');
+    row.hidden = true;
+    done.hidden = false;
+    done.focus();
+  };
+
+  again.addEventListener('click', () => {
+    done.hidden = true;
+    row.hidden = false;
+    input.focus();
+  });
 
   input.addEventListener('input', () => {
     message.textContent = '';
@@ -85,7 +107,7 @@ function startForm(form: HTMLFormElement): void {
     if (button.disabled) return;
     const email = input.value.trim();
     if (!isValidEmail(email)) {
-      show('invalid');
+      showError('invalid');
       return;
     }
     // readOnly instead of disabled keeps focus on the field, so a keyboard user can fix an error in place.
@@ -93,11 +115,11 @@ function startForm(form: HTMLFormElement): void {
     button.disabled = true;
     button.textContent = messages.subscribing;
     void subscribe(apiUrl, email).then((outcome) => {
-      show(outcome);
       input.readOnly = false;
       button.disabled = false;
       button.textContent = idleLabel;
-      if (outcome === 'success') input.value = '';
+      if (outcome === 'success') showDone(email);
+      else showError(outcome);
     });
   });
 }

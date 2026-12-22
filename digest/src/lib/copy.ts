@@ -26,8 +26,11 @@ export const copy = {
     placeholder: 'you@example.com',
     subscribe: 'sign me up',
     subscribing: 'subscribing…',
-    subscribeSuccess:
-      "almost there: check your inbox. we sent you an email from tech digest, and if it asks you to confirm, that's what puts you on the list. nothing there? check your spam folder.",
+    subscribeSuccessTitle: 'almost there: check your inbox',
+    subscribeSuccess: 'we sent a link to {email}. click it to confirm and get the next edition.',
+    subscribeSuccessHint:
+      "nothing there in a few minutes? check your spam folder. if you're already on the list, we don't send another link.",
+    subscribeAgain: 'use another email',
     invalidEmail: "that email doesn't look right. check it and try again.",
     rateLimited: 'too many attempts. wait a little and try again.',
     unavailable: "that didn't go through. try again in a few minutes.",
@@ -156,8 +159,12 @@ export const copy = {
     placeholder: 'voce@exemplo.com',
     subscribe: 'quero receber',
     subscribing: 'enviando…',
+    subscribeSuccessTitle: 'falta pouco: confira seu e-mail',
     subscribeSuccess:
-      'falta pouco: confira seu e-mail. mandamos uma mensagem do tech digest e, se ela pedir confirmação, é isso que coloca você na lista. não chegou? olhe o spam.',
+      'mandamos um link para {email}. clique nele para confirmar e receber a próxima edição.',
+    subscribeSuccessHint:
+      'não chegou em alguns minutos? olhe o spam. se você já está na lista, não mandamos outro link.',
+    subscribeAgain: 'usar outro e-mail',
     invalidEmail: 'esse e-mail não parece válido. confira e tente de novo.',
     rateLimited: 'foram tentativas demais. espere um pouco e tente de novo.',
     unavailable: 'não deu para concluir agora. tente de novo daqui a pouco.',

@@ -297,6 +297,11 @@ const [answerFirst, answerSecond] = t.answerTitle.split(/(?<=\.)\s/);
     color: var(--muted);
   }
 
+  /* Once the confirmation panel is open, the terms of the form no longer matter. */
+  .form-wrap:has(:global(.done:not([hidden]))) .fine-print {
+    display: none;
+  }
+
   .hero .actions {
     margin-top: 8px;
   }
