@@ -26,6 +26,8 @@ and a piece of art, on paper (`tone: light`) or ink (`tone: dark`), with a light
 | blog listing, more texts      | portrait, title above the art       |
 | article and case study header | wide, holds the `h1`                |
 | projects page                 | portrait, all the same size         |
+| dono da pista, home, projects | wide, ink tone, game picture        |
+| dono da pista, links          | portrait, paper tone, game picture  |
 | share images (`/og/...png`)   | 1200×630, same layout               |
 | links, personal site          | main poster, ink tone               |
 | links, newsletter             | compact landscape, ink tone         |
@@ -122,3 +124,9 @@ picture of it, in color, above the poster. it lives in `src/assets/projects/<slu
 text in `bannerAlt`, in `src/data/projects.ts`. it is shown whole, with nothing written on top, it
 does not go through `scripts/art.mjs` and it is never the `art` of a poster: the poster of dono da
 pista shows its drawn cover.
+
+`GamePoster.astro` is the banner of dono da pista on the home, projects and links pages. it is the
+site's poster with a picture of the game in color filling the art side, clean of text and grain. each
+page shows a different car, always in the gold of a track's owner, which sits well with the orange:
+bico on the home page, takane on the projects page and senkai on the links page. the pictures live
+in `src/assets/game/`.

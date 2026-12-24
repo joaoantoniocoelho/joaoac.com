@@ -2,12 +2,13 @@
 import Base from '../layouts/Base.astro';
 import AvatarCard from '../components/AvatarCard.astro';
 import DigestPoster from '../components/DigestPoster.astro';
+import GamePoster from '../components/GamePoster.astro';
 import InstagramCard from '../components/InstagramCard.astro';
 import PostCover from '../components/PostCover.astro';
 import Poster from '../components/Poster.astro';
 import Punct from '../components/Punct.astro';
 import ProjectCover from '../components/ProjectCover.astro';
-import { projects } from '../data/projects.ts';
+import { featuredProject, otherProjects } from '../data/projects.ts';
 import { postsFor } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { HOME_DESCRIPTION, HOME_TITLE } from '../lib/seo.ts';
@@ -48,6 +49,10 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
       </a>
     </div>
     <AvatarCard locale={locale} />
+  </section>
+
+  <section class="page-wide game" aria-label={featuredProject.name}>
+    <GamePoster locale={locale} car="bico" eager />
   </section>
 
   <section class="page-wide writing" aria-labelledby="home-writing">
@@ -102,7 +107,7 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
       <Punct text={t.home.projectsTitle} />
     </h2>
     <div class="project-grid rail">
-      {projects.map((project) => (
+      {otherProjects.map((project) => (
         <Poster
           class="project"
           heading="h3"
@@ -161,6 +166,10 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
     margin-top: 32px;
   }
 
+  .game {
+    padding-top: 72px;
+  }
+
   .writing {
     padding-top: 96px;
     display: flex;
@@ -201,16 +210,8 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
 
   .project-grid {
     display: grid;
-    /* Two by two at most, so four projects never leave one alone on a row. */
-    grid-template-columns: repeat(auto-fit, minmax(min(max(300px, 40%), 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 12px;
-  }
-
-  @media (min-width: 760px) {
-    .project-grid :global(.project) {
-      --art-share: 44cqi;
-      aspect-ratio: 1;
-    }
   }
 
   .project-grid :global(.poster-title) {

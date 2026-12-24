@@ -1,0 +1,123 @@
+---
+// The banner of dono da pista: the site's poster with a picture of the game in color, whole-bleed on
+// its side of the poster and never under text. Each place shows another car in its owner's gold.
+import { Image } from 'astro:assets';
+import type { HTMLAttributes } from 'astro/types';
+import Poster from './Poster.astro';
+import bico from '../assets/projects/dono-da-pista.webp';
+import senkai from '../assets/game/senkai.webp';
+import takane from '../assets/game/takane.webp';
+import { featuredProject as game } from '../data/projects.ts';
+import { localizedPath, type Locale } from '../lib/locale.ts';
+import { caseStudyPath } from '../lib/project-schema.ts';
+import { ui } from '../lib/ui.ts';
+
+type Props = Omit<HTMLAttributes<'div'>, 'title'> & {
+  locale: Locale;
+  car: 'bico' | 'senkai' | 'takane';
+  // wide has its own actions; portrait is a single link to the game.
+  shape?: 'wide' | 'portrait';
+  eager?: boolean;
+};
+
+const { locale, car, shape = 'wide', eager = false, ...rest } = Astro.props;
+const wide = shape === 'wide';
+const t = ui[locale].projects;
+const picture = { bico, senkai, takane }[car];
+---
+
+<Poster
+  class:list={['game-poster', { lift: !wide }]}
+  shape={shape}
+  tone={wide ? 'dark' : 'light'}
+  title={game.name}
+  eyebrow={wide ? t.live : undefined}
+  description={wide ? game.oneLiner[locale] : game.tagline[locale]}
+  href={wide ? undefined : game.url}
+  {...rest}
+>
+  {wide && (
+    <div class="actions game-actions">
+      <a class="pill" href={game.url}>
+        {t.play}
+      </a>
+      <a class="chevron-link" href={localizedPath(caseStudyPath(game.slug), locale)}>
+        {t.caseStudy}
+      </a>
+    </div>
+  )}
+  <Image
+    slot="art"
+    class="game-picture"
+    src={picture}
+    alt=""
+    widths={[480, 800, 1200, 1600]}
+    sizes={
+      wide
+        ? '(min-width: 1120px) 680px, (min-width: 760px) 62vw, 100vw'
+        : '(min-width: 560px) 516px, 100vw'
+    }
+    quality={80}
+    loading={eager ? 'eager' : 'lazy'}
+  />
+</Poster>
+
+<style>
+  /* Above the grain: the picture keeps its own colors. */
+  :global(.game-poster .poster-art) {
+    z-index: 3;
+    overflow: hidden;
+  }
+
+  :global(.game-poster.poster-portrait) {
+    aspect-ratio: auto;
+  }
+
+  :global(.game-poster.poster-portrait .poster-art) {
+    flex: none;
+    aspect-ratio: 16 / 9;
+  }
+
+  .game-picture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .game-actions {
+    margin-top: 14px;
+    justify-content: flex-start;
+  }
+
+  .game-actions .pill {
+    background: var(--accent);
+    color: var(--fg);
+  }
+
+  .game-actions .pill:hover {
+    background: #ffb877;
+  }
+
+  @media (min-width: 760px) {
+    :global(.game-poster.poster-wide .poster-text) {
+      flex: 1 1 38%;
+      padding: clamp(24px, 4cqi, 44px);
+    }
+
+    :global(.game-poster.poster-wide .poster-art) {
+      flex: 1 1 62%;
+    }
+
+    :global(.game-poster.poster-wide .poster-title) {
+      font-size: clamp(40px, 6cqi, 68px);
+    }
+  }
+
+  @media (max-width: 759px) {
+    :global(.game-poster.poster-wide .poster-art) {
+      aspect-ratio: 16 / 9;
+    }
+  }
+</style>

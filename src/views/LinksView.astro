@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import DigestPoster from '../components/DigestPoster.astro';
+import GamePoster from '../components/GamePoster.astro';
 import InstagramCard from '../components/InstagramCard.astro';
 import LinkAvatar from '../components/LinkAvatar.astro';
 import PostCover from '../components/PostCover.astro';
 import Poster from '../components/Poster.astro';
 import ProjectCover from '../components/ProjectCover.astro';
 import SocialIcon from '../components/SocialIcon.astro';
-import { projects } from '../data/projects.ts';
+import { otherProjects, projects } from '../data/projects.ts';
 import { postsFor } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { absoluteUrl, linksAlternates, linksUrl } from '../lib/seo.ts';
@@ -24,8 +25,8 @@ const otherLocale: Locale = locale === 'en' ? 'pt-BR' : 'en';
 const identity = `${t.areas} · ${t.place}`;
 
 const [latestPost] = await postsFor(locale);
-// The two small posters borrow the art of the latest text and of the first project.
-const [leadProject] = projects;
+// The two small posters borrow the art of the latest text and of the first project without a banner of its own.
+const [leadProject] = otherProjects;
 // Absolute because this page is also served at me.joaoac.com, where / is the page itself.
 const siteHref = absoluteUrl(localizedPath('/', locale));
 const writingHref = absoluteUrl(localizedPath('/blog', locale));
@@ -64,6 +65,9 @@ const brandStyle = (icon: SocialIconName) => {
     <p class="identity">{identity}</p>
 
     <ul class="cards">
+      <li>
+        <GamePoster locale={locale} car="senkai" shape="portrait" eager />
+      </li>
       <li>
         <Poster
           class="site-poster lift"
@@ -211,6 +215,14 @@ const brandStyle = (icon: SocialIconName) => {
   }
 
   .cards :global(.site-poster .poster-title) {
+    font-size: clamp(36px, 10cqi, 54px);
+  }
+
+  .cards :global(.game-poster) {
+    text-align: left;
+  }
+
+  .cards :global(.game-poster .poster-title) {
     font-size: clamp(36px, 10cqi, 54px);
   }
 

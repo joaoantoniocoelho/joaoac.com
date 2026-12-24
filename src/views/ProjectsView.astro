@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import GamePoster from '../components/GamePoster.astro';
 import Poster from '../components/Poster.astro';
 import ProjectCover from '../components/ProjectCover.astro';
 import Punct from '../components/Punct.astro';
-import { projects } from '../data/projects.ts';
+import { featuredProject, otherProjects, projects } from '../data/projects.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { PROFILE_PATH } from '../lib/person.ts';
 import { caseStudyPath, projectsJsonLd } from '../lib/project-schema.ts';
@@ -35,8 +36,12 @@ const t = ui[locale].projects;
     </p>
   </section>
 
+  <div class="page-wide featured">
+    <GamePoster locale={locale} car="takane" id={featuredProject.slug} eager />
+  </div>
+
   <div class="page-wide list">
-    {projects.map((project) => (
+    {otherProjects.map((project) => (
       <Poster
         class="project"
         id={project.slug}
@@ -73,19 +78,26 @@ const t = ui[locale].projects;
     color: var(--fg);
   }
 
-  /* The same wall as the texts: every project gets a poster of the same size. */
-  .list {
+  .featured {
     padding-top: 56px;
+  }
+
+  .featured :global(.game-poster) {
+    scroll-margin-top: 24px;
+  }
+
+  /* The same wall as the texts: every other project gets a poster of the same size. */
+  .list {
+    padding-top: 12px;
     display: grid;
-    /* Two by two at most, so four projects never leave one alone on a row. */
-    grid-template-columns: repeat(auto-fill, minmax(min(max(320px, 40%), 100%), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
     gap: 12px;
   }
 
   .list :global(.project) {
     aspect-ratio: auto;
     scroll-margin-top: 24px;
-    --art-share: 52cqi;
+    --art-share: 64cqi;
   }
 
   .list :global(.poster-description) {
