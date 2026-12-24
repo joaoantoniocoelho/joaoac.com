@@ -1,7 +1,7 @@
 export const SITE_URL = 'https://www.joaoac.com';
 // Short address of the links page, which the site also serves at /links.
 export const LINKS_URL = 'https://me.joaoac.com';
-export const SITE_LAST_UPDATED = '2026-12-01';
+export const SITE_LAST_UPDATED = '2026-12-24';
 export const SITE_NAME = 'joão coelho';
 // The public name, the one search results and bylines should show; the full name is only an alias.
 export const SITE_AUTHOR = 'João Coelho';

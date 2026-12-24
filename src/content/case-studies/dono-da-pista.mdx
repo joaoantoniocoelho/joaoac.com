@@ -1,0 +1,47 @@
+---
+title: 'dono da pista: the best time rules, and the server works it out'
+description: 'how dono da pista works: a racing game in the browser where the server runs every race again before it accepts the time.'
+updated: '2026-12-24'
+---
+
+## the problem
+
+i wanted a racing game that opens from a link, on a computer or a phone, with nothing to install, and that gives you a reason to come back.
+
+the reason is that each track has an owner, which is what the name means: "owner of the track". whoever sets the best time owns the track and races with a golden paint that exists only there. when someone beats the time, the paint goes with it. to get it back, you have to race better.
+
+the game is free, looks like anime and is not open to the public yet.
+
+## how it works
+
+there are three tracks, pátio, porto and autódromo, in the afternoon or at night. and there are seven cars, inspired by brazilian and japanese classics: vico, senkai, takane, bico, pênalti, jabuti and coronel. each one has its own weight and its own way of driving. in the garage you can change parts, paint, wheels, stickers, neon and the color of the smoke.
+
+the most expensive part is the ladder on bico's roof. it really does make the car faster.
+
+you race against the ghost of the track's owner, the ghost of your own record or the game's rivals. you can also challenge a friend by link or have a live duel, one on one.
+
+the game is written in typescript, with three.js and vite. the server runs on cloudflare workers, with its data in d1. each duel goes through a durable object, one room per race. i made the game with claude code.
+
+what pays for the game is coins, bought with pix (brazil's instant payment) through stripe, and sponsorship: a brand can take over the signs of a track from r$ 10.
+
+## decisions
+
+**the ranking does not trust the browser.** the browser sends the player's commands, and the server runs the race again and works out the time. the time on the player's screen does not count.
+
+**physics runs in fixed steps.** there are 60 per second, on any device. the same commands always give the same lap, and that is what lets the server run the race again.
+
+**the golden paint is not for sale.** it belongs to the current owner of the track, and the only way to have it is to set the best time.
+
+**competing instead of telling a story.** the game once had a story and a scrapyard where the parts came from. i took both out to make it simpler: get in, race, improve the car and race again.
+
+**fun before realism.** at one point i had another physics model, with heavier cars. driving the other way was more fun, so it was dropped.
+
+**everything is drawn by code.** cars, tracks and scenery use no ready-made 3d models. the names and badges of the cars are made up.
+
+## trade-offs
+
+when the physics changes, times can no longer be compared. the ranking then starts over, and the old records are kept aside.
+
+in a live duel, the cars do not hit each other. each device runs its own race and only receives the position of the opponent. it was much simpler to build, but you cannot block anyone's way.
+
+duels are also by invitation only. there is no search for strangers, because with few people playing it would leave you waiting in an empty room.

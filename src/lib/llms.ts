@@ -5,7 +5,13 @@ import { LINKS_URL, SITE_AUTHOR, SITE_AUTHOR_FULL_NAME, SITE_HANDLE, SITE_URL } 
 type Entry = { title: string; description: string; url: string };
 export type LlmsInput = {
   posts: readonly { slug: string; title: string; description: string }[];
-  projects: readonly { slug: string; name: string; url: string; summary: string }[];
+  // `url` is missing while the product is not open to the public.
+  projects: readonly {
+    slug: string;
+    name: string;
+    url?: string | undefined;
+    summary: string;
+  }[];
   profiles: readonly string[];
   contactEmail: string;
 };
@@ -44,7 +50,9 @@ export function llmsTxt({ posts, projects, profiles, contactEmail }: LlmsInput):
         url: page('/projects'),
       }),
       ...projects.flatMap((project) => [
-        link({ title: project.name, description: project.summary, url: project.url }),
+        project.url
+          ? link({ title: project.name, description: project.summary, url: project.url })
+          : `- ${project.name} (coming soon): ${project.summary}`,
         link({
           title: `${project.name}: how it was built`,
           description: 'case study written by him',

@@ -1,0 +1,47 @@
+---
+title: 'dono da pista: o melhor tempo manda, e quem calcula é o servidor'
+description: 'como funciona o dono da pista, um jogo de corrida no navegador em que o servidor refaz cada corrida antes de aceitar o tempo.'
+updated: '2026-12-24'
+---
+
+## o problema
+
+eu queria um jogo de corrida que abrisse por um link, no computador ou no celular, sem instalar nada, e que desse um motivo para voltar.
+
+o motivo é a pista ter dono. quem faz o melhor tempo vira o dono dela e corre com uma pintura dourada que só existe naquela pista. quando alguém bate o tempo, a pintura vai junto. para ter de volta, é preciso correr melhor.
+
+o jogo é grátis, tem visual de anime e ainda não abriu ao público.
+
+## como funciona
+
+são três pistas, pátio, porto e autódromo, à tarde ou à noite. e são sete carros, inspirados em clássicos brasileiros e japoneses: vico, senkai, takane, bico, pênalti, jabuti e coronel. cada um tem peso e jeito próprio de dirigir. na garagem dá para trocar peças, pintura, rodas, adesivos, neon e a cor da fumaça.
+
+a peça mais cara é a escada no teto do bico. ela deixa o carro mais rápido de verdade.
+
+você corre contra o fantasma do dono da pista, contra o do seu próprio recorde ou contra os rivais do jogo. também pode desafiar um amigo por link ou fazer um duelo ao vivo, um contra um.
+
+o jogo é feito em typescript, com three.js e vite. o servidor roda em cloudflare workers, com os dados no d1. cada duelo passa por um durable object, uma sala por corrida. fiz o jogo com o claude code.
+
+o que paga o jogo são as moedas, compradas por pix com stripe, e o patrocínio: uma marca pode ocupar as placas de uma pista a partir de r$ 10.
+
+## decisões
+
+**o ranking não confia no navegador.** o navegador envia os comandos do jogador, e o servidor refaz a corrida e calcula o tempo. o tempo que aparece na tela de quem jogou não entra na conta.
+
+**a física anda em passos fixos.** são 60 por segundo, em qualquer aparelho. os mesmos comandos sempre dão a mesma volta, e é isso que permite ao servidor refazer a corrida.
+
+**a pintura dourada não se compra.** ela é do dono atual da pista, e o único jeito de ter é fazer o melhor tempo.
+
+**competir no lugar de contar uma história.** o jogo chegou a ter uma história e um desmanche de onde saíam as peças. tirei os dois para ficar mais simples: entrar, correr, melhorar o carro e correr de novo.
+
+**diversão antes de realismo.** cheguei a ter outra física, com carros mais pesados. dirigir do outro jeito era mais divertido, então ela foi descartada.
+
+**tudo é desenhado por código.** carros, pistas e cenário não usam modelos 3d prontos. os nomes e os emblemas dos carros são inventados.
+
+## concessões
+
+quando a física muda, os tempos deixam de ser comparáveis. nesse caso o ranking recomeça, e os recordes antigos ficam guardados à parte.
+
+no duelo ao vivo, os carros não batem um no outro. cada aparelho corre a própria corrida e só recebe a posição do adversário. ficou muito mais simples de fazer, mas não dá para fechar a porta de ninguém.
+
+o duelo também é só por convite. não há busca por desconhecidos, porque com pouca gente jogando ela deixaria a pessoa esperando em uma sala vazia.

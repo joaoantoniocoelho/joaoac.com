@@ -47,9 +47,11 @@ const t = ui[locale].projects;
         art={project.art}
       >
         <div class="project-actions" slot="footer">
-          <a class="pill" href={project.url}>
-            {t.visit}
-          </a>
+          {!project.closed && (
+            <a class="pill" href={project.url}>
+              {t.visit}
+            </a>
+          )}
           <a class="chevron-link" href={localizedPath(caseStudyPath(project.slug), locale)}>
             {t.caseStudy}
           </a>
@@ -77,14 +79,15 @@ const t = ui[locale].projects;
   .list {
     padding-top: 56px;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+    /* Two by two at most, so four projects never leave one alone on a row. */
+    grid-template-columns: repeat(auto-fill, minmax(min(max(320px, 40%), 100%), 1fr));
     gap: 12px;
   }
 
   .list :global(.project) {
     aspect-ratio: auto;
     scroll-margin-top: 24px;
-    --art-share: 64cqi;
+    --art-share: 52cqi;
   }
 
   .list :global(.poster-description) {

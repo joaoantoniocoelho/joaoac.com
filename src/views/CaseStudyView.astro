@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Poster from '../components/Poster.astro';
@@ -8,6 +9,7 @@ import type { Project } from '../data/projects.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { ogImagePath } from '../lib/og-image.ts';
 import { PERSON_ID, PROFILE_PATH, authorJsonLd } from '../lib/person.ts';
+import { bannerFor } from '../lib/project-banner.ts';
 import { caseStudyPath, projectId } from '../lib/project-schema.ts';
 import { absoluteUrl, publishedAt } from '../lib/seo.ts';
 import { SITE_URL } from '../lib/site.ts';
@@ -21,6 +23,7 @@ const { Content } = await render(study.entry);
 const path = caseStudyPath(project.slug);
 const url = absoluteUrl(localizedPath(path, locale));
 const live = project.status === 'live';
+const banner = bannerFor(project.slug);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -53,6 +56,18 @@ const jsonLd = {
         <a class="back underline-hover" href={localizedPath('/projects', locale)}>
           ‹ {t.back}
         </a>
+        {banner && project.bannerAlt && (
+          <Image
+            class="banner"
+            src={banner}
+            alt={project.bannerAlt[locale]}
+            widths={[640, 960, 1280, 1920, 2240]}
+            sizes="(min-width: 1120px) 1096px, calc(100vw - 24px)"
+            quality={78}
+            loading="eager"
+            fetchpriority="high"
+          />
+        )}
         <Poster
           class="opening"
           shape="wide"
@@ -62,7 +77,7 @@ const jsonLd = {
           description={study.description}
           tone={project.tone}
           art={project.art}
-          eager
+          eager={!banner}
         >
           <ProjectCover slot="art" slug={project.slug} />
         </Poster>
@@ -74,9 +89,11 @@ const jsonLd = {
             joão coelho
           </a>
         </p>
-        <a class="pill" href={project.url}>
-          {t.visit}
-        </a>
+        {!project.closed && (
+          <a class="pill" href={project.url}>
+            {t.visit}
+          </a>
+        )}
       </div>
     </header>
 
@@ -107,6 +124,19 @@ const jsonLd = {
 
   .head :global(.opening) {
     margin-top: 4px;
+  }
+
+  /* Shown whole, in its own proportion: nothing is cropped and nothing sits on top of it. */
+  .banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 4px;
+    border-radius: var(--radius-tile);
+  }
+
+  .banner + :global(.opening) {
+    margin-top: 12px;
   }
 
   @media (min-width: 760px) {

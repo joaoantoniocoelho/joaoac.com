@@ -113,4 +113,12 @@ a diagram is a printed plate in the same identity:
   that says everything the diagram says
 
 what also stays out of the photomontage style, because it documents something real: the portrait,
-ichiro, and the covers of albums, books and films.
+ichiro, the covers of albums, books and films, and the picture of a product at the top of its page.
+
+## the picture of a product
+
+a project whose product is itself an image, like the game dono da pista, can open its page with a
+picture of it, in color, above the poster. it lives in `src/assets/projects/<slug>.webp` and its alt
+text in `bannerAlt`, in `src/data/projects.ts`. it is shown whole, with nothing written on top, it
+does not go through `scripts/art.mjs` and it is never the `art` of a poster: the poster of dono da
+pista shows its drawn cover.

@@ -22,6 +22,18 @@ const ALTURO_STAGES = [34, 56, 78, 100];
     </svg>
   )}
   {slug === 'alturo' && ALTURO_STAGES.map((height) => <i style={`height: ${height}%`} />)}
+  {slug === 'dono-da-pista' && (
+    <svg viewBox="0 0 100 100">
+      <path
+        d="M14 84V36L34 56L50 28L66 56L86 36V84Z"
+        fill="currentColor"
+        stroke="currentColor"
+        stroke-width="8"
+        stroke-linejoin="round"
+      />
+      <circle class="jewel" cx="50" cy="12" r="10" />
+    </svg>
+  )}
 </span>
 
 <style>
@@ -74,5 +86,20 @@ const ALTURO_STAGES = [34, 56, 78, 100];
   .mark-alturo i {
     border-radius: 2px 2px 0 0;
     background: var(--fg);
+  }
+
+  .mark-dono-da-pista {
+    display: grid;
+    place-items: center;
+    background: var(--tile-dark);
+    color: var(--on-dark);
+  }
+
+  .mark-dono-da-pista svg {
+    height: 58%;
+  }
+
+  .jewel {
+    fill: var(--accent);
   }
 </style>

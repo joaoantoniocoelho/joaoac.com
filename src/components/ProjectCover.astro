@@ -24,6 +24,9 @@ const stages = [
   { height: 108, tone: 'accent' },
   { height: 140, tone: 'next' },
 ].map((stage, index) => ({ ...stage, x: 97 + index * (STAGE_WIDTH + 18) }));
+// dono da pista: porto, one of the game's tracks, from above; the accent is the car that owns it.
+const TRACK =
+  'M173 20H316Q340 20 340 44V68Q340 94 314 94H292Q267 94 267 120L264 149Q264 180 236 180H181Q151 180 151 150V118Q151 89 180 89H190Q209 89 209 71Q209 54 190 54H86Q61 54 61 37Q61 20 86 20Z';
 ---
 
 <div class="cover" aria-hidden="true">
@@ -54,6 +57,13 @@ const stages = [
           rx="8"
         />
       ))}
+    {slug === 'dono-da-pista' && (
+      <>
+        <path class="track" d={TRACK} />
+        <path class="start" d="M173 7V33" />
+        <circle class="tone-accent" cx="267" cy="120" r="15" />
+      </>
+    )}
   </svg>
 </div>
 
@@ -92,6 +102,17 @@ const stages = [
     stroke: var(--faint);
     stroke-width: 1.5;
     stroke-dasharray: 4 4;
+  }
+
+  .track,
+  .start {
+    stroke: var(--cover-ink, var(--fg));
+    stroke-width: 11;
+    stroke-linejoin: round;
+  }
+
+  .start {
+    stroke-width: 5;
   }
 
   :global([data-tilt-card]:hover) .tone-accent {

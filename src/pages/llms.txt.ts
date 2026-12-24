@@ -12,7 +12,7 @@ export const GET: APIRoute = async () => {
     projects: projects.map((project) => ({
       slug: project.slug,
       name: project.name,
-      url: project.url,
+      url: project.closed ? undefined : project.url,
       summary: project.oneLiner.en,
     })),
     profiles: SOCIALS.map((social) => social.href),

@@ -201,8 +201,16 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
 
   .project-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    /* Two by two at most, so four projects never leave one alone on a row. */
+    grid-template-columns: repeat(auto-fit, minmax(min(max(300px, 40%), 100%), 1fr));
     gap: 12px;
+  }
+
+  @media (min-width: 760px) {
+    .project-grid :global(.project) {
+      --art-share: 44cqi;
+      aspect-ratio: 1;
+    }
   }
 
   .project-grid :global(.poster-title) {

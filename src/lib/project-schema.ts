@@ -14,7 +14,7 @@ export function projectId(slug: string): string {
   return `${SITE_URL}/projects#${slug}`;
 }
 
-// No price, rating or availability on purpose: two of the apps are not released, and those fields
+// No price, rating or availability on purpose: most of the products are not released, and those fields
 // would have to be invented.
 export function projectJsonLd(project: Project, locale: Locale) {
   return {
@@ -22,7 +22,8 @@ export function projectJsonLd(project: Project, locale: Locale) {
     '@id': projectId(project.slug),
     name: project.name,
     description: project.oneLiner[locale],
-    url: project.url,
+    // An address that is not open yet is left out, so search engines are not sent there.
+    ...(project.closed ? {} : { url: project.url }),
     operatingSystem: project.kind === 'ios' ? 'iOS' : 'Any',
     inLanguage: LANGUAGE_TAG[locale],
     author: { '@id': PERSON_ID },

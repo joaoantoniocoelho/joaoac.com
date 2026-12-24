@@ -137,13 +137,13 @@ export const ui = {
       back: 'projects',
       stack: 'stack',
       metaDescription:
-        'Tech Digest, por quê? and Alturo: products created by João Coelho, with the decisions behind each one.',
+        'Tech Digest, por quê?, Alturo and Dono da Pista: products created by João Coelho, with the decisions behind each one.',
     },
     about: {
       title: 'about.',
       intro:
         'the more i learn about the world, the more i realize how much there is left to question.',
-      bio: 'i am joão coelho, a senior software engineer at ADP, based in porto alegre, brazil. i work on software systems and ai agents, write about software engineering and ai, and build my own products: tech digest, por quê? and alturo.',
+      bio: 'i am joão coelho, a senior software engineer at ADP, based in porto alegre, brazil. i work on software systems and ai agents, write about software engineering and ai, and build my own products: tech digest, por quê?, alturo and dono da pista.',
       journey: 'journey.',
       education: 'education.',
       schools: [
@@ -316,13 +316,13 @@ export const ui = {
       back: 'projetos',
       stack: 'stack',
       metaDescription:
-        'Tech Digest, por quê? e Alturo: produtos criados por João Coelho, com as decisões por trás de cada um.',
+        'Tech Digest, por quê?, Alturo e Dono da Pista: produtos criados por João Coelho, com as decisões por trás de cada um.',
     },
     about: {
       title: 'sobre mim.',
       intro:
         'quanto mais eu aprendo sobre o mundo, mais percebo o quanto ainda há para questionar.',
-      bio: 'sou joão coelho, engenheiro de software sênior na ADP, em porto alegre. trabalho com sistemas e agentes de ia, escrevo sobre engenharia de software e ia e construo meus próprios produtos: tech digest, por quê? e alturo.',
+      bio: 'sou joão coelho, engenheiro de software sênior na ADP, em porto alegre. trabalho com sistemas e agentes de ia, escrevo sobre engenharia de software e ia e construo meus próprios produtos: tech digest, por quê?, alturo e dono da pista.',
       journey: 'por onde passei.',
       education: 'formação.',
       schools: [
