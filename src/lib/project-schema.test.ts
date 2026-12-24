@@ -35,12 +35,6 @@ describe('projectJsonLd', () => {
     assert.equal(portuguese.mainEntityOfPage, 'https://www.joaoac.com/projects/porque');
   });
 
-  it('leaves out the address of a product that is not open yet', () => {
-    const game = projectJsonLd(bySlug('dono-da-pista'), 'pt-BR');
-    assert.ok(!('url' in game));
-    assert.equal(game.mainEntityOfPage, 'https://www.joaoac.com/projects/dono-da-pista');
-  });
-
   it('never states a price, a rating or availability', () => {
     for (const project of projects) {
       const keys = Object.keys(projectJsonLd(project, 'en'));

@@ -38,16 +38,4 @@ describe('llms.txt', () => {
     assert.match(text, /^- https:\/\/linkedin\.com\/in\/joaoac$/m);
     assert.match(text, /^- someone@example\.com$/m);
   });
-
-  it('names a product that is not open yet without linking its address', () => {
-    const closed = { slug: 'game', name: 'game', summary: 'a game.' };
-    const withClosed = llmsTxt({
-      posts: [],
-      projects: [closed],
-      profiles: [],
-      contactEmail: 'a@b.c',
-    });
-    assert.match(withClosed, /^- game \(coming soon\): a game\.$/m);
-    assert.match(withClosed, /\/en\/projects\/game\)/);
-  });
 });

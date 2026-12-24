@@ -89,11 +89,9 @@ const jsonLd = {
             joão coelho
           </a>
         </p>
-        {!project.closed && (
-          <a class="pill" href={project.url}>
-            {t.visit}
-          </a>
-        )}
+        <a class="pill" href={project.url}>
+          {t.visit}
+        </a>
       </div>
     </header>
 
@@ -186,6 +184,11 @@ const jsonLd = {
 
   .prose :global(li + li) {
     margin-top: 10px;
+  }
+
+  .prose :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .prose :global(strong) {

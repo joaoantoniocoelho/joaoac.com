@@ -47,11 +47,9 @@ const t = ui[locale].projects;
         art={project.art}
       >
         <div class="project-actions" slot="footer">
-          {!project.closed && (
-            <a class="pill" href={project.url}>
-              {t.visit}
-            </a>
-          )}
+          <a class="pill" href={project.url}>
+            {t.visit}
+          </a>
           <a class="chevron-link" href={localizedPath(caseStudyPath(project.slug), locale)}>
             {t.caseStudy}
           </a>

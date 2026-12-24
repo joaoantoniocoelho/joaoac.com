@@ -18,8 +18,6 @@ export type Project = {
   stack: string;
   // What the product is to a search engine: a site used in the browser or an app installed on a phone.
   kind: 'web' | 'ios';
-  // The address is not open to the public yet, so no page links to it.
-  closed?: true;
   // Editorial art: a file name in src/assets/art (without extension) and the poster it was made for.
   // Without one, the poster shows the drawn cover.
   art?: string;
@@ -154,8 +152,7 @@ export const projects: Project[] = [
       'pt-BR':
         'o bico, um hatch pequeno do jogo, na pista à tarde com a pintura dourada de dono do pátio: escada no teto, placa escrita dono, chama azul e fumaça laranja atrás.',
     },
-    status: 'coming-soon',
-    closed: true,
+    status: 'live',
     name: 'dono da pista',
     url: 'https://donodapista.com.br',
     tagline: {
