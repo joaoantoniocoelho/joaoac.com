@@ -51,7 +51,9 @@ export const ui = {
       digestSubscribe: 'subscribe for free',
       digestLatest: 'read the latest edition',
       followTitle: 'follow along.',
-      instaPitch: 'short videos on ai and technology.',
+      xPitch: 'opinions, projects and conversations.',
+      videosTitle: 'videos',
+      videosPitch: 'on instagram, youtube and tiktok.',
     },
     outside: {
       title: 'outside of code.',
@@ -230,7 +232,9 @@ export const ui = {
       digestSubscribe: 'assinar grátis',
       digestLatest: 'ler a última edição',
       followTitle: 'acompanhe.',
-      instaPitch: 'vídeos curtos sobre ia e tecnologia.',
+      xPitch: 'opiniões, projetos e conversas.',
+      videosTitle: 'vídeos',
+      videosPitch: 'no instagram, youtube e tiktok.',
     },
     outside: {
       title: 'fora do código.',

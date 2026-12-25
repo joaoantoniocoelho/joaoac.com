@@ -2,8 +2,8 @@
 import Base from '../layouts/Base.astro';
 import AvatarCard from '../components/AvatarCard.astro';
 import DigestPoster from '../components/DigestPoster.astro';
+import FollowCards from '../components/FollowCards.astro';
 import GamePoster from '../components/GamePoster.astro';
-import InstagramCard from '../components/InstagramCard.astro';
 import PostCover from '../components/PostCover.astro';
 import Poster from '../components/Poster.astro';
 import Punct from '../components/Punct.astro';
@@ -133,8 +133,8 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
     <h2 class="section-title follow-title" id="home-follow">
       <Punct text={t.home.followTitle} />
     </h2>
+    <FollowCards locale={locale} />
     <DigestPoster locale={locale} placement="home" />
-    <InstagramCard description={t.home.instaPitch} heading="h3" />
   </section>
 </Base>
 

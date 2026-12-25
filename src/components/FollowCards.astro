@@ -1,0 +1,113 @@
+---
+// The networks to follow on the home page: x on its own, and one card for the three that get the
+// same videos.
+import Poster from './Poster.astro';
+import SocialIcon from './SocialIcon.astro';
+import type { Locale } from '../lib/locale.ts';
+import { SOCIALS, X_URL } from '../lib/socials.ts';
+import { ui } from '../lib/ui.ts';
+
+type Props = { locale: Locale };
+
+const { locale } = Astro.props;
+const t = ui[locale].home;
+const videoNetworks = SOCIALS.filter(({ icon }) =>
+  ['instagram', 'tiktok', 'youtube'].includes(icon),
+);
+---
+
+<div class="follow-cards">
+  <Poster
+    class="x-card lift"
+    shape="compact"
+    tone="dark"
+    art="empty-typewriter"
+    title="x"
+    heading="h3"
+    description={t.xPitch}
+    href={X_URL}
+    rel="me"
+  />
+  <Poster
+    shape="compact"
+    tone="light"
+    art="super8-film"
+    title={t.videosTitle}
+    heading="h3"
+    description={t.videosPitch}
+  >
+    <ul class="networks">
+      {videoNetworks.map((network) => (
+        <li>
+          <a href={network.href} rel="me" aria-label={network.label}>
+            <SocialIcon name={network.icon} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Poster>
+</div>
+
+<style>
+  .follow-cards {
+    display: grid;
+    gap: 12px;
+  }
+
+  .follow-cards > :global(.poster) {
+    min-height: 176px;
+  }
+
+  .follow-cards > :global(.poster) :global(.poster-title) {
+    font-size: clamp(30px, 7.5cqi, 48px);
+  }
+
+  /* One short letter needs more size to weigh the same as a word. */
+  .follow-cards > :global(.x-card) :global(.poster-title) {
+    font-size: clamp(60px, 15cqi, 88px);
+    line-height: 0.8;
+  }
+
+  /* Closes in on the typewriter and lets the chair leave through the edge. */
+  .follow-cards > :global(.x-card) :global(.poster-img) {
+    padding: 0;
+    transform: scale(1.5);
+    transform-origin: 24% 42%;
+  }
+
+  .networks {
+    display: flex;
+    gap: 8px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .networks a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--fg);
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+
+  .networks a:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  @media (min-width: 760px) {
+    .follow-cards {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .follow-cards > :global(.poster) {
+      min-height: 220px;
+    }
+  }
+</style>
