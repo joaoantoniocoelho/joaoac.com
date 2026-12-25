@@ -27,7 +27,7 @@ and a piece of art, on paper (`tone: light`) or ink (`tone: dark`), with a light
 | article and case study header | wide, holds the `h1`                |
 | projects page                 | portrait, all the same size         |
 | dono da pista, home, projects | wide, ink tone, game picture        |
-| dono da pista, links          | portrait, paper tone, game picture  |
+| dono da pista, links          | compact, paper tone, game picture   |
 | share images (`/og/...png`)   | 1200×630, same layout               |
 | links, personal site          | main poster, ink tone               |
 | links, newsletter             | compact landscape, ink tone         |

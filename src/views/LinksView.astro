@@ -64,9 +64,6 @@ const brandStyle = (icon: SocialIconName) => {
 
     <ul class="cards">
       <li>
-        <GamePoster locale={locale} car="senkai" shape="portrait" eager />
-      </li>
-      <li>
         <Poster
           class="site-poster lift"
           href={siteHref}
@@ -101,6 +98,9 @@ const brandStyle = (icon: SocialIconName) => {
         >
           {leadProject && <ProjectCover slot="art" slug={leadProject.slug} />}
         </Poster>
+      </li>
+      <li>
+        <GamePoster locale={locale} car="senkai" shape="compact" />
       </li>
       <li>
         <DigestPoster locale={locale} placement="me" />
@@ -213,14 +213,6 @@ const brandStyle = (icon: SocialIconName) => {
   }
 
   .cards :global(.site-poster .poster-title) {
-    font-size: clamp(36px, 10cqi, 54px);
-  }
-
-  .cards :global(.game-poster) {
-    text-align: left;
-  }
-
-  .cards :global(.game-poster .poster-title) {
     font-size: clamp(36px, 10cqi, 54px);
   }
 
