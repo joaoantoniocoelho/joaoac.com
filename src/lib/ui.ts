@@ -51,12 +51,7 @@ export const ui = {
       digestSubscribe: 'subscribe for free',
       digestLatest: 'read the latest edition',
       followTitle: 'follow along.',
-      follow: {
-        x: 'what i am testing, building and thinking. the conversation happens here.',
-        instagram: 'short videos about the things i try and make.',
-        tiktok: 'the same videos, for people who live there.',
-        youtube: 'shorts, for now.',
-      },
+      instaPitch: 'short videos on ai and technology.',
     },
     outside: {
       title: 'outside of code.',
@@ -177,7 +172,7 @@ export const ui = {
       metaDescription:
         'joão coelho, around the internet: games, projects, writing, videos and social media.',
       digestText: 'the tech news that matters, in up to five links, in your inbox every morning.',
-      instaText: 'short videos about the things i try and make.',
+      instaText: 'short videos on ai and technology.',
     },
     notFound: {
       eyebrow: 'error 404',
@@ -234,13 +229,8 @@ export const ui = {
       digestPitch: 'o que importa em tecnologia, em até cinco links, no seu e-mail toda manhã.',
       digestSubscribe: 'assinar grátis',
       digestLatest: 'ler a última edição',
-      followTitle: 'vem junto.',
-      follow: {
-        x: 'o que tô testando, fazendo e achando. a conversa acontece aqui.',
-        instagram: 'vídeos curtos sobre as coisas que eu testo e faço.',
-        tiktok: 'os mesmos vídeos, pra quem mora lá.',
-        youtube: 'shorts, por enquanto.',
-      },
+      followTitle: 'acompanhe.',
+      instaPitch: 'vídeos curtos sobre ia e tecnologia.',
     },
     outside: {
       title: 'fora do código.',
@@ -360,7 +350,7 @@ export const ui = {
       email: 'e-mail',
       metaDescription: 'joão coelho pela internet: jogos, projetos, textos, vídeos e redes.',
       digestText: 'o que importa em tecnologia, em até cinco links, no seu e-mail toda manhã.',
-      instaText: 'vídeos curtos sobre as coisas que eu testo e faço.',
+      instaText: 'vídeos curtos sobre ia e tecnologia.',
     },
     notFound: {
       eyebrow: 'erro 404',
