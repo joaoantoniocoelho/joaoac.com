@@ -48,12 +48,9 @@ const t = ui[locale].projects;
     overflow: hidden;
   }
 
+  /* Room around the car, so it does not outweigh the title. */
   :global(.game-poster .poster-img) {
-    padding: 0;
-  }
-
-  :global(.game-poster.poster-compact .poster-img) {
-    transform: scale(1.06);
+    padding: 6px;
   }
 
   .game-actions {
@@ -78,6 +75,10 @@ const t = ui[locale].projects;
 
     :global(.game-poster.poster-wide .poster-art) {
       flex: 1 1 62%;
+    }
+
+    :global(.game-poster.poster-wide .poster-img) {
+      padding: 48px;
     }
 
     :global(.game-poster.poster-wide .poster-title) {
