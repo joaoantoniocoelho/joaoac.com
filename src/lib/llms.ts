@@ -18,7 +18,7 @@ const page = (path: string) => `${SITE_URL}${localizedPath(path, 'en')}`;
 export function llmsTxt({ posts, projects, profiles, contactEmail }: LlmsInput): string {
   const sections = [
     `# ${SITE_AUTHOR}`,
-    `> ${SITE_AUTHOR} (${SITE_AUTHOR_FULL_NAME}, online as ${SITE_HANDLE}) is a senior software engineer at ADP, based in Porto Alegre, Brazil. He works on software systems and AI agents, writes about software engineering and AI, and builds his own products.`,
+    `> ${SITE_AUTHOR} (${SITE_AUTHOR_FULL_NAME}, online as ${SITE_HANDLE}) makes games, apps and AI experiments, and writes and posts about technology. By day he is a senior software engineer at ADP, in Porto Alegre, Brazil.`,
     [
       `This is his personal site. Every page exists in Portuguese at ${SITE_URL} and in English under ${SITE_URL}/en.`,
       'He holds a degree in software engineering from PUCRS and is pursuing an MBA in data science, AI and analytics at USP/Esalq.',

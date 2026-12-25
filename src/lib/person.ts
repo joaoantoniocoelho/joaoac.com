@@ -33,8 +33,10 @@ export function personJsonLd() {
     sameAs: SOCIALS.map((social) => social.href),
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'PUCRS' },
     knowsAbout: [
-      'Software Engineering',
       'Artificial Intelligence',
+      'Indie Games',
+      'Product Development',
+      'Software Engineering',
       'AI Agents',
       'Distributed Systems',
     ],

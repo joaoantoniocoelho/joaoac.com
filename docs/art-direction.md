@@ -21,7 +21,7 @@ and a piece of art, on paper (`tone: light`) or ink (`tone: dark`), with a light
 
 | where                         | shape                               |
 | ----------------------------- | ----------------------------------- |
-| home, latest text             | wide, with description and link     |
+| home, featured text           | wide, with description and link     |
 | home, other texts             | landscape pair, title above the art |
 | blog listing, more texts      | portrait, title above the art       |
 | article and case study header | wide, holds the `h1`                |
@@ -31,7 +31,10 @@ and a piece of art, on paper (`tone: light`) or ink (`tone: dark`), with a light
 | share images (`/og/...png`)   | 1200×630, same layout               |
 | links, personal site          | main poster, ink tone               |
 | links, newsletter             | compact landscape, ink tone         |
-| instagram, home and links     | compact landscape, paper tone       |
+| instagram, links              | compact landscape, paper tone       |
+
+the networks to follow on the home page are the exception: `FollowList.astro` sets them as rows of
+type, title in fraunces with the orange period, without art.
 
 rules of composition:
 
@@ -72,7 +75,7 @@ everyday object that fails, or is misused, in the same way. do not repeat an obj
 | `single-match`          | por quê?                                     | light | an open matchbox with a single match, its head in orange                         |
 | `giraffe-books`         | alturo                                       | light | a stack of books with a giraffe's neck rising from it, an orange bookmark        |
 | `rolled-newspaper`      | not in use                                   | dark  | a rolled newspaper held by a rubber band, the band in orange                     |
-| `super8-film`           | instagram, home and links                    | light | a vintage super 8 movie camera with one orange loop of motion-picture film       |
+| `super8-film`           | instagram, links                             | light | a vintage super 8 movie camera with one orange loop of motion-picture film       |
 | `paper-house`           | personal site, links                         | dark  | folded blank paper sheets form a house, the little front door is orange          |
 
 the tech digest banners on the home page and on `/links` do not use this art. they carry the digest's

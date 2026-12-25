@@ -2,8 +2,8 @@
 import Base from '../layouts/Base.astro';
 import AvatarCard from '../components/AvatarCard.astro';
 import DigestPoster from '../components/DigestPoster.astro';
+import FollowList from '../components/FollowList.astro';
 import GamePoster from '../components/GamePoster.astro';
-import InstagramCard from '../components/InstagramCard.astro';
 import PostCover from '../components/PostCover.astro';
 import Poster from '../components/Poster.astro';
 import Punct from '../components/Punct.astro';
@@ -12,14 +12,18 @@ import { featuredProject, otherProjects } from '../data/projects.ts';
 import { postsFor } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { HOME_DESCRIPTION, HOME_TITLE } from '../lib/seo.ts';
+import { X_URL } from '../lib/socials.ts';
 import { ui } from '../lib/ui.ts';
 
 type Props = { locale: Locale };
 
 const { locale } = Astro.props;
 const t = ui[locale];
-const [featured, ...others] = await postsFor(locale);
-const morePosts = others.slice(0, 2);
+// The text that opens the section is picked by hand: the one anybody can read, not the newest.
+const FEATURED_POST = 'ai-didnt-give-me-more-time';
+const posts = await postsFor(locale);
+const featured = posts.find((post) => post.slug === FEATURED_POST) ?? posts[0];
+const morePosts = posts.filter((post) => post !== featured).slice(0, 2);
 const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
 ---
 
@@ -41,18 +45,41 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
     </p>
     <p class="about">{t.home.about}</p>
     <div class="actions cta">
-      <a class="pill" href={localizedPath('/blog', locale)}>
-        {t.home.readWriting}
-      </a>
-      <a class="chevron-link" href={localizedPath('/projects', locale)}>
+      <a class="pill" href={localizedPath('/projects', locale)}>
         {t.home.viewProjects}
+      </a>
+      <a class="chevron-link" href={X_URL} rel="me">
+        {t.home.followX}
       </a>
     </div>
     <AvatarCard locale={locale} />
   </section>
 
-  <section class="page-wide game" aria-label={featuredProject.name}>
+  <section class="page-wide projects" aria-labelledby="home-projects">
+    <h2 class="section-title" id="home-projects">
+      <Punct text={t.home.projectsTitle} />
+    </h2>
     <GamePoster locale={locale} car="bico" eager />
+    <div class="project-grid rail">
+      {otherProjects.map((project) => (
+        <Poster
+          class="project"
+          heading="h3"
+          title={project.name}
+          eyebrow={project.status === 'live' ? t.projects.live : t.home.comingSoon}
+          description={project.tagline[locale]}
+          cta={t.home.learnMore}
+          tone={project.tone}
+          art={project.art}
+          href={`${localizedPath('/projects', locale)}#${project.slug}`}
+          data-tilt-card
+          data-tilt-strength="0.5"
+          data-tilt-perspective="1000"
+        >
+          <ProjectCover slot="art" slug={project.slug} />
+        </Poster>
+      ))}
+    </div>
   </section>
 
   <section class="page-wide writing" aria-labelledby="home-writing">
@@ -102,38 +129,12 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
     </a>
   </section>
 
-  <section class="page-wide projects" aria-labelledby="home-projects">
-    <h2 class="section-title" id="home-projects">
-      <Punct text={t.home.projectsTitle} />
-    </h2>
-    <div class="project-grid rail">
-      {otherProjects.map((project) => (
-        <Poster
-          class="project"
-          heading="h3"
-          title={project.name}
-          eyebrow={project.status === 'live' ? t.projects.live : t.home.comingSoon}
-          description={project.tagline[locale]}
-          cta={t.home.learnMore}
-          tone={project.tone}
-          art={project.art}
-          href={`${localizedPath('/projects', locale)}#${project.slug}`}
-          data-tilt-card
-          data-tilt-strength="0.5"
-          data-tilt-perspective="1000"
-        >
-          <ProjectCover slot="art" slug={project.slug} />
-        </Poster>
-      ))}
-    </div>
-  </section>
-
   <section class="page-wide digest" aria-labelledby="home-follow">
     <h2 class="section-title follow-title" id="home-follow">
       <Punct text={t.home.followTitle} />
     </h2>
+    <FollowList locale={locale} />
     <DigestPoster locale={locale} placement="home" />
-    <InstagramCard description={t.home.instaPitch} heading="h3" />
   </section>
 </Base>
 
@@ -164,10 +165,6 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
 
   .cta {
     margin-top: 32px;
-  }
-
-  .game {
-    padding-top: 72px;
   }
 
   .writing {
@@ -206,6 +203,9 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
 
   .projects {
     padding-top: 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .project-grid {

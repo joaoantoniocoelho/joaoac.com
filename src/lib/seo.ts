@@ -4,14 +4,14 @@ import { LINKS_URL, SITE_URL } from './site.ts';
 export const TITLE_SUFFIX = ' | João Coelho';
 
 export const HOME_TITLE = {
-  en: 'João Coelho — Software Engineer & AI',
-  'pt-BR': 'João Coelho — Engenheiro de Software e IA',
+  en: 'João Coelho — Software, AI & Technology',
+  'pt-BR': 'João Coelho — Software, IA e Tecnologia',
 } as const;
 
 export const HOME_DESCRIPTION = {
-  en: 'João Coelho is a senior software engineer based in Porto Alegre, Brazil, writing about software engineering, AI agents and building digital products.',
+  en: 'João Coelho tests the future before it becomes routine: games, apps and AI experiments, plus writing about technology. Software engineer from Brazil.',
   'pt-BR':
-    'João Coelho é engenheiro de software em Porto Alegre. Escreve sobre engenharia de software, inteligência artificial e desenvolvimento de produtos digitais.',
+    'João Coelho testa o futuro antes que vire rotina: jogos, apps, experimentos com IA e textos sobre tecnologia. Engenheiro de software em Porto Alegre.',
 } as const;
 
 export function absoluteUrl(path: string): string {

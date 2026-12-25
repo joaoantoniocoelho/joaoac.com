@@ -22,8 +22,6 @@ const { locale } = Astro.props;
 const t = ui[locale].links;
 const otherLocale: Locale = locale === 'en' ? 'pt-BR' : 'en';
 
-const identity = `${t.areas} · ${t.place}`;
-
 const [latestPost] = await postsFor(locale);
 // The two small posters borrow the art of the latest text and of the first project without a banner of its own.
 const [leadProject] = otherProjects;
@@ -62,7 +60,7 @@ const brandStyle = (icon: SocialIconName) => {
     <h1>
       joão coelho<span class="punct">.</span>
     </h1>
-    <p class="identity">{identity}</p>
+    <p class="identity">{t.tagline}</p>
 
     <ul class="cards">
       <li>

@@ -51,16 +51,16 @@ export const discoveryOrder: PromptId[] = [
 
 export const prompts: Record<PromptId, Prompt> = {
   now: {
-    question: 'what is joão working on now?',
+    question: 'what is joão up to?',
     answer:
-      'at ADP, he works on an internal ai platform for software teams. the agents help plan, write, test, and review code. joão focuses on the architecture and on getting them to work together without wasting model calls.',
-    links: [{ label: 'view experience', href: '/experiences' }],
+      'making games, apps and ai experiments. the latest one to go live is dono da pista, a racing game that runs in the browser. by day, he is a software engineer at ADP.',
+    links: [{ label: 'see the projects', href: '/projects' }],
     next: ['experience', 'stack', 'contact'],
   },
   experience: {
     question: 'where has he worked?',
     answer:
-      'he is at ADP now. before that, he worked on procurement software at SAP and payment systems at Bazk. the about page has the longer version.',
+      'he is at ADP now, on an internal ai platform for software teams. before that, he worked on procurement software at SAP and payment systems at Bazk. the about page has the longer version.',
     links: [{ label: 'view experience', href: '/experiences' }],
     next: ['now', 'work-style', 'contact'],
   },
@@ -73,7 +73,7 @@ export const prompts: Record<PromptId, Prompt> = {
   blog: {
     question: 'does he write?',
     answer:
-      'yes. he writes when he has something worth working through, usually about software, ai, or security.',
+      'yes. he writes when he has something worth working through, usually about ai and technology.',
     links: [{ label: 'read the blog', href: '/blog' }],
     next: ['learning-now', 'tech-opinion', 'contact'],
   },
@@ -160,16 +160,16 @@ export const prompts: Record<PromptId, Prompt> = {
 
 export const promptsPtBr: Record<PromptId, Prompt> = {
   now: {
-    question: 'no que o joão trabalha hoje?',
+    question: 'o que o joão anda fazendo?',
     answer:
-      'na ADP, ele trabalha numa plataforma interna de ia para times de software. os agentes ajudam a planejar, escrever, testar e revisar código. o joão cuida da arquitetura e de como eles trabalham juntos sem gastar chamadas de modelo à toa.',
-    links: [{ label: 'ver experiência', href: '/pt-BR/experiences' }],
+      'jogos, apps e experimentos com ia. o último que foi pro ar é o dono da pista, um jogo de corrida que roda no navegador. de dia, ele é engenheiro de software na ADP.',
+    links: [{ label: 'ver os projetos', href: '/pt-BR/projects' }],
     next: ['experience', 'stack', 'contact'],
   },
   experience: {
     question: 'onde ele já trabalhou?',
     answer:
-      'hoje ele está na ADP. antes, trabalhou com software para compras na SAP e com pagamentos na Bazk. a página sobre conta essa história com mais calma.',
+      'hoje ele está na ADP, numa plataforma interna de ia para times de software. antes, trabalhou com software para compras na SAP e com pagamentos na Bazk. a página sobre conta essa história com mais calma.',
     links: [{ label: 'ver experiência', href: '/pt-BR/experiences' }],
     next: ['now', 'work-style', 'contact'],
   },
@@ -182,7 +182,7 @@ export const promptsPtBr: Record<PromptId, Prompt> = {
   blog: {
     question: 'ele escreve?',
     answer:
-      'escreve quando tem algo que vale organizar em texto, geralmente sobre software, ia ou segurança.',
+      'escreve quando tem algo que vale organizar em texto, geralmente sobre ia e tecnologia.',
     links: [{ label: 'ler o blog', href: '/pt-BR/blog' }],
     next: ['learning-now', 'tech-opinion', 'contact'],
   },

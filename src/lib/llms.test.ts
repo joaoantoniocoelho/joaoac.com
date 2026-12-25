@@ -20,7 +20,10 @@ describe('llms.txt', () => {
   it('opens with the name and a one-paragraph summary', () => {
     const [heading, , summary] = text.split('\n');
     assert.equal(heading, '# João Coelho');
-    assert.match(summary ?? '', /^> João Coelho \(João Antonio Stoll Coelho, online as joaoac\)/);
+    assert.match(
+      summary ?? '',
+      /^> João Coelho \(João Antonio Stoll Coelho, online as joaoac_dev\)/,
+    );
     assert.match(summary ?? '', /ADP.*Porto Alegre/);
   });
 

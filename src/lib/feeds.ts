@@ -26,12 +26,11 @@ type RssInput = {
 
 const FEED_COPY: Record<Locale, { description: string; language: string }> = {
   en: {
-    description: 'Notes on backend engineering, AI-assisted development and application security.',
+    description: 'Writing on AI, technology and building things for the internet.',
     language: 'en-US',
   },
   'pt-BR': {
-    description:
-      'Textos sobre engenharia de backend, desenvolvimento com IA e segurança de aplicações.',
+    description: 'Textos sobre IA, tecnologia e criar coisas na internet.',
     language: 'pt-BR',
   },
 };

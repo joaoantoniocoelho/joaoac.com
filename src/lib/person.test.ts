@@ -7,7 +7,7 @@ describe('personJsonLd', () => {
 
   it('uses the public name, with the handle and the full name as aliases', () => {
     assert.equal(person.name, 'João Coelho');
-    assert.deepEqual(person.alternateName, ['joaoac', 'João Antonio Stoll Coelho']);
+    assert.deepEqual(person.alternateName, ['joaoac_dev', 'João Antonio Stoll Coelho']);
   });
 
   it('keeps one stable identifier on the canonical host', () => {

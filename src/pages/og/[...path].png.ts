@@ -21,7 +21,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
           title: `${SITE_NAME}.`,
           tone: 'dark',
           photo: 'portrait-share.jpg',
-          kicker: 'i build software and write about what i learn along the way.',
+          kicker: 'testando o futuro antes que vire rotina.',
         },
       },
     },

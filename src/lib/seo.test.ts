@@ -13,8 +13,8 @@ import {
 
 describe('home metadata', () => {
   it('opens the title with the name and says the profession', () => {
-    assert.equal(HOME_TITLE['pt-BR'], 'João Coelho — Engenheiro de Software e IA');
-    assert.equal(HOME_TITLE.en, 'João Coelho — Software Engineer & AI');
+    assert.equal(HOME_TITLE['pt-BR'], 'João Coelho — Software, IA e Tecnologia');
+    assert.equal(HOME_TITLE.en, 'João Coelho — Software, AI & Technology');
   });
 
   it('keeps descriptions within what search results show', () => {
