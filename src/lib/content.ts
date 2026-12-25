@@ -14,3 +14,10 @@ export async function caseStudiesFor(locale: Locale) {
 }
 
 export type SiteCaseStudy = Awaited<ReturnType<typeof caseStudiesFor>>[number];
+
+// The text the home and links pages open with, picked by hand: the one anybody can read, not the newest.
+const FEATURED_POST = 'ai-didnt-give-me-more-time';
+
+export function featuredPost<T extends { slug: string }>(posts: readonly T[]): T | undefined {
+  return posts.find((post) => post.slug === FEATURED_POST) ?? posts[0];
+}

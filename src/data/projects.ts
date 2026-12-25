@@ -26,7 +26,7 @@ export type Project = {
   bannerAlt?: Localized<string>;
 };
 
-// The project with a banner of its own (GamePoster.astro) on the home, projects and links pages.
+// The project with a poster of its own (GamePoster.astro) on the home, projects and links pages.
 export const featuredProject: Project = {
   slug: 'dono-da-pista',
   tone: 'dark',

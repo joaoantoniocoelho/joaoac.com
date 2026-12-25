@@ -29,20 +29,22 @@ the style only. do not copy their subjects or their text.
 
 these are already wired: once `src/assets/art/<name>.webp` exists, the site uses it.
 
-| name                    | tone  | image                                                                                                                              |
-| ----------------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `puppet-keyboard`       | light | a human hand seen from above holding an old mechanical keyboard by puppet strings tied to its keys. the strings are orange         |
-| `watching-monitor`      | dark  | an old crt computer monitor, three-quarter view, whose screen shows a close-up human eye looking at the viewer. the iris is orange |
-| `overflowing-hourglass` | light | an hourglass whose lower bulb is already full and spilling sand over its base, while more keeps falling. the sand is orange        |
-| `empty-typewriter`      | dark  | a vintage typewriter with its keys pressed down by no one, beside an empty wooden chair. the sheet of paper in it is orange        |
-| `sorted-type`           | light | a printer's tray of metal movable type in perfect rows, seen from above at an angle. one single piece of type is orange            |
-| `wrong-key`             | dark  | a heavy open padlock hanging from a broken chain, its key still in the lock. the key is orange                                     |
-| `sieve-clippings`       | dark  | a metal kitchen sieve full of crumpled newspaper clippings, one small blank clipping falling through the mesh. that one is orange  |
-| `single-match`          | light | an open matchbox, almost empty, with one unlit match standing upright in front of it. the match head is orange                     |
-| `giraffe-books`         | light | a tall stack of old hardcover books with a giraffe's neck and head rising out of the top book. a ribbon bookmark is orange         |
-| `rolled-newspaper`      | dark  | a rolled-up newspaper held closed by a rubber band, lying at an angle. the rubber band is orange                                   |
-| `super8-film`           | light | a vintage super 8 movie camera with a short loop of orange photographic film curling out; landscape artwork for a compact card     |
-| `paper-house`           | dark  | a miniature house made from folded blank paper sheets, the little front door is orange                                             |
+| name                    | tone  | image                                                                                                                                              |
+| ----------------------- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `puppet-keyboard`       | light | a human hand seen from above holding an old mechanical keyboard by puppet strings tied to its keys. the strings are orange                         |
+| `watching-monitor`      | dark  | an old crt computer monitor, three-quarter view, whose screen shows a close-up human eye looking at the viewer. the iris is orange                 |
+| `overflowing-hourglass` | light | an hourglass whose lower bulb is already full and spilling sand over its base, while more keeps falling. the sand is orange                        |
+| `empty-typewriter`      | dark  | a vintage typewriter with its keys pressed down by no one, beside an empty wooden chair. the sheet of paper in it is orange                        |
+| `sorted-type`           | light | a printer's tray of metal movable type in perfect rows, seen from above at an angle. one single piece of type is orange                            |
+| `wrong-key`             | dark  | a heavy open padlock hanging from a broken chain, its key still in the lock. the key is orange                                                     |
+| `sieve-clippings`       | dark  | a metal kitchen sieve full of crumpled newspaper clippings, one small blank clipping falling through the mesh. that one is orange                  |
+| `single-match`          | light | an open matchbox, almost empty, with one unlit match standing upright in front of it. the match head is orange                                     |
+| `giraffe-books`         | light | a tall stack of old hardcover books with a giraffe's neck and head rising out of the top book. a ribbon bookmark is orange                         |
+| `rolled-newspaper`      | dark  | a rolled-up newspaper held closed by a rubber band, lying at an angle. the rubber band is orange                                                   |
+| `super8-film`           | light | a vintage super 8 movie camera with a short loop of orange photographic film curling out; landscape artwork for a compact card                     |
+| `paper-house`           | dark  | a miniature house made from folded blank paper sheets, the little front door is orange                                                             |
+| `tin-can-phone`         | dark  | two old dented tin cans on a diagonal, mouths facing each other, joined by one string knotted into a big tangle. the string is orange              |
+| `roof-ladder`           | dark  | a small boxy old car with no badge, low three-quarter view, leaning into a corner, a long ladder tied to its roof. the ladder is orange; landscape |
 
 ## what not to touch
 

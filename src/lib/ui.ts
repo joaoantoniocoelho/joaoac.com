@@ -168,13 +168,12 @@ export const ui = {
       writing: 'writing',
       latest: 'latest',
       projects: 'projects',
-      projectsText: 'everything i am building outside work.',
+      projectsText: 'games, apps and experiments.',
       social: 'find me elsewhere',
       email: 'email',
       metaDescription:
         'joão coelho, around the internet: games, projects, writing, videos and social media.',
       digestText: 'the tech news that matters, in up to five links, in your inbox every morning.',
-      instaText: 'short videos on ai and technology.',
     },
     notFound: {
       eyebrow: 'error 404',
@@ -349,12 +348,11 @@ export const ui = {
       writing: 'textos',
       latest: 'mais recente',
       projects: 'projetos',
-      projectsText: 'tudo o que construo fora do trabalho.',
+      projectsText: 'jogos, apps e experimentos.',
       social: 'me encontre por aí',
       email: 'e-mail',
       metaDescription: 'joão coelho pela internet: jogos, projetos, textos, vídeos e redes.',
       digestText: 'o que importa em tecnologia, em até cinco links, no seu e-mail toda manhã.',
-      instaText: 'vídeos curtos sobre ia e tecnologia.',
     },
     notFound: {
       eyebrow: 'erro 404',

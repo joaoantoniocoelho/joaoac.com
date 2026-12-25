@@ -1,12 +1,7 @@
 ---
-// The banner of dono da pista: the site's poster with a picture of the game in color, whole-bleed on
-// its side of the poster and never under text. Each place shows another car in its owner's gold.
-import { Image } from 'astro:assets';
+// The poster of dono da pista, on the home, projects and links pages.
 import type { HTMLAttributes } from 'astro/types';
 import Poster from './Poster.astro';
-import bico from '../assets/projects/dono-da-pista.webp';
-import senkai from '../assets/game/senkai.webp';
-import takane from '../assets/game/takane.webp';
 import { featuredProject as game } from '../data/projects.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { caseStudyPath } from '../lib/project-schema.ts';
@@ -14,22 +9,22 @@ import { ui } from '../lib/ui.ts';
 
 type Props = Omit<HTMLAttributes<'div'>, 'title'> & {
   locale: Locale;
-  car: 'bico' | 'senkai' | 'takane';
   // wide has its own actions; compact is a single link to the game.
   shape?: 'wide' | 'compact';
   eager?: boolean;
 };
 
-const { locale, car, shape = 'wide', eager = false, ...rest } = Astro.props;
+const { locale, shape = 'wide', eager = false, ...rest } = Astro.props;
 const wide = shape === 'wide';
 const t = ui[locale].projects;
-const picture = { bico, senkai, takane }[car];
 ---
 
 <Poster
   class:list={['game-poster', { lift: !wide }]}
   shape={shape}
-  tone={wide ? 'dark' : 'light'}
+  tone="dark"
+  art="roof-ladder"
+  eager={eager}
   title={game.name}
   eyebrow={wide ? t.live : undefined}
   description={wide ? game.oneLiner[locale] : game.tagline[locale]}
@@ -46,40 +41,19 @@ const picture = { bico, senkai, takane }[car];
       </a>
     </div>
   )}
-  <Image
-    slot="art"
-    class="game-picture"
-    src={picture}
-    alt=""
-    widths={[480, 800, 1200, 1600]}
-    sizes={
-      wide
-        ? '(min-width: 1120px) 680px, (min-width: 760px) 62vw, 100vw'
-        : '(min-width: 560px) 260px, 50vw'
-    }
-    quality={80}
-    loading={eager ? 'eager' : 'lazy'}
-  />
 </Poster>
 
 <style>
-  /* Above the grain: the picture keeps its own colors. */
   :global(.game-poster .poster-art) {
-    z-index: 3;
     overflow: hidden;
   }
 
-  .game-picture {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  :global(.game-poster .poster-img) {
+    padding: 0;
   }
 
-  /* The compact crop is almost square, so it follows the car instead of the middle of the picture. */
-  :global(.game-poster.poster-compact) .game-picture {
-    object-position: 68% center;
+  :global(.game-poster.poster-compact .poster-img) {
+    transform: scale(1.06);
   }
 
   .game-actions {

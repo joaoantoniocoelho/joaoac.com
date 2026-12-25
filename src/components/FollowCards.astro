@@ -1,29 +1,34 @@
 ---
-// The networks to follow on the home page: x on its own, and one card for the three that get the
-// same videos.
+// The networks to follow, on the home and links pages: x on its own, and one card for the three that
+// get the same videos.
 import Poster from './Poster.astro';
 import SocialIcon from './SocialIcon.astro';
 import type { Locale } from '../lib/locale.ts';
 import { SOCIALS, X_URL } from '../lib/socials.ts';
 import { ui } from '../lib/ui.ts';
 
-type Props = { locale: Locale };
+type Props = {
+  locale: Locale;
+  heading?: 'h2' | 'h3';
+  // One under the other at every width, for a narrow column.
+  stacked?: boolean;
+};
 
-const { locale } = Astro.props;
+const { locale, heading = 'h3', stacked = false } = Astro.props;
 const t = ui[locale].home;
 const videoNetworks = SOCIALS.filter(({ icon }) =>
   ['instagram', 'tiktok', 'youtube'].includes(icon),
 );
 ---
 
-<div class="follow-cards">
+<div class:list={['follow-cards', { stacked }]}>
   <Poster
     class="x-card lift"
     shape="compact"
     tone="dark"
-    art="empty-typewriter"
+    art="tin-can-phone"
     title="x"
-    heading="h3"
+    heading={heading}
     description={t.xPitch}
     href={X_URL}
     rel="me"
@@ -33,7 +38,7 @@ const videoNetworks = SOCIALS.filter(({ icon }) =>
     tone="light"
     art="super8-film"
     title={t.videosTitle}
-    heading="h3"
+    heading={heading}
     description={t.videosPitch}
   >
     <ul class="networks">
@@ -68,11 +73,11 @@ const videoNetworks = SOCIALS.filter(({ icon }) =>
     line-height: 0.8;
   }
 
-  /* Closes in on the typewriter and lets the chair leave through the edge. */
+  /* The cans touch the edges, so the knot reads at a small size. */
   .follow-cards > :global(.x-card) :global(.poster-img) {
     padding: 0;
-    transform: scale(1.5);
-    transform-origin: 24% 42%;
+    transform: scale(1.12);
+    transform-origin: center;
   }
 
   .networks {
@@ -102,11 +107,11 @@ const videoNetworks = SOCIALS.filter(({ icon }) =>
   }
 
   @media (min-width: 760px) {
-    .follow-cards {
+    .follow-cards:not(.stacked) {
       grid-template-columns: 1fr 1fr;
     }
 
-    .follow-cards > :global(.poster) {
+    .follow-cards:not(.stacked) > :global(.poster) {
       min-height: 220px;
     }
   }

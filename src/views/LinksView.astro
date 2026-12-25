@@ -1,19 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import DigestPoster from '../components/DigestPoster.astro';
+import FollowCards from '../components/FollowCards.astro';
 import GamePoster from '../components/GamePoster.astro';
-import InstagramCard from '../components/InstagramCard.astro';
 import LinkAvatar from '../components/LinkAvatar.astro';
 import PostCover from '../components/PostCover.astro';
 import Poster from '../components/Poster.astro';
 import ProjectCover from '../components/ProjectCover.astro';
 import SocialIcon from '../components/SocialIcon.astro';
-import { otherProjects, projects } from '../data/projects.ts';
-import { postsFor } from '../lib/content.ts';
+import { otherProjects } from '../data/projects.ts';
+import { featuredPost, postsFor } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { absoluteUrl, linksAlternates, linksUrl } from '../lib/seo.ts';
 import { CONTACT_EMAIL } from '../lib/site.ts';
-import { INSTAGRAM_URL, SOCIALS, type SocialIconName } from '../lib/socials.ts';
+import { SOCIALS, type SocialIconName } from '../lib/socials.ts';
 import { ui } from '../lib/ui.ts';
 
 type Props = { locale: Locale };
@@ -22,20 +22,19 @@ const { locale } = Astro.props;
 const t = ui[locale].links;
 const otherLocale: Locale = locale === 'en' ? 'pt-BR' : 'en';
 
-const [latestPost] = await postsFor(locale);
-// The two small posters borrow the art of the latest text and of the first project without a banner of its own.
+const post = featuredPost(await postsFor(locale));
+// The two small posters borrow the art of the featured text and of the first project without a banner of its own.
 const [leadProject] = otherProjects;
 // Absolute because this page is also served at me.joaoac.com, where / is the page itself.
 const siteHref = absoluteUrl(localizedPath('/', locale));
 const writingHref = absoluteUrl(localizedPath('/blog', locale));
 const projectsHref = absoluteUrl(localizedPath('/projects', locale));
 
-// Instagram has its own card above, so the icon row leaves it out.
-const socials = SOCIALS.filter((social) => social.href !== INSTAGRAM_URL);
+// The networks with a card above stay out of the icon row.
+const socials = SOCIALS.filter(({ icon }) => icon === 'linkedin' || icon === 'github');
 // Colour each icon takes on hover; the rest fall back to the text colour.
 const BRAND_COLORS: Partial<Record<SocialIconName, string>> = {
   linkedin: '#0a66c2',
-  youtube: '#ff0000',
   email: 'var(--accent)',
 };
 const brandStyle = (icon: SocialIconName) => {
@@ -64,6 +63,9 @@ const brandStyle = (icon: SocialIconName) => {
 
     <ul class="cards">
       <li>
+        <FollowCards locale={locale} heading="h2" stacked />
+      </li>
+      <li>
         <Poster
           class="site-poster lift"
           href={siteHref}
@@ -77,13 +79,13 @@ const brandStyle = (icon: SocialIconName) => {
         <Poster
           class="mini lift"
           href={writingHref}
-          tone={latestPost?.tone ?? 'dark'}
-          art={latestPost?.art}
+          tone={post?.tone ?? 'dark'}
+          art={post?.art}
           title={t.writing}
           heading="h2"
-          description={latestPost?.title}
+          description={post?.title}
         >
-          {latestPost && <PostCover slot="art" topic={latestPost.topic} cover={latestPost.cover} />}
+          {post && <PostCover slot="art" topic={post.topic} cover={post.cover} />}
         </Poster>
       </li>
       <li class="half">
@@ -94,19 +96,16 @@ const brandStyle = (icon: SocialIconName) => {
           art={leadProject?.art}
           title={t.projects}
           heading="h2"
-          description={projects.map((project) => project.name).join(' · ')}
+          description={t.projectsText}
         >
           {leadProject && <ProjectCover slot="art" slug={leadProject.slug} />}
         </Poster>
       </li>
       <li>
-        <GamePoster locale={locale} car="senkai" shape="compact" />
+        <GamePoster locale={locale} shape="compact" />
       </li>
       <li>
         <DigestPoster locale={locale} placement="me" />
-      </li>
-      <li>
-        <InstagramCard description={t.instaText} />
       </li>
     </ul>
 

@@ -26,13 +26,12 @@ and a piece of art, on paper (`tone: light`) or ink (`tone: dark`), with a light
 | blog listing, more texts      | portrait, title above the art       |
 | article and case study header | wide, holds the `h1`                |
 | projects page                 | portrait, all the same size         |
-| dono da pista, home, projects | wide, ink tone, game picture        |
-| dono da pista, links          | compact, paper tone, game picture   |
+| dono da pista, home, projects | wide, ink tone                      |
+| dono da pista, links          | compact, ink tone                   |
 | share images (`/og/...png`)   | 1200×630, same layout               |
 | links, personal site          | main poster, ink tone               |
+| x and videos, home and links  | compact pair, ink and paper         |
 | links, newsletter             | compact landscape, ink tone         |
-| instagram, links              | compact landscape, paper tone       |
-| x and videos, home            | compact pair, ink and paper         |
 
 rules of composition:
 
@@ -61,20 +60,22 @@ paper, screen on ink). a grey or textured background shows up as a rectangle.
 to choose the metaphor, read the text and write its thesis in one sentence. then look for an
 everyday object that fails, or is misused, in the same way. do not repeat an object already in use.
 
-| art                     | for                                          | tone  | metaphor                                                                         |
-| ----------------------- | -------------------------------------------- | ----- | -------------------------------------------------------------------------------- |
-| `puppet-keyboard`       | i delegated the code, not the responsibility | light | a hand working an old keyboard with puppet strings, the strings in orange        |
-| `watching-monitor`      | the agent shouldn't judge its own code       | dark  | a crt monitor whose screen is a human eye, the iris in orange                    |
-| `overflowing-hourglass` | ai didn't give me more time                  | light | an hourglass whose lower bulb overflows, the sand in orange                      |
-| `empty-typewriter`      | coding in the age of ai (draft); x, home     | dark  | a typewriter typing by itself, the empty chair beside it, the sheet in orange    |
-| `sorted-type`           | the art of clean code (draft)                | light | a tray of metal type in perfect order, one piece in orange                       |
-| `wrong-key`             | this breach was preventable (draft)          | dark  | an open padlock with the key still hanging from it, the key in orange            |
-| `sieve-clippings`       | tech digest, project page                    | dark  | a kitchen sieve full of newspaper clippings, one orange clipping falling through |
-| `single-match`          | por quê?                                     | light | an open matchbox with a single match, its head in orange                         |
-| `giraffe-books`         | alturo                                       | light | a stack of books with a giraffe's neck rising from it, an orange bookmark        |
-| `rolled-newspaper`      | not in use                                   | dark  | a rolled newspaper held by a rubber band, the band in orange                     |
-| `super8-film`           | videos, home; instagram, links               | light | a vintage super 8 movie camera with one orange loop of motion-picture film       |
-| `paper-house`           | personal site, links                         | dark  | folded blank paper sheets form a house, the little front door is orange          |
+| art                     | for                                          | tone  | metaphor                                                                                            |
+| ----------------------- | -------------------------------------------- | ----- | --------------------------------------------------------------------------------------------------- |
+| `puppet-keyboard`       | i delegated the code, not the responsibility | light | a hand working an old keyboard with puppet strings, the strings in orange                           |
+| `watching-monitor`      | the agent shouldn't judge its own code       | dark  | a crt monitor whose screen is a human eye, the iris in orange                                       |
+| `overflowing-hourglass` | ai didn't give me more time                  | light | an hourglass whose lower bulb overflows, the sand in orange                                         |
+| `empty-typewriter`      | coding in the age of ai (draft)              | dark  | a typewriter typing by itself, the empty chair beside it, the sheet in orange                       |
+| `sorted-type`           | the art of clean code (draft)                | light | a tray of metal type in perfect order, one piece in orange                                          |
+| `wrong-key`             | this breach was preventable (draft)          | dark  | an open padlock with the key still hanging from it, the key in orange                               |
+| `sieve-clippings`       | tech digest, project page                    | dark  | a kitchen sieve full of newspaper clippings, one orange clipping falling through                    |
+| `single-match`          | por quê?                                     | light | an open matchbox with a single match, its head in orange                                            |
+| `giraffe-books`         | alturo                                       | light | a stack of books with a giraffe's neck rising from it, an orange bookmark                           |
+| `rolled-newspaper`      | not in use                                   | dark  | a rolled newspaper held by a rubber band, the band in orange                                        |
+| `super8-film`           | videos, home and links                       | light | a vintage super 8 movie camera with one orange loop of motion-picture film                          |
+| `tin-can-phone`         | x, home and links                            | dark  | two old tin cans joined by a string tangled in a knot, the string in orange                         |
+| `roof-ladder`           | dono da pista, home, projects and links      | dark  | a small worn-out car cornering like a race car with a ladder tied to its roof, the ladder in orange |
+| `paper-house`           | personal site, links                         | dark  | folded blank paper sheets form a house, the little front door is orange                             |
 
 the tech digest banners on the home page and on `/links` do not use this art. they carry the digest's
 own identity, in lime instead of orange (`src/components/DigestPoster.astro`), described in
@@ -123,11 +124,8 @@ ichiro, the covers of albums, books and films, and the picture of a product at t
 a project whose product is itself an image, like the game dono da pista, can open its page with a
 picture of it, in color, above the poster. it lives in `src/assets/projects/<slug>.webp` and its alt
 text in `bannerAlt`, in `src/data/projects.ts`. it is shown whole, with nothing written on top, it
-does not go through `scripts/art.mjs` and it is never the `art` of a poster: the poster of dono da
-pista shows its drawn cover.
+does not go through `scripts/art.mjs` and it is never the `art` of a poster.
 
-`GamePoster.astro` is the banner of dono da pista on the home, projects and links pages. it is the
-site's poster with a picture of the game in color filling the art side, clean of text and grain. each
-page shows a different car, always in the gold of a track's owner, which sits well with the orange:
-bico on the home page, takane on the projects page and senkai on the links page. the pictures live
-in `src/assets/game/`.
+`GamePoster.astro` is the poster of dono da pista on the home, projects and links pages. it uses
+`roof-ladder` like any other piece of art: the pictures of the game in color stay on the page of the
+project. the ones in `src/assets/game/` are not in use.

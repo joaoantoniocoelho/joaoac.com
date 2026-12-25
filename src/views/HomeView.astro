@@ -9,7 +9,7 @@ import Poster from '../components/Poster.astro';
 import Punct from '../components/Punct.astro';
 import ProjectCover from '../components/ProjectCover.astro';
 import { featuredProject, otherProjects } from '../data/projects.ts';
-import { postsFor } from '../lib/content.ts';
+import { featuredPost, postsFor } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { HOME_DESCRIPTION, HOME_TITLE } from '../lib/seo.ts';
 import { X_URL } from '../lib/socials.ts';
@@ -19,10 +19,8 @@ type Props = { locale: Locale };
 
 const { locale } = Astro.props;
 const t = ui[locale];
-// The text that opens the section is picked by hand: the one anybody can read, not the newest.
-const FEATURED_POST = 'ai-didnt-give-me-more-time';
 const posts = await postsFor(locale);
-const featured = posts.find((post) => post.slug === FEATURED_POST) ?? posts[0];
+const featured = featuredPost(posts);
 const morePosts = posts.filter((post) => post !== featured).slice(0, 2);
 const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
 ---
@@ -59,7 +57,7 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
     <h2 class="section-title" id="home-projects">
       <Punct text={t.home.projectsTitle} />
     </h2>
-    <GamePoster locale={locale} car="bico" eager />
+    <GamePoster locale={locale} eager />
     <div class="project-grid rail">
       {otherProjects.map((project) => (
         <Poster
